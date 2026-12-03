@@ -1,0 +1,734 @@
+{
+  "generatedAt": "2026-12-03T02:23:24.633675+00:00",
+  "sourcesScanned": 23,
+  "totalMatchedBeforeCap": 875,
+  "jobs": [
+    {
+      "id": "rem_2091165",
+      "title": "Full-Stack Developer",
+      "company": "Fluence International, Inc.",
+      "ats": "Remotive",
+      "location": "Worldwide",
+      "salary": "$3.5k\u2013$5k/month",
+      "url": "https://remotive.com/remote-jobs/software-development/full-stack-developer-2091165",
+      "postedAt": "2026-11-29",
+      "matchScore": 98,
+      "recommendedTrack": "TRACK_B",
+      "tags": [
+        "automation",
+        "backend",
+        "full-stack",
+        "fullstack",
+        "docker",
+        "api"
+      ]
+    },
+    {
+      "id": "gh_canonical_3362765",
+      "title": "Embedded Linux Field Engineer for Devices/IoT",
+      "company": "Canonical",
+      "ats": "Greenhouse",
+      "location": "Home based - Worldwide",
+      "salary": "Competitive",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/3362765",
+      "postedAt": "2026-08-05",
+      "matchScore": 86,
+      "recommendedTrack": "TRACK_B",
+      "tags": [
+        "embedded",
+        "field engineer",
+        "iot",
+        "linux"
+      ]
+    },
+    {
+      "id": "ab_openai_4c0a6cb6-d365-4e5b-bdff-c093d951026d",
+      "title": "Software Engineer, API Enterprise Controls",
+      "company": "OpenAI",
+      "ats": "Ashby",
+      "location": "San Francisco",
+      "salary": "Competitive",
+      "url": "https://jobs.ashbyhq.com/openai/4c0a6cb6-d365-4e5b-bdff-c093d951026d",
+      "postedAt": "2026-08-05",
+      "matchScore": 84,
+      "recommendedTrack": "TRACK_B",
+      "tags": [
+        "control",
+        "software",
+        "api",
+        "platform"
+      ]
+    },
+    {
+      "id": "gh_gitlab_8704363002",
+      "title": "Backend Engineer (Python),AI Engineering: Agent Foundations",
+      "company": "GitLab",
+      "ats": "Greenhouse",
+      "location": "Remote, Canada; Remote, Poland; Remote, United Kingdom",
+      "salary": "Competitive",
+      "url": "https://job-boards.greenhouse.io/gitlab/jobs/8704363002",
+      "postedAt": "2026-11-10",
+      "matchScore": 82,
+      "recommendedTrack": "TRACK_B",
+      "tags": [
+        "backend",
+        "python"
+      ]
+    },
+    {
+      "id": "gh_canonical_6448444",
+      "title": "Associate Linux Support Engineer",
+      "company": "Canonical",
+      "ats": "Greenhouse",
+      "location": "Home based - Worldwide",
+      "salary": "Competitive",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/6448444",
+      "postedAt": "2026-08-05",
+      "matchScore": 82,
+      "recommendedTrack": "TRACK_B",
+      "tags": [
+        "linux",
+        "support engineer"
+      ]
+    },
+    {
+      "id": "gh_canonical_8379825",
+      "title": "Graduate Software Engineer, Open Source and Linux, Canonical Ubuntu",
+      "company": "Canonical",
+      "ats": "Greenhouse",
+      "location": "Home based - Worldwide",
+      "salary": "Competitive",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/8379825",
+      "postedAt": "2026-11-16",
+      "matchScore": 82,
+      "recommendedTrack": "TRACK_B",
+      "tags": [
+        "software",
+        "linux"
+      ]
+    },
+    {
+      "id": "gh_canonical_3821346",
+      "title": "Embedded & Desktop Linux Systems Engineer - Optimisation",
+      "company": "Canonical",
+      "ats": "Greenhouse",
+      "location": "Home based - Worldwide",
+      "salary": "Competitive",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/3821346",
+      "postedAt": "2026-11-22",
+      "matchScore": 80,
+      "recommendedTrack": "TRACK_B",
+      "tags": [
+        "embedded",
+        "linux",
+        "systems engineer"
+      ]
+    },
+    {
+      "id": "gh_canonical_6994398",
+      "title": "Embedded Linux Field Engineer (Mandarin speaking)",
+      "company": "Canonical",
+      "ats": "Greenhouse",
+      "location": "Home Based - APAC",
+      "salary": "Competitive",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/6994398",
+      "postedAt": "2026-08-05",
+      "matchScore": 80,
+      "recommendedTrack": "TRACK_A",
+      "tags": [
+        "embedded",
+        "field engineer",
+        "linux"
+      ]
+    },
+    {
+      "id": "ab_ramp_939892e5-5273-4bfc-8c41-a6c51cabb228",
+      "title": "Software Engineer, Backend, Comms Platform",
+      "company": "Ramp",
+      "ats": "Ashby",
+      "location": "Remote (US)",
+      "salary": "Competitive",
+      "url": "https://jobs.ashbyhq.com/ramp/939892e5-5273-4bfc-8c41-a6c51cabb228",
+      "postedAt": "2026-11-09",
+      "matchScore": 80,
+      "recommendedTrack": "TRACK_B",
+      "tags": [
+        "software",
+        "backend",
+        "platform"
+      ]
+    },
+    {
+      "id": "ab_openai_990397de-c00c-4577-b093-d8c82b4e9145",
+      "title": "Software Engineer, API Safety",
+      "company": "OpenAI",
+      "ats": "Ashby",
+      "location": "San Francisco",
+      "salary": "Competitive",
+      "url": "https://jobs.ashbyhq.com/openai/990397de-c00c-4577-b093-d8c82b4e9145",
+      "postedAt": "2026-08-21",
+      "matchScore": 78,
+      "recommendedTrack": "TRACK_B",
+      "tags": [
+        "software",
+        "api",
+        "platform"
+      ]
+    },
+    {
+      "id": "ab_openai_4070d52e-0263-4cd5-9107-052b4ecc1209",
+      "title": "Software Engineer, API Multicloud",
+      "company": "OpenAI",
+      "ats": "Ashby",
+      "location": "San Francisco",
+      "salary": "Competitive",
+      "url": "https://jobs.ashbyhq.com/openai/4070d52e-0263-4cd5-9107-052b4ecc1209",
+      "postedAt": "2026-06-10",
+      "matchScore": 78,
+      "recommendedTrack": "TRACK_B",
+      "tags": [
+        "software",
+        "api",
+        "platform"
+      ]
+    },
+    {
+      "id": "ab_openai_96de8acb-556e-451b-bc84-7124bb4b0a20",
+      "title": "Software Engineer, API Multimodal",
+      "company": "OpenAI",
+      "ats": "Ashby",
+      "location": "San Francisco",
+      "salary": "Competitive",
+      "url": "https://jobs.ashbyhq.com/openai/96de8acb-556e-451b-bc84-7124bb4b0a20",
+      "postedAt": "2026-07-31",
+      "matchScore": 78,
+      "recommendedTrack": "TRACK_B",
+      "tags": [
+        "software",
+        "api",
+        "platform"
+      ]
+    },
+    {
+      "id": "ab_openai_a6ab3111-7092-4da2-a7a6-71e01351bfda",
+      "title": "Software Engineer, API Agents",
+      "company": "OpenAI",
+      "ats": "Ashby",
+      "location": "San Francisco",
+      "salary": "Competitive",
+      "url": "https://jobs.ashbyhq.com/openai/a6ab3111-7092-4da2-a7a6-71e01351bfda",
+      "postedAt": "2026-10-09",
+      "matchScore": 78,
+      "recommendedTrack": "TRACK_B",
+      "tags": [
+        "software",
+        "api",
+        "platform"
+      ]
+    },
+    {
+      "id": "ab_openai_b6a86e39-8059-4ccf-8d33-1bf5bd92fa86",
+      "title": "Software Engineer, API Frontiers",
+      "company": "OpenAI",
+      "ats": "Ashby",
+      "location": "New York City",
+      "salary": "Competitive",
+      "url": "https://jobs.ashbyhq.com/openai/b6a86e39-8059-4ccf-8d33-1bf5bd92fa86",
+      "postedAt": "2026-09-11",
+      "matchScore": 78,
+      "recommendedTrack": "TRACK_B",
+      "tags": [
+        "software",
+        "api",
+        "platform"
+      ]
+    },
+    {
+      "id": "gh_samsara_8306612",
+      "title": "Digital Customer Success Manager, AI & Automation",
+      "company": "Samsara",
+      "ats": "Greenhouse",
+      "location": "Remote - Austin; Remote - CA; Remote - Chicago; Remote - Dallas; Remote - Houston; Remote - Seattle",
+      "salary": "Competitive",
+      "url": "https://www.samsara.com/company/careers/roles/8306612?gh_jid=8306612",
+      "postedAt": "2026-12-02",
+      "matchScore": 76,
+      "recommendedTrack": "TRACK_A",
+      "tags": [
+        "automation"
+      ]
+    },
+    {
+      "id": "gh_gitlab_8940898002",
+      "title": "Backend Engineer (Ruby), AI Engineering: AI Catalog",
+      "company": "GitLab",
+      "ats": "Greenhouse",
+      "location": "Remote, United Kingdom",
+      "salary": "Competitive",
+      "url": "https://job-boards.greenhouse.io/gitlab/jobs/8940898002",
+      "postedAt": "2026-11-17",
+      "matchScore": 76,
+      "recommendedTrack": "TRACK_B",
+      "tags": [
+        "backend"
+      ]
+    },
+    {
+      "id": "gh_canonical_5370815",
+      "title": "Junior Linux Kernel Engineer - Ubuntu",
+      "company": "Canonical",
+      "ats": "Greenhouse",
+      "location": "Home based - Worldwide",
+      "salary": "Competitive",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/5370815",
+      "postedAt": "2026-08-05",
+      "matchScore": 76,
+      "recommendedTrack": "TRACK_B",
+      "tags": [
+        "linux"
+      ]
+    },
+    {
+      "id": "gh_canonical_6707669",
+      "title": "Junior Ubuntu Software Engineer",
+      "company": "Canonical",
+      "ats": "Greenhouse",
+      "location": "Home based - Worldwide",
+      "salary": "Competitive",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/6707669",
+      "postedAt": "2026-08-05",
+      "matchScore": 76,
+      "recommendedTrack": "TRACK_B",
+      "tags": [
+        "software"
+      ]
+    },
+    {
+      "id": "ab_openai_c8270289-d73d-4ad6-8cae-2b537f8d9062",
+      "title": "AI Support Engineer - Singapore (Korean Speaking)",
+      "company": "OpenAI",
+      "ats": "Ashby",
+      "location": "Singapore",
+      "salary": "Competitive",
+      "url": "https://jobs.ashbyhq.com/openai/c8270289-d73d-4ad6-8cae-2b537f8d9062",
+      "postedAt": "2026-09-01",
+      "matchScore": 76,
+      "recommendedTrack": "TRACK_B",
+      "tags": [
+        "support engineer"
+      ]
+    },
+    {
+      "id": "ab_openai_278990f1-59be-41ee-aad2-a9c69c5c7064",
+      "title": "AI Support Engineer - Singapore",
+      "company": "OpenAI",
+      "ats": "Ashby",
+      "location": "Singapore",
+      "salary": "Competitive",
+      "url": "https://jobs.ashbyhq.com/openai/278990f1-59be-41ee-aad2-a9c69c5c7064",
+      "postedAt": "2026-07-22",
+      "matchScore": 76,
+      "recommendedTrack": "TRACK_B",
+      "tags": [
+        "support engineer"
+      ]
+    },
+    {
+      "id": "ab_openai_d7a7c653-19d8-43db-800e-ce4dd2abf9ec",
+      "title": "AI Support Engineer - Toronto",
+      "company": "OpenAI",
+      "ats": "Ashby",
+      "location": "Ontario - Remote",
+      "salary": "Competitive",
+      "url": "https://jobs.ashbyhq.com/openai/d7a7c653-19d8-43db-800e-ce4dd2abf9ec",
+      "postedAt": "2026-08-15",
+      "matchScore": 76,
+      "recommendedTrack": "TRACK_B",
+      "tags": [
+        "support engineer"
+      ]
+    },
+    {
+      "id": "ab_openai_186bf7d1-0531-47fc-8e81-4429cbd3b5cb",
+      "title": "AI Support Engineer - Toronto (Weekend Shift)",
+      "company": "OpenAI",
+      "ats": "Ashby",
+      "location": "Ontario - Remote",
+      "salary": "Competitive",
+      "url": "https://jobs.ashbyhq.com/openai/186bf7d1-0531-47fc-8e81-4429cbd3b5cb",
+      "postedAt": "2026-09-28",
+      "matchScore": 76,
+      "recommendedTrack": "TRACK_B",
+      "tags": [
+        "support engineer"
+      ]
+    },
+    {
+      "id": "ab_openai_bfd83255-8491-4c92-be4d-04dd0911cbe6",
+      "title": "AI Support Engineer - Singapore (Weekend Shift)",
+      "company": "OpenAI",
+      "ats": "Ashby",
+      "location": "Singapore",
+      "salary": "Competitive",
+      "url": "https://jobs.ashbyhq.com/openai/bfd83255-8491-4c92-be4d-04dd0911cbe6",
+      "postedAt": "2026-09-29",
+      "matchScore": 76,
+      "recommendedTrack": "TRACK_B",
+      "tags": [
+        "support engineer"
+      ]
+    },
+    {
+      "id": "rem_2091045",
+      "title": "Tier III Service Desk Engineer",
+      "company": "Unio Digital",
+      "ats": "Remotive",
+      "location": "Worldwide",
+      "salary": "Remote Competitive",
+      "url": "https://remotive.com/remote-jobs/information-technology/tier-iii-service-desk-engineer-2091045",
+      "postedAt": "2026-11-07",
+      "matchScore": 76,
+      "recommendedTrack": "TRACK_A",
+      "tags": [
+        "hardware"
+      ]
+    },
+    {
+      "id": "gh_kairospower_6240939004",
+      "title": "Platform Automation and Infrastructure Engineer",
+      "company": "Kairos Power",
+      "ats": "Greenhouse",
+      "location": "Alameda, CA or Remote",
+      "salary": "Competitive",
+      "url": "https://job-boards.greenhouse.io/kairospower/jobs/6240939004",
+      "postedAt": "2026-12-02",
+      "matchScore": 74,
+      "recommendedTrack": "TRACK_B",
+      "tags": [
+        "automation",
+        "platform"
+      ]
+    },
+    {
+      "id": "gh_canonical_7569126",
+      "title": "Dedicated Linux Desktop & Devices Support Engineer, Singapore",
+      "company": "Canonical",
+      "ats": "Greenhouse",
+      "location": "Home Based - APAC",
+      "salary": "Competitive",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/7569126",
+      "postedAt": "2026-08-05",
+      "matchScore": 74,
+      "recommendedTrack": "TRACK_B",
+      "tags": [
+        "linux",
+        "support engineer"
+      ]
+    },
+    {
+      "id": "gh_canonical_6224403",
+      "title": "Embedded Linux Consultant - Japan",
+      "company": "Canonical",
+      "ats": "Greenhouse",
+      "location": "Home Based - APAC",
+      "salary": "Competitive",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/6224403",
+      "postedAt": "2026-08-05",
+      "matchScore": 74,
+      "recommendedTrack": "TRACK_B",
+      "tags": [
+        "embedded",
+        "linux"
+      ]
+    },
+    {
+      "id": "gh_canonical_5140562",
+      "title": "Linux Devices Software Engineer",
+      "company": "Canonical",
+      "ats": "Greenhouse",
+      "location": "Home based - Worldwide; Office Based - Taipei, Taiwan",
+      "salary": "Competitive",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/5140562",
+      "postedAt": "2026-08-05",
+      "matchScore": 74,
+      "recommendedTrack": "TRACK_B",
+      "tags": [
+        "software",
+        "linux"
+      ]
+    },
+    {
+      "id": "gh_canonical_7432750",
+      "title": "Linux Software Engineer - Ubuntu for Next-Gen Silicon (multiple roles and seniority levels)",
+      "company": "Canonical",
+      "ats": "Greenhouse",
+      "location": "Home Based - Americas; Home Based - APAC; Home based - EMEA",
+      "salary": "Competitive",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/7432750",
+      "postedAt": "2026-11-22",
+      "matchScore": 74,
+      "recommendedTrack": "TRACK_B",
+      "tags": [
+        "software",
+        "linux"
+      ]
+    },
+    {
+      "id": "gh_canonical_5703396",
+      "title": "Python and Kubernetes Software Engineer - Data, Workflows, AI/ML & Analytics",
+      "company": "Canonical",
+      "ats": "Greenhouse",
+      "location": "Home based - Worldwide",
+      "salary": "Competitive",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/5703396",
+      "postedAt": "2026-08-05",
+      "matchScore": 74,
+      "recommendedTrack": "TRACK_B",
+      "tags": [
+        "software",
+        "python"
+      ]
+    },
+    {
+      "id": "gh_canonical_3752633",
+      "title": "Software Engineer - Python and K8s",
+      "company": "Canonical",
+      "ats": "Greenhouse",
+      "location": "Home based - Worldwide",
+      "salary": "Competitive",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/3752633",
+      "postedAt": "2026-08-05",
+      "matchScore": 74,
+      "recommendedTrack": "TRACK_B",
+      "tags": [
+        "software",
+        "python"
+      ]
+    },
+    {
+      "id": "gh_canonical_6222476",
+      "title": "Software Engineer - Python - Container Images",
+      "company": "Canonical",
+      "ats": "Greenhouse",
+      "location": "Home Based - Americas; Home Based - APAC; Home based - EMEA",
+      "salary": "Competitive",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/6222476",
+      "postedAt": "2026-08-25",
+      "matchScore": 74,
+      "recommendedTrack": "TRACK_B",
+      "tags": [
+        "software",
+        "python"
+      ]
+    },
+    {
+      "id": "gh_canonical_3290946",
+      "title": "Software Engineer - Solutions Engineering",
+      "company": "Canonical",
+      "ats": "Greenhouse",
+      "location": "Home based - Worldwide",
+      "salary": "Competitive",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/3290946",
+      "postedAt": "2026-11-11",
+      "matchScore": 74,
+      "recommendedTrack": "TRACK_B",
+      "tags": [
+        "software",
+        "solutions engineer"
+      ]
+    },
+    {
+      "id": "gh_canonical_6635681",
+      "title": "Software Maintenance Engineer",
+      "company": "Canonical",
+      "ats": "Greenhouse",
+      "location": "Home based - Worldwide",
+      "salary": "Competitive",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/6635681",
+      "postedAt": "2026-08-05",
+      "matchScore": 74,
+      "recommendedTrack": "TRACK_B",
+      "tags": [
+        "maintenance",
+        "software"
+      ]
+    },
+    {
+      "id": "gh_canonical_6635593",
+      "title": "Software Support Engineer",
+      "company": "Canonical",
+      "ats": "Greenhouse",
+      "location": "Home based - Worldwide",
+      "salary": "Competitive",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/6635593",
+      "postedAt": "2026-08-05",
+      "matchScore": 74,
+      "recommendedTrack": "TRACK_B",
+      "tags": [
+        "software",
+        "support engineer"
+      ]
+    },
+    {
+      "id": "gh_canonical_6076942",
+      "title": "Ubuntu Linux Kernel Engineer - BIOS/Firmware",
+      "company": "Canonical",
+      "ats": "Greenhouse",
+      "location": "Home Based - APAC",
+      "salary": "Competitive",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/6076942",
+      "postedAt": "2026-08-05",
+      "matchScore": 74,
+      "recommendedTrack": "TRACK_B",
+      "tags": [
+        "firmware",
+        "linux"
+      ]
+    },
+    {
+      "id": "gh_canonical_7965671",
+      "title": "Ubuntu Linux Kernel Test Engineer",
+      "company": "Canonical",
+      "ats": "Greenhouse",
+      "location": "Home Based - APAC; Office Based - Beijing, China; Office Based - Taipei, Taiwan",
+      "salary": "Competitive",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/7965671",
+      "postedAt": "2026-08-05",
+      "matchScore": 74,
+      "recommendedTrack": "TRACK_B",
+      "tags": [
+        "test engineer",
+        "linux"
+      ]
+    },
+    {
+      "id": "ab_openai_d4780eac-03ad-4dae-861f-99af22b4287e",
+      "title": "Software Engineer, Full Stack (People Innovation Labs)",
+      "company": "OpenAI",
+      "ats": "Ashby",
+      "location": "US - Remote",
+      "salary": "Competitive",
+      "url": "https://jobs.ashbyhq.com/openai/d4780eac-03ad-4dae-861f-99af22b4287e",
+      "postedAt": "2025-07-22",
+      "matchScore": 74,
+      "recommendedTrack": "TRACK_B",
+      "tags": [
+        "software",
+        "full stack"
+      ]
+    },
+    {
+      "id": "rem_1680495",
+      "title": "Remote Office Assistant",
+      "company": "Coalition Technologies",
+      "ats": "Remotive",
+      "location": "Worldwide",
+      "salary": "$35,3k- $52k",
+      "url": "https://remotive.com/remote-jobs/marketing/remote-office-assistant-1680495",
+      "postedAt": "2026-11-11",
+      "matchScore": 74,
+      "recommendedTrack": "TRACK_B",
+      "tags": [
+        "php",
+        "mysql"
+      ]
+    },
+    {
+      "id": "gh_andurilindustries_5210930007",
+      "title": "Software Engineer, AI Platform",
+      "company": "Anduril",
+      "ats": "Greenhouse",
+      "location": "Boston, Massachusetts, United States",
+      "salary": "Competitive",
+      "url": "https://boards.greenhouse.io/andurilindustries/jobs/5210930007?gh_jid=5210930007",
+      "postedAt": "2026-11-24",
+      "matchScore": 72,
+      "recommendedTrack": "TRACK_B",
+      "tags": [
+        "software",
+        "platform"
+      ]
+    },
+    {
+      "id": "gh_cloudflare_8325834",
+      "title": "Hardware Systems Engineer, AI Hardware",
+      "company": "Cloudflare",
+      "ats": "Greenhouse",
+      "location": "Hybrid",
+      "salary": "Competitive",
+      "url": "https://boards.greenhouse.io/cloudflare/jobs/8325834?gh_jid=8325834",
+      "postedAt": "2026-11-17",
+      "matchScore": 72,
+      "recommendedTrack": "TRACK_B",
+      "tags": [
+        "hardware",
+        "systems engineer"
+      ]
+    },
+    {
+      "id": "gh_canonical_3257589",
+      "title": "Software Engineer - Python - Cloud - graduate level",
+      "company": "Canonical",
+      "ats": "Greenhouse",
+      "location": "Home Based - Americas",
+      "salary": "Competitive",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/3257589",
+      "postedAt": "2026-08-05",
+      "matchScore": 72,
+      "recommendedTrack": "TRACK_B",
+      "tags": [
+        "software",
+        "python"
+      ]
+    },
+    {
+      "id": "ab_openai_3254f6a7-6353-4a77-beec-f37b832c99ae",
+      "title": "Applied AI Engineer, API Platform, Digital Natives",
+      "company": "OpenAI",
+      "ats": "Ashby",
+      "location": "New York City",
+      "salary": "Competitive",
+      "url": "https://jobs.ashbyhq.com/openai/3254f6a7-6353-4a77-beec-f37b832c99ae",
+      "postedAt": "2026-09-29",
+      "matchScore": 72,
+      "recommendedTrack": "TRACK_B",
+      "tags": [
+        "api",
+        "platform"
+      ]
+    },
+    {
+      "id": "ab_openai_5acf4854-1d42-40ca-bff8-4f6f04cdce68",
+      "title": "Machine Learning Engineer, API Multicloud",
+      "company": "OpenAI",
+      "ats": "Ashby",
+      "location": "San Francisco",
+      "salary": "Competitive",
+      "url": "https://jobs.ashbyhq.com/openai/5acf4854-1d42-40ca-bff8-4f6f04cdce68",
+      "postedAt": "2026-08-13",
+      "matchScore": 72,
+      "recommendedTrack": "TRACK_B",
+      "tags": [
+        "api",
+        "platform"
+      ]
+    },
+    {
+      "id": "gh_andurilindustries_5234589007",
+      "title": "Controls SCADA Engineer, Rocket Motor Systems",
+      "company": "Anduril",
+      "ats": "Greenhouse",
+      "location": "McHenry, Mississippi, United States",
+      "salary": "Competitive",
+      "url": "https://boards.greenhouse.io/andurilindustries/jobs/5234589007?gh_jid=5234589007",
+      "postedAt": "2026-11-16",
+      "matchScore": 70,
+      "recommendedTrack": "TRACK_A",
+      "tags": [
+        "scada",
+        "motor",
+        "control"
+      ]
+    }
+  ]
+}

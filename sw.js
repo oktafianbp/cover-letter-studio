@@ -1,5 +1,5 @@
-const CACHE_NAME = "obp-apply-studio-v3";
-const ASSETS = ["./", "./index.html", "./manifest.json", "./icon.svg", "./icon-180.png"];
+const CACHE_NAME = "obp-apply-studio-v4";
+const ASSETS = ["./", "./index.html", "./manifest.json", "./icon.svg", "./icon-180.png", "./vendor/pdf-lib.min.js"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -17,6 +17,16 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
+  if (event.request.url.indexOf("radar_feed.json") !== -1) {
+    event.respondWith(
+      fetch(event.request).then((resp) => {
+        const clone = resp.clone();
+        caches.open(CACHE_NAME).then((c) => c.put(event.request, clone));
+        return resp;
+      }).catch(() => caches.match(event.request))
+    );
+    return;
+  }
   event.respondWith(
     caches.match(event.request).then((cached) => cached || fetch(event.request))
   );
