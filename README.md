@@ -1,10 +1,9 @@
-# Apply Studio v2.0 (Zero-Quota Mobile PWA)
+# Apply Studio v3.0 (Zero-Quota Mobile PWA)
 
-Offline-capable iPhone & Desktop jobseeker command center built without AI API quotas or backend servers.
+Offline-capable iPhone & Desktop jobseeker command center built with zero AI quotas, zero custom domains, and zero paid servers.
 
-## Capabilities
-- **Smart JD Matcher:** Deterministic match score (`0-100`), recommended CV Track (`Track A`, `Track B`, `Master`), blocker alerts, and 1-sentence tailored hook.
-- **Direct Gmail Delivery:** 1-tap Gmail Web Compose, iPhone Gmail App deep-link (`googlegmail://`), iOS Share Sheet `.docx` attachment handoff, and RFC 5322 `.eml` email draft export with embedded `.docx`.
-- **4 Engineering Cover Letter Templates:** English Track A, Track B, Master Hybrid, and Indonesian Formal BUMN (`Aug 2026 - Present`).
-- **Optional Signature Studio (`ON/OFF`):** Toggle per letter; upload PNG or draw signature directly on-screen (stored strictly on-device in `localStorage`).
-- **Quick-Apply Kit & Tracker CRM:** 1-tap copy answers for JobStreet/LinkedIn/Indeed, personalized outreach/follow-up templates, and CSV/local CRM tracking.
+## Capabilities in v3.0
+- **Native Pure-JS PDF 1.4 Generator:** Instant 1-tap A4 selectable-text PDF generation right on iPhone Safari/PWA with clickable portfolio links and optional `/DCTDecode` JPEG signature.
+- **Dynamic Google Drive Checklist + Presets:** Toggle required documents (`Core`, `MNC + Certs`, `Field + SIM A`, `Full BUMN`), add new Google Drive files anytime, or sync live folder contents via your personal Google Apps Script Bridge.
+- **Gmail Draft Bridge (`createDraft` Only):** Saves complete multi-attachment Gmail Drafts directly from iPhone without a running laptop.
+- **5-Tab Mobile UX:** `Radar` (Remotive live jobs + Cloud Radar + 12 portals), `Build` (Smart JD Matcher + Duplicate 30d Guard + Builder), `A4` (Live preview + page-fit meter), `Kit` (Quick-Copy + Outreach + Bilingual STAR Interview Prep + JSON Backup/Restore), and `CRM` Tracker.

@@ -1,4 +1,4 @@
-const CACHE_NAME = "obp-apply-studio-v2";
+const CACHE_NAME = "obp-apply-studio-v3";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./icon.svg", "./icon-180.png"];
 
 self.addEventListener("install", (event) => {
@@ -16,6 +16,7 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("fetch", (event) => {
+  if (event.request.method !== "GET") return;
   event.respondWith(
     caches.match(event.request).then((cached) => cached || fetch(event.request))
   );
