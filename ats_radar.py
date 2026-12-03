@@ -101,7 +101,7 @@ STRICT_ROLE_REJECTS = [
     "glints",
 ]
 
-# Pure software / banking / fintech / web CRUD roles (rejected unless title explicitly carries an Electrical/Hardware/Embedded/IoT/SCADA/Telco signal)
+# Pure non-industrial software / fintech / agency CRUD titles (rejected ONLY when zero electrical/engineering/industrial/IoT context exists)
 PURE_SOFTWARE_CRUD_REJECTS = [
     "backend developer", "back-end developer", "back end developer",
     "backend engineer", "back-end engineer", "back end engineer",
@@ -119,6 +119,26 @@ PURE_SOFTWARE_CRUD_REJECTS = [
     "llm engineer", "machine learning engineer", "ai engineer", "cdp specialist",
     "qa engineer", "quality assurance software", "sdet", "cloud consultant",
     "go-to-market", "alliances", "revops",
+]
+
+# Context cues indicating a Software/Backend/Fullstack/DevOps role belongs to Electrical/Engineering/Industrial/IoT/Energy
+HYBRID_EE_CONTEXT_TERMS = [
+    "electrical", "elektro", "listrik", "power", "energy", "energi", "solar", "plts",
+    "smart grid", "plc", "scada", "hmi", "modbus", "mqtt", "iot", "iiot", "embedded",
+    "firmware", "esp32", "microcontroller", "hardware", "electronics", "elektronika",
+    "instrumentation", "instrumentasi", "automation", "otomasi", "robotics", "mechatronics",
+    "manufacturing", "manufaktur", "industrial", "industri", "plant", "factory", "pabrik",
+    "telco", "telekomunikasi", "telemetry", "telemetri", "linux", "kernel", "data center",
+    "automotive", "otomotif", "railway", "kereta", "semiconductor", "biomedical", "bess",
+    "battery", "utility", "pln", "inka", "pertamina", "schneider", "siemens", "abb",
+    "eaton", "hitachi", "alstom", "yokogawa", "honeywell", "bosch", "astra", "formulatrix",
+    "delos", "maestronic", "canonical", "cloudflare", "grafana", "vale", "freeport",
+]
+
+HARD_NON_EE_SW_REJECTS = [
+    "banking client", "fintech", "e-commerce", "ecommerce", "crypto", "web3", "solidity",
+    "blockchain", "shopify", "wordpress", "game developer", "unity ", "seo ", "digital agency",
+    "ruby on rails", "sap ", "abap", "odoo", "salesforce", "flutter", "react native", "ios ", "swift",
 ]
 
 # Pillar 1: Power Systems, Smart Grid, Protection, Energy/Solar/EV, MEP & Data Center Electrical
@@ -261,13 +281,22 @@ def evaluate_job_strict(title: str, company: str, location: str, text_blob: str 
     hits_p4 = [k for k in PILLAR_HYBRID_MT if _kw_in(k, t_low)]
 
     core_ee_hits = hits_p1 + hits_p2 + hits_p3
-    # Reject pure software / web / mobile / fintech CRUD unless tied explicitly to Core Electrical/Embedded/IoT/Telco/SCADA
-    if any(sw in t_low for sw in PURE_SOFTWARE_CRUD_REJECTS) and not core_ee_hits:
+    sw_title_hit = any(sw in t_low for sw in PURE_SOFTWARE_CRUD_REJECTS)
+    hard_non_ee_sw = any(bad in f"{t_low} {c_low}" for bad in HARD_NON_EE_SW_REJECTS)
+    hybrid_ee_context = [k for k in HYBRID_EE_CONTEXT_TERMS if _kw_in(k, hay)]
+
+    # Reject pure non-industrial software / fintech / banking / agency CRUD roles
+    if hard_non_ee_sw and not core_ee_hits:
         return None
+    if sw_title_hit and not core_ee_hits:
+        # Allow Software/Backend/Fullstack roles ONLY when company or JD has genuine Electrical/Industrial/IoT/Energy/Engineering context!
+        if not hybrid_ee_context:
+            return None
+        hits_p4 = list(dict.fromkeys(hits_p4 + ["hybrid_ee_software"] + hybrid_ee_context[:2]))
 
     # Special guard: generic DevOps/DevSecOps only passes if tied to IoT/Embedded/Network/Hardware/Industrial
     if ("devops" in t_low or "devsecops" in t_low) and not core_ee_hits:
-        if not any(_kw_in(k, hay) for k in ("iot", "iiot", "embedded", "scada", "plc", "network", "hardware", "electrical", "telemetry", "industrial")):
+        if not hybrid_ee_context:
             return None
 
     # Special guard: generic Management Trainee / Project / Site / Production Engineer must NOT be pure HR/Sales/Civil/Retail/F&B
@@ -275,9 +304,7 @@ def evaluate_job_strict(title: str, company: str, location: str, text_blob: str 
         non_tech_mt = ("sales", "marketing", "retail", "store", "restaurant", "f&b", "outlet", "branch", "credit", "funding", "relationship", "accounting", "finance", "hr", "supply chain", "logistics", "sipil", "civil", "arsitek")
         if any(bad in f"{t_low} {blob_low[:200]}" for bad in non_tech_mt):
             return None
-        # Reject generic non-electrical company titles like "Software Engineer" caught earlier
         if any(t in t_low for t in ("project engineer", "site engineer", "production engineer", "manufacturing engineer")):
-            # Require at least 1 electrical/automation/industrial cue in title/company/body if body exists
             if blob_low and any(bad in blob_low for bad in ("teknik sipil", "s1 sipil", "civil engineering", "kimia", "textile", "garment", "jahit")):
                 return None
 
@@ -288,14 +315,14 @@ def evaluate_job_strict(title: str, company: str, location: str, text_blob: str 
     # Determine primary pillar & recommended CV track (TRACK_A = default Electrical & Automation)
     if hits_p1 or hits_p2:
         pillar = "POWER_ENERGY" if len(hits_p1) >= len(hits_p2) else "AUTOMATION_PLC"
-        track = "TRACK_A"
+        track = "TRACK_B" if (sw_title_hit and not hits_p1) else "TRACK_A"
     elif hits_p3:
         pillar = "EMBEDDED_TELCO_BIO"
-        is_sw_heavy = any(k in t_low for k in ("linux", "kernel", "devsecops", "firmware", "software", "iot platform"))
+        is_sw_heavy = sw_title_hit or any(k in t_low for k in ("linux", "kernel", "devsecops", "firmware", "software", "iot platform"))
         track = "TRACK_B" if is_sw_heavy else "TRACK_A"
     else:
-        pillar = "HYBRID_GRADUATE"
-        if any(k in t_low for k in ("linux", "devsecops", "operations support system")):
+        pillar = "HYBRID_EE_SOFTWARE" if (sw_title_hit or "hybrid_ee_software" in hits_p4) else "HYBRID_GRADUATE"
+        if sw_title_hit or any(k in t_low for k in ("linux", "devsecops", "operations support system")):
             track = "TRACK_B"
         else:
             track = "MASTER"
@@ -304,24 +331,24 @@ def evaluate_job_strict(title: str, company: str, location: str, text_blob: str 
     is_junior = any(jr in t_low for jr in ("fresh", "junior", "graduate", "associate", "entry", "trainee", "odp", "enabler"))
 
     # Transcript-aligned unified scoring:
-    # - Indonesia Core Electrical (Power/Smart Grid/Protection/Solar/PLC/SCADA/Instrumentation/FSE/Embedded/Telco/Biomed): 84 - 98
-    # - Indonesia Hybrid Engineering / MT / Industrial Systems: 78 - 86
+    # - Indonesia Core Electrical (Power/Smart Grid/Protection/Solar/PLC/SCADA/Instrumentation/FSE/Embedded/Telco/Biomed): 86 - 98
+    # - Indonesia Hybrid Electrical+Software / Industrial Software / IIoT / Engineering MT: 80 - 89
     # - Worldwide Remote Embedded / IoT / Hardware / Linux / Electrical: 65 - 77
     if is_id:
         if core_ee_hits:
-            score = 84 + min(8, len(core_ee_hits) * 3)
+            score = 86 + min(6, len(core_ee_hits) * 3)
             if is_mnc_ee:
                 score += 6
             if is_junior:
-                score += 3
+                score += 2
             score = min(98, score)
         else:
-            score = 78 + min(4, len(hits_p4) * 2)
+            score = 80 + min(4, len(hybrid_ee_context) * 2)
             if is_mnc_ee:
                 score += 4
             if is_junior:
                 score += 2
-            score = min(86, score)
+            score = min(89, score)
     else:
         if core_ee_hits:
             score = 68 + min(6, len(core_ee_hits) * 2)
@@ -329,8 +356,8 @@ def evaluate_job_strict(title: str, company: str, location: str, text_blob: str 
                 score += 3
             score = min(77, score)
         else:
-            score = 65 + (3 if is_junior else 0)
-            score = min(72, score)
+            score = 66 + (3 if is_junior else 0) + (2 if hybrid_ee_context else 0)
+            score = min(74, score)
 
     return {
         "score": score,
