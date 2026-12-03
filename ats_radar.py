@@ -25,9 +25,12 @@ Strictly rejects:
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import datetime as dt
+import html as html_lib
 import json
 import os
 import re
+import time
+import urllib.parse
 import urllib.request
 
 # Curated public ATS boards with genuine Embedded/IoT/Hardware/Linux/Infra Worldwide/APAC roles
@@ -461,7 +464,7 @@ def fetch_remote_aggregators() -> list[dict]:
     return out
 
 
-def load_public_id_jobs_from_tracker(tracker_csv: str, max_id_jobs: int = 25) -> list[dict]:
+def load_public_id_jobs_from_tracker(tracker_csv: str, max_id_jobs: int = 75) -> list[dict]:
     """Export strictly ZERO-PII public Indonesia Electrical job cards into radar_feed.json so iPhone PWA also sees Indonesia core roles first."""
     import csv
     if not tracker_csv or not os.path.isfile(tracker_csv):
@@ -474,10 +477,7 @@ def load_public_id_jobs_from_tracker(tracker_csv: str, max_id_jobs: int = 25) ->
             if st not in ("DISCOVERED", "DRAFT_READY"):
                 continue
             url = str(r.get("hr_email_or_url") or "").strip()
-            if not is_specific_job_url(url) or "@" in url:
-                continue
-            # Never leak Gmail tracking params or private links
-            if "glints" in url.lower():
+            if not is_specific_job_url(url) or "@" in url or "glints" in url.lower():
                 continue
             clean_url = url.split("&qd=")[0].split("&tk=")[0]
             title = str(r.get("role") or "").strip()
@@ -504,7 +504,10 @@ def load_public_id_jobs_from_tracker(tracker_csv: str, max_id_jobs: int = 25) ->
                 "location": loc,
                 "salary": str(r.get("salary_info") or "Not Disclosed"),
                 "url": clean_url,
+                "altUrls": str(r.get("alt_urls") or ""),
                 "postedAt": str(r.get("discovered_date") or "")[:10],
+                "firstSeen": str(r.get("discovered_date") or "")[:10],
+                "lastSeen": str(r.get("last_seen_date") or r.get("discovered_date") or "")[:10],
                 "matchScore": ev["score"],
                 "recommendedTrack": ev["track"],
                 "pillar": ev["pillar"],
@@ -515,38 +518,234 @@ def load_public_id_jobs_from_tracker(tracker_csv: str, max_id_jobs: int = 25) ->
     return out[:max_id_jobs]
 
 
-def collect_ats_radar(max_jobs: int = 45, tracker_csv: str = "") -> dict:
+LINKEDIN_ID_GUEST_QUERIES = [
+    ("LinkedIn ID", "Electrical Engineer"),
+    ("LinkedIn ID", "Automation Engineer"),
+    ("LinkedIn ID", "PLC SCADA"),
+    ("LinkedIn ID", "Field Service"),
+    ("LinkedIn ID", "Power Solar Energy Engineer"),
+    ("LinkedIn ID", "Embedded IoT Telecommunication Engineer"),
+    ("LinkedIn ID", "Industrial IoT SCADA Software Engineer"),
+]
+
+_CLOUD_CO_NOISE = re.compile(
+    r"\b(pt|cv|tbk|persero|indonesia|group|east\s+asia|asia\s+pacific|apac|pte|ltd|inc|llc|corp|corporation|gmbh|limited|holdings|holding|co)\b",
+    re.I,
+)
+
+
+def _cloud_portal_id(url: str) -> str:
+    low = (url or "").strip().lower()
+    if not low:
+        return ""
+    if "linkedin.com" in low:
+        m = re.search(r"/(?:comm/)?jobs/view/(?:[^/?#]*-)?(\d{6,})", low)
+        if m:
+            return f"linkedin:{m.group(1)}"
+    if "jobstreet." in low or "seek.com" in low:
+        m = re.search(r"/(?:id/)?job/(\d+)", low)
+        if m:
+            return f"jobstreet:{m.group(1)}"
+    if "indeed.com" in low:
+        m = re.search(r"[?&](?:v)?jk=([a-z0-9]+)", low)
+        if m:
+            return f"indeed:{m.group(1)}"
+    return low.split("#")[0].rstrip("/")
+
+
+def _cloud_norm_co(name: str) -> str:
+    c = re.sub(r"[^a-z0-9]+", " ", _CLOUD_CO_NOISE.sub(" ", (name or "").lower())).strip()
+    return c or re.sub(r"[^a-z0-9]+", " ", (name or "").lower()).strip()
+
+
+def _cloud_norm_role(role: str) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", (role or "").lower().replace("&", " and ")).strip()
+
+
+def _cloud_same_job(a: dict, b: dict) -> bool:
+    ida = _cloud_portal_id(a.get("url", ""))
+    idb = _cloud_portal_id(b.get("url", ""))
+    if ida and idb and ida == idb:
+        return True
+    ca, cb = _cloud_norm_co(a.get("company", "")), _cloud_norm_co(b.get("company", ""))
+    ra, rb = _cloud_norm_role(a.get("title", "")), _cloud_norm_role(b.get("title", ""))
+    if not ca or not cb or not ra or not rb:
+        return False
+    if ca != cb and not (len(ca) >= 3 and ca in cb.split()) and not (len(cb) >= 3 and cb in ca.split()) and not (len(ca) >= 4 and len(cb) >= 4 and (ca in cb or cb in ca)):
+        return False
+    if ra == rb:
+        return True
+    ta, tb = set(ra.split()), set(rb.split())
+    return (len(ta & tb) / len(ta | tb)) >= 0.85
+
+
+def _fetch_linkedin_guest_single(kw_tuple: tuple[str, str], pages: int = 2) -> list[dict]:
+    _, kw = kw_tuple
+    out = []
+    for p in range(1, max(1, pages) + 1):
+        params = urllib.parse.urlencode({
+            "keywords": kw,
+            "location": "Indonesia",
+            "f_TPR": "r604800",
+            "sortBy": "DD",
+            "start": str((p - 1) * 25),
+        })
+        url = f"https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?{params}"
+        try:
+            req = urllib.request.Request(
+                url,
+                headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130.0.0.0 Safari/537.36"},
+            )
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                raw_html = resp.read().decode("utf-8", "ignore")
+            blocks = re.split(r'(?=<div[^>]+class="[^"]*base-card[^"]*")', raw_html)
+            page_hits = 0
+            for blk in blocks:
+                lm = re.search(r'href="(https://[^"]*linkedin\.com/jobs/view/[^"?]+)', blk)
+                tm = re.search(r'class="[^"]*base-search-card__title[^"]*"[^>]*>(.*?)</h', blk, re.S)
+                cm = re.search(r'class="[^"]*base-search-card__subtitle[^"]*"[^>]*>(.*?)</h', blk, re.S)
+                locm = re.search(r'class="[^"]*job-search-card__location[^"]*"[^>]*>(.*?)</span', blk, re.S)
+                if not lm or not tm:
+                    continue
+                clean_s = lambda s: re.sub(r"\s+", " ", html_lib.unescape(re.sub(r"<[^>]+>", " ", s or ""))).strip()
+                href = html_lib.unescape(lm.group(1)).split("?")[0].strip()
+                title = clean_s(tm.group(1))
+                company = clean_s(cm.group(1)) if cm else "LinkedIn Indonesia"
+                loc = clean_s(locm.group(1)) if locm else "Indonesia"
+                if not title or "***" in title or "***" in company:
+                    continue
+                page_hits += 1
+                ev = evaluate_job_strict(title, company, loc, "", "LinkedIn ID")
+                if not ev:
+                    continue
+                out.append({
+                    "id": _cloud_portal_id(href).replace(":", "_"),
+                    "title": title,
+                    "company": company,
+                    "ats": "LinkedIn ID",
+                    "location": loc,
+                    "salary": "Competitive",
+                    "url": href,
+                    "postedAt": dt.date.today().isoformat(),
+                    "matchScore": ev["score"],
+                    "recommendedTrack": ev["track"],
+                    "pillar": ev["pillar"],
+                    "isIndonesia": True,
+                    "tags": ev["tags"],
+                })
+            if page_hits == 0:
+                break
+            if p < pages:
+                time.sleep(0.35)
+        except Exception:
+            break
+    return out
+
+
+def fetch_linkedin_indonesia_guest(pages_per_query: int = 2) -> list[dict]:
+    if pages_per_query <= 0:
+        return []
+    found = []
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        for res in pool.map(lambda q: _fetch_linkedin_guest_single(q, pages=pages_per_query), LINKEDIN_ID_GUEST_QUERIES):
+            found.extend(res)
+    return found
+
+
+def merge_cloud_radar_feed(existing_path: str, fresh_jobs: list[dict], max_jobs: int = 120) -> tuple[list[dict], dict]:
+    today = dt.date.today().isoformat()
+    cutoff = (dt.date.today() - dt.timedelta(days=14)).isoformat()
+    retained = []
+    if existing_path and os.path.isfile(existing_path):
+        try:
+            prev = json.load(open(existing_path, "r", encoding="utf-8"))
+            for old in prev.get("jobs", []):
+                url = str(old.get("url") or "").strip()
+                if not is_specific_job_url(url) or "glints" in url.lower():
+                    continue
+                ls = str(old.get("lastSeen") or old.get("postedAt") or today)[:10]
+                if ls < cutoff:
+                    continue
+                ev = evaluate_job_strict(old.get("title", ""), old.get("company", ""), old.get("location", ""), " ".join(old.get("tags") or []), old.get("ats", ""))
+                if not ev:
+                    continue
+                old_clean = dict(old)
+                old_clean["matchScore"] = ev["score"]
+                old_clean["recommendedTrack"] = ev["track"]
+                old_clean["isIndonesia"] = ev["isIndonesia"]
+                old_clean["firstSeen"] = str(old.get("firstSeen") or old.get("postedAt") or today)[:10]
+                old_clean["lastSeen"] = ls
+                old_clean["isNew"] = old_clean["firstSeen"] == today
+                retained.append(old_clean)
+        except Exception:
+            retained = []
+
+    consolidated = list(retained)
+    new_count = 0
+    dup_count = 0
+    for item in fresh_jobs:
+        ev = evaluate_job_strict(item.get("title", ""), item.get("company", ""), item.get("location", ""), " ".join(item.get("tags") or []), item.get("ats", ""))
+        if not ev:
+            continue
+        inc = dict(item)
+        inc.setdefault("firstSeen", today)
+        inc["lastSeen"] = today
+        matched_idx = -1
+        for i, ex in enumerate(consolidated):
+            if _cloud_same_job(ex, inc):
+                matched_idx = i
+                break
+        if matched_idx >= 0:
+            ex = consolidated[matched_idx]
+            ex["lastSeen"] = today
+            if inc.get("firstSeen", today) < ex.get("firstSeen", today):
+                ex["firstSeen"] = inc["firstSeen"]
+            ex["isNew"] = ex["firstSeen"] == today
+            ex["matchScore"] = max(int(ex.get("matchScore") or 0), int(inc.get("matchScore") or 0))
+            if inc.get("url") and inc["url"] != ex.get("url"):
+                alts = [u.strip() for u in str(ex.get("altUrls") or "").split(" | ") if u.strip()]
+                if inc["url"] not in alts:
+                    alts.append(inc["url"])
+                    ex["altUrls"] = " | ".join(alts[:3])
+            dup_count += 1
+        else:
+            inc["firstSeen"] = inc.get("firstSeen") or today
+            inc["lastSeen"] = today
+            inc["isNew"] = inc["firstSeen"] == today
+            consolidated.append(inc)
+            new_count += 1
+
+    consolidated.sort(
+        key=lambda x: (1 if x.get("isIndonesia") else 0, 1 if x.get("isNew") else 0, int(x.get("matchScore") or 0)),
+        reverse=True,
+    )
+    return consolidated[:max_jobs], {"new_added": new_count, "duplicates_skipped": dup_count, "retained_active": len(retained)}
+
+
+def collect_ats_radar(max_jobs: int = 120, tracker_csv: str = "", linkedin_pages: int = 2, existing_out: str = "") -> dict:
     all_jobs = []
     if tracker_csv:
-        all_jobs.extend(load_public_id_jobs_from_tracker(tracker_csv, max_id_jobs=28))
+        all_jobs.extend(load_public_id_jobs_from_tracker(tracker_csv, max_id_jobs=75))
+    if linkedin_pages > 0:
+        all_jobs.extend(fetch_linkedin_indonesia_guest(pages_per_query=linkedin_pages))
     with ThreadPoolExecutor(max_workers=6) as pool:
         for res in pool.map(fetch_board_jobs, PUBLIC_ATS_BOARDS):
             all_jobs.extend(res)
     all_jobs.extend(fetch_remote_aggregators())
 
-    seen_keys = set()
-    deduped = []
-    all_jobs.sort(key=lambda x: (1 if x.get("isIndonesia") else 0, x["matchScore"]), reverse=True)
-    for item in all_jobs:
-        k = re.sub(r"[^a-z0-9]+", "", (item["company"] + item["title"]).lower())
-        if k in seen_keys:
-            continue
-        seen_keys.add(k)
-        deduped.append(item)
-        if len(deduped) >= max_jobs:
-            break
-
+    deduped, dedup_stats = merge_cloud_radar_feed(existing_out, all_jobs, max_jobs=max_jobs)
     return {
         "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
-        "focus": "Electrical Engineering (Power, Smart Grid, Protection, Solar, PLC/SCADA, Instrumentation, Embedded/IoT, Telco, Biomedical)",
-        "sourcesScanned": len(PUBLIC_ATS_BOARDS) + 3 + (3 if tracker_csv and os.path.isfile(tracker_csv) else 0),
+        "focus": "Electrical Engineering (Power, Smart Grid, Protection, Solar, PLC/SCADA, Instrumentation, Embedded/IoT, Telco, Biomedical + Industrial Software)",
+        "sourcesScanned": len(PUBLIC_ATS_BOARDS) + 3 + (7 if linkedin_pages > 0 else 0) + (3 if tracker_csv and os.path.isfile(tracker_csv) else 0),
         "totalMatchedBeforeCap": len(all_jobs),
+        "dedupStats": dedup_stats,
         "jobs": deduped,
     }
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Apply Studio v5.1 Electrical Engineering-First Precision Radar")
+    parser = argparse.ArgumentParser(description="Apply Studio v6.0 24/7 Cloud + Local Electrical Precision Radar")
     parser.add_argument(
         "--out",
         default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "pwa", "radar_feed.json"),
@@ -557,16 +756,23 @@ def main() -> None:
         default="",
         help="Optional path to APPLICATION_TRACKER.csv to include public zero-PII Indonesia Electrical job links",
     )
-    parser.add_argument("--max-jobs", type=int, default=45)
+    parser.add_argument("--linkedin-pages", type=int, default=2, help="LinkedIn Guest API pages per EE query (0 to skip)")
+    parser.add_argument("--max-jobs", type=int, default=120)
     args = parser.parse_args()
 
-    payload = collect_ats_radar(max_jobs=args.max_jobs, tracker_csv=args.include_tracker)
+    payload = collect_ats_radar(
+        max_jobs=args.max_jobs,
+        tracker_csv=args.include_tracker,
+        linkedin_pages=args.linkedin_pages,
+        existing_out=args.out,
+    )
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
     size_kb = os.path.getsize(args.out) / 1024.0
     id_n = sum(1 for j in payload["jobs"] if j.get("isIndonesia"))
-    print(f"[ATS_RADAR v5.1] Scanned {payload['sourcesScanned']} sources -> saved {len(payload['jobs'])} EE-focused jobs (ID={id_n}, Remote={len(payload['jobs'])-id_n}) to {args.out} ({size_kb:.1f} KB)")
+    new_n = sum(1 for j in payload["jobs"] if j.get("isNew"))
+    print(f"[ATS_RADAR v6.0] Scanned {payload['sourcesScanned']} sources -> saved {len(payload['jobs'])} EE-focused jobs (ID={id_n}, Remote={len(payload['jobs'])-id_n}, BARU={new_n}) to {args.out} ({size_kb:.1f} KB)")
 
 
 if __name__ == "__main__":

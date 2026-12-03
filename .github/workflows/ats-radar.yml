@@ -20,8 +20,8 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run Direct ATS Public JSON Radar
-        run: python ats_radar.py --out radar_feed.json --max-jobs 45
+      - name: Run Cloud 24/7 Electrical Engineering JSON Radar
+        run: python ats_radar.py --out radar_feed.json --max-jobs 120 --linkedin-pages 2
 
       - name: Commit updated radar_feed.json if changed
         run: |

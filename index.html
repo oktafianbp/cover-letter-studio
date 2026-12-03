@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Apply Studio v4.0 - Oktafian Bayu Prakosa, S.T.</title>
+  <title>Apply Studio v6.0 - Oktafian Bayu Prakosa, S.T.</title>
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#9A3412">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1098,21 +1098,38 @@ details > summary {
           <div class="card-head">
             <h2 class="card-title">Electrical Engineering Precision Radar (Indonesia + Worldwide)</h2>
           </div>
-          <p class="card-desc">Berbasis Ijazah &amp; Transkrip S.T. Teknik Elektro UII: Power, Smart Grid, Proteksi, PLTS, PLC/SCADA, Instrumentasi, Field Service, Embedded/IoT &amp; Telco (tanpa spam backend CRUD/fintech/US-Only).</p>
+          <p class="card-desc">Tetap update 24/7 walaupun laptop mati: menggabungkan Cloud LinkedIn ID, Gmail Alerts (JobStreet/Indeed), dan Worldwide Embedded/IoT (bebas duplikat &amp; 0 kuota AI).</p>
           <div class="form-grid two-col" style="margin-bottom:10px">
             <div class="field">
-              <label for="radarQueryInput">Kata Kunci Posisi</label>
-              <input type="text" id="radarQueryInput" value="Electrical Power Automation Engineer" placeholder="Electrical, Power, PLC, SCADA, Solar, Telco..." />
+              <label for="radarQueryInput">Cari Posisi / Perusahaan / Kota</label>
+              <input type="text" id="radarQueryInput" value="" placeholder="Cari Electrical, PLC, Solar, Jakarta, Gresik..." />
             </div>
             <div class="field">
-              <label for="radarLocInput">Lokasi</label>
-              <input type="text" id="radarLocInput" value="Indonesia" placeholder="Indonesia / Singapore / Remote" />
+              <label for="radarLocInput">Filter Lokasi (Opsional)</label>
+              <input type="text" id="radarLocInput" value="" placeholder="Indonesia / Jakarta / Batam / Remote" />
             </div>
           </div>
-          <div class="btn-row" style="margin-bottom:12px">
-            <button type="button" id="fetchRemotiveBtn" class="btn btn-primary">Muat Live Precision Radar</button>
-            <button type="button" id="pullCloudRadarBtn" class="btn btn-soft">Pull Cloud Radar (Gmail)</button>
+          <div id="radarFilterChips" class="pill-group" style="margin-bottom:10px">
+            <button type="button" class="pill-btn active" data-radar-chip="ALL">Semua</button>
+            <button type="button" class="pill-btn" data-radar-chip="NEW">BARU Hari Ini</button>
+            <button type="button" class="pill-btn" data-radar-chip="JobStreet">JobStreet</button>
+            <button type="button" class="pill-btn" data-radar-chip="LinkedIn">LinkedIn</button>
+            <button type="button" class="pill-btn" data-radar-chip="Indeed">Indeed</button>
+            <button type="button" class="pill-btn" data-radar-chip="Remote">Remote</button>
+            <button type="button" class="pill-btn" data-radar-chip="TRACK_A">TRACK_A</button>
+            <button type="button" class="pill-btn" data-radar-chip="TRACK_B">TRACK_B</button>
           </div>
+          <label class="toggle-line" style="margin-bottom:10px">
+            <input type="checkbox" id="radarHideAppliedChk" checked />
+            <span>Sembunyikan lowongan yang sudah saya lamar (CRM / Sheets)</span>
+          </label>
+          <div class="btn-row" style="margin-bottom:10px">
+            <button type="button" id="fetchRemotiveBtn" class="btn btn-primary">Muat Cloud Radar Terbaru</button>
+            <button type="button" id="pullCloudRadarBtn" class="btn btn-soft">Pull Gmail + Sheets Bridge</button>
+            <button type="button" id="downloadMobileXlsxBtn" class="btn btn-soft">Unduh Excel (.xlsx) di HP</button>
+            <button type="button" id="openSheetsLiveBtn" class="btn btn-soft">Buka Google Sheets Live</button>
+          </div>
+          <div id="radarCountInfo" style="font-size:12px; color:var(--muted); margin-bottom:8px; font-weight:600"></div>
           <div id="radarFeedMount" class="check-list"></div>
         </div>
 
@@ -3930,6 +3947,251 @@ window.STUDIO_CONFIG = {"mode": "pwa", "embeddedSignatureDataUrl": "", "embedded
 
   </script>
   <script>
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) {
+    module.exports = factory();
+  } else {
+    root.StudioExcelClient = factory();
+  }
+}(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  var CRC_TABLE = (function () {
+    var t = new Uint32Array(256);
+    for (var n = 0; n < 256; n++) {
+      var c = n;
+      for (var k = 0; k < 8; k++) {
+        c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      }
+      t[n] = c >>> 0;
+    }
+    return t;
+  }());
+
+  function crc32(bytes) {
+    var c = 0xFFFFFFFF;
+    for (var i = 0; i < bytes.length; i++) {
+      c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+    }
+    return (c ^ 0xFFFFFFFF) >>> 0;
+  }
+
+  function utf8(str) {
+    if (typeof TextEncoder !== 'undefined') return new TextEncoder().encode(String(str));
+    return new Uint8Array(Buffer.from(String(str), 'utf8'));
+  }
+
+  function xmlEsc(s) {
+    return String(s == null ? '' : s)
+      .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, ' ')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function colLetter(idx) {
+    var s = '';
+    var n = idx;
+    while (n > 0) {
+      var rem = (n - 1) % 26;
+      s = String.fromCharCode(65 + rem) + s;
+      n = Math.floor((n - 1) / 26);
+    }
+    return s;
+  }
+
+  function buildStoreZip(entries) {
+    var localParts = [];
+    var cdParts = [];
+    var offset = 0;
+    for (var i = 0; i < entries.length; i++) {
+      var nameBytes = utf8(entries[i].name);
+      var dataBytes = typeof entries[i].data === 'string' ? utf8(entries[i].data) : entries[i].data;
+      var sum = crc32(dataBytes);
+      var lfh = new Uint8Array(30 + nameBytes.length);
+      var lv = new DataView(lfh.buffer);
+      lv.setUint32(0, 0x04034B50, true);
+      lv.setUint16(4, 20, true);
+      lv.setUint16(6, 0x0800, true);
+      lv.setUint16(8, 0, true);
+      lv.setUint16(10, 0, true);
+      lv.setUint16(12, 0, true);
+      lv.setUint32(14, sum, true);
+      lv.setUint32(18, dataBytes.length, true);
+      lv.setUint32(22, dataBytes.length, true);
+      lv.setUint16(26, nameBytes.length, true);
+      lv.setUint16(28, 0, true);
+      lfh.set(nameBytes, 30);
+      localParts.push(lfh, dataBytes);
+
+      var cdh = new Uint8Array(46 + nameBytes.length);
+      var cv = new DataView(cdh.buffer);
+      cv.setUint32(0, 0x02014B50, true);
+      cv.setUint16(4, 20, true);
+      cv.setUint16(6, 20, true);
+      cv.setUint16(8, 0x0800, true);
+      cv.setUint16(10, 0, true);
+      cv.setUint16(12, 0, true);
+      cv.setUint16(14, 0, true);
+      cv.setUint32(16, sum, true);
+      cv.setUint32(20, dataBytes.length, true);
+      cv.setUint32(24, dataBytes.length, true);
+      cv.setUint16(28, nameBytes.length, true);
+      cv.setUint16(30, 0, true);
+      cv.setUint16(32, 0, true);
+      cv.setUint16(34, 0, true);
+      cv.setUint16(36, 0, true);
+      cv.setUint32(38, 0, true);
+      cv.setUint32(42, offset, true);
+      cdh.set(nameBytes, 46);
+      cdParts.push(cdh);
+
+      offset += lfh.length + dataBytes.length;
+    }
+
+    var cdSize = cdParts.reduce(function (a, b) { return a + b.length; }, 0);
+    var eocd = new Uint8Array(22);
+    var ev = new DataView(eocd.buffer);
+    ev.setUint32(0, 0x06054B50, true);
+    ev.setUint16(4, 0, true);
+    ev.setUint16(6, 0, true);
+    ev.setUint16(8, entries.length, true);
+    ev.setUint16(10, entries.length, true);
+    ev.setUint32(12, cdSize, true);
+    ev.setUint32(16, offset, true);
+    ev.setUint16(20, 0, true);
+
+    var totalLen = offset + cdSize + eocd.length;
+    var out = new Uint8Array(totalLen);
+    var ptr = 0;
+    for (var j = 0; j < localParts.length; j++) { out.set(localParts[j], ptr); ptr += localParts[j].length; }
+    for (var k = 0; k < cdParts.length; k++) { out.set(cdParts[k], ptr); ptr += cdParts[k].length; }
+    out.set(eocd, ptr);
+    return out;
+  }
+
+  function cellXml(r, c, val, styleId, isNum, formula) {
+    var ref = colLetter(c) + r;
+    if (formula) {
+      return '<c r="' + ref + '" s="' + styleId + '" t="str"><f>' + xmlEsc(formula) + '</f><v>' + xmlEsc(val) + '</v></c>';
+    }
+    if (isNum && !isNaN(Number(val)) && val !== '') {
+      return '<c r="' + ref + '" s="' + styleId + '" t="n"><v>' + Math.round(Number(val)) + '</v></c>';
+    }
+    return '<c r="' + ref + '" s="' + styleId + '" t="inlineStr"><is><t xml:space="preserve">' + xmlEsc(val) + '</t></is></c>';
+  }
+
+  function buildSheetXml(headers, rows, widths) {
+    var cols = widths.map(function (w, i) {
+      return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>';
+    }).join('');
+    var hdrXml = '<row r="1" ht="24" customHeight="1">' + headers.map(function (h, i) { return cellXml(1, i + 1, h, 1); }).join('') + '</row>';
+    var bodyXml = rows.map(function (row, idx) {
+      var rNum = idx + 2;
+      var cells = row.map(function (spec, ci) {
+        return cellXml(rNum, ci + 1, spec[0], spec[1] || 0, !!spec[2], spec[3] || '');
+      }).join('');
+      return '<row r="' + rNum + '">' + cells + '</row>';
+    }).join('');
+    var maxRow = Math.max(1, rows.length + 1);
+    var maxCol = colLetter(headers.length);
+    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+      '<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>' +
+      '<cols>' + cols + '</cols><sheetData>' + hdrXml + bodyXml + '</sheetData>' +
+      '<autoFilter ref="A1:' + maxCol + maxRow + '"/></worksheet>';
+  }
+
+  function generateWorkbookBytes(radarJobs, crmRows) {
+    var jobs = Array.isArray(radarJobs) ? radarJobs : [];
+    var crm = Array.isArray(crmRows) ? crmRows : [];
+
+    var s1Headers = ['No', 'Label', 'Skor', 'Track CV', 'Perusahaan', 'Posisi', 'Lokasi', 'Gaji', 'Portal', 'Buka Link', 'Ditemukan'];
+    var s1Rows = jobs.map(function (j, i) {
+      var u = String(j.url || '').replace(/"/g, '""');
+      var f = (u.indexOf('http') === 0 && u.length <= 245) ? ('HYPERLINK("' + u + '","Buka Lowongan")') : '';
+      return [
+        [i + 1, 3, true],
+        [j.isNew ? 'BARU HARI INI' : 'AKTIF', j.isNew ? 2 : 0],
+        [j.matchScore || 80, 3, true],
+        [j.recommendedTrack || 'TRACK_A', 3],
+        [j.company || '', 0],
+        [j.title || '', 0],
+        [j.location || 'Indonesia', 0],
+        [j.salary || 'Cek Portal', 0],
+        [j.ats || 'Cloud', 0],
+        [f ? 'Buka Lowongan' : (j.url || ''), 4, false, f],
+        [j.firstSeen || j.postedAt || '', 3]
+      ];
+    });
+    var s1Widths = [6, 15, 7, 11, 28, 40, 22, 18, 16, 16, 14];
+
+    var s2Headers = ['No', 'Status', 'Perusahaan', 'Posisi', 'Portal', 'Tanggal', 'Follow-Up', 'Link'];
+    var s2Rows = crm.map(function (r, i) {
+      var u = String(r.url || '').replace(/"/g, '""');
+      var f = (u.indexOf('http') === 0 && u.length <= 245) ? ('HYPERLINK("' + u + '","Buka Link")') : '';
+      return [
+        [i + 1, 3, true],
+        [r.status || 'Submitted', 2],
+        [r.company || '', 0],
+        [r.role || '', 0],
+        [r.source || '', 0],
+        [r.date || '', 3],
+        [r.followUpDate || '', 3],
+        [f ? 'Buka Link' : (r.url || ''), 4, false, f]
+      ];
+    });
+    var s2Widths = [6, 14, 28, 38, 16, 13, 13, 18];
+
+    var contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+      '<Default Extension="xml" ContentType="application/xml"/>' +
+      '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+      '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' +
+      '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' +
+      '<Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' +
+      '</Types>';
+    var rootRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>' +
+      '</Relationships>';
+    var workbookXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+      '<sheets><sheet name="Lowongan Siap Lamar" sheetId="1" r:id="rId1"/><sheet name="Sudah Dilamar (CRM)" sheetId="2" r:id="rId2"/></sheets></workbook>';
+    var wbRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>' +
+      '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/>' +
+      '<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
+      '</Relationships>';
+    var stylesXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+      '<fonts count="5"><font><sz val="10"/><name val="Calibri"/><color rgb="FF18181B"/></font><font><b/><sz val="10"/><name val="Calibri"/><color rgb="FFFFFFFF"/></font><font><b/><sz val="10"/><name val="Calibri"/><color rgb="FF166534"/></font><font><b/><sz val="10"/><name val="Calibri"/><color rgb="FF18181B"/></font><font><u/><sz val="10"/><name val="Calibri"/><color rgb="FF0369A1"/></font></fonts>' +
+      '<fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1E293B"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFDCFCE7"/></patternFill></fill></fills>' +
+      '<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FFE2E8F0"/></left><right style="thin"><color rgb="FFE2E8F0"/></right><top style="thin"><color rgb="FFE2E8F0"/></top><bottom style="thin"><color rgb="FFE2E8F0"/></bottom><diagonal/></border></borders>' +
+      '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+      '<cellXfs count="5"><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1"/><xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"/><xf numFmtId="0" fontId="2" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"/><xf numFmtId="0" fontId="3" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1"/><xf numFmtId="0" fontId="4" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1"/></cellXfs></styleSheet>';
+
+    return buildStoreZip([
+      { name: '[Content_Types].xml', data: contentTypes },
+      { name: '_rels/.rels', data: rootRels },
+      { name: 'xl/workbook.xml', data: workbookXml },
+      { name: 'xl/_rels/workbook.xml.rels', data: wbRels },
+      { name: 'xl/styles.xml', data: stylesXml },
+      { name: 'xl/worksheets/sheet1.xml', data: buildSheetXml(s1Headers, s1Rows, s1Widths) },
+      { name: 'xl/worksheets/sheet2.xml', data: buildSheetXml(s2Headers, s2Rows, s2Widths) }
+    ]);
+  }
+
+  return {
+    generateWorkbookBytes: generateWorkbookBytes
+  };
+}));
+
+  </script>
+  <script>
 (function () {
   'use strict';
 
@@ -3937,6 +4199,7 @@ window.STUDIO_CONFIG = {"mode": "pwa", "embeddedSignatureDataUrl": "", "embedded
   var PdfMod = window.StudioPdf;
   var DocxMod = window.StudioDocx;
   var PdfMerger = window.StudioPdfMerger;
+  var ExcelMod = window.StudioExcelClient;
   var CFG = window.STUDIO_CONFIG || {};
 
   var KEYS = {
@@ -4011,6 +4274,8 @@ window.STUDIO_CONFIG = {"mode": "pwa", "embeddedSignatureDataUrl": "", "embedded
 
   var trackerRows = loadJson(KEYS.TRACKER, []);
   var radarJobs = loadJson(KEYS.RADAR, []);
+  var lastSheetUrl = loadJson('obp_apply_studio_v6_sheet_url', '');
+  var currentRadarChip = 'ALL';
   var localExtraFiles = [];
   var lastMergedPdf = null;
   var currentAnalysis = null;
@@ -4481,6 +4746,110 @@ window.STUDIO_CONFIG = {"mode": "pwa", "embeddedSignatureDataUrl": "", "embedded
     }
   }
 
+  function normCompanyJs(s) {
+    return String(s || '').toLowerCase()
+      .replace(/\b(pt|cv|tbk|persero|indonesia|group|east asia|apac|pte|ltd|inc|llc|corp|gmbh)\b/g, ' ')
+      .replace(/[^a-z0-9]+/g, ' ').trim();
+  }
+
+  function normRoleJs(s) {
+    return String(s || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim();
+  }
+
+  function portalJobIdJs(u) {
+    var low = String(u || '').toLowerCase();
+    var mLi = low.match(/\/(?:comm\/)?jobs\/view\/(?:[^/?#]*-)?(\d{6,})/);
+    if (mLi) return 'li:' + mLi[1];
+    var mJs = low.match(/\/(?:id\/)?job\/(\d+)/);
+    if (mJs) return 'js:' + mJs[1];
+    var mIn = low.match(/[?&]v?jk=([a-z0-9]+)/);
+    if (mIn) return 'in:' + mIn[1];
+    return low.split('#')[0];
+  }
+
+  function mergeRadarJobsClient(incomingA, incomingB) {
+    var today = Engine.getTodayIso();
+    var all = (Array.isArray(incomingA) ? incomingA : []).concat(Array.isArray(incomingB) ? incomingB : []);
+    var out = [];
+    for (var i = 0; i < all.length; i++) {
+      var item = all[i];
+      if (!item || !item.title) continue;
+      var pid = portalJobIdJs(item.url);
+      var key = normCompanyJs(item.company) + '|' + normRoleJs(item.title);
+      var matched = null;
+      for (var j = 0; j < out.length; j++) {
+        var ex = out[j];
+        var exPid = portalJobIdJs(ex.url);
+        var exKey = normCompanyJs(ex.company) + '|' + normRoleJs(ex.title);
+        if ((pid && exPid && pid === exPid) || (key && exKey && key === exKey)) {
+          matched = ex;
+          break;
+        }
+      }
+      if (matched) {
+        if ((item.matchScore || 0) > (matched.matchScore || 0)) matched.matchScore = item.matchScore;
+        if (item.firstSeen && (!matched.firstSeen || item.firstSeen < matched.firstSeen)) matched.firstSeen = item.firstSeen;
+        matched.isNew = (matched.firstSeen === today) || !!matched.isNew || !!item.isNew;
+      } else {
+        out.push(Object.assign({}, item, {
+          firstSeen: item.firstSeen || item.postedAt || today,
+          isNew: (item.firstSeen === today) || !!item.isNew
+        }));
+      }
+    }
+    out.sort(function (a, b) {
+      var ia = a.isIndonesia ? 1 : 0;
+      var ib = b.isIndonesia ? 1 : 0;
+      if (ib !== ia) return ib - ia;
+      var na = a.isNew ? 1 : 0;
+      var nb = b.isNew ? 1 : 0;
+      if (nb !== na) return nb - na;
+      return (b.matchScore || 0) - (a.matchScore || 0);
+    });
+    return out;
+  }
+
+  function isJobInCrm(job) {
+    var cNorm = normCompanyJs(job.company);
+    var rNorm = normRoleJs(job.title);
+    var pid = portalJobIdJs(job.url);
+    for (var i = 0; i < trackerRows.length; i++) {
+      var r = trackerRows[i];
+      if (pid && r.url && portalJobIdJs(r.url) === pid) return true;
+      var rc = normCompanyJs(r.company);
+      var rr = normRoleJs(r.role);
+      if (cNorm && rc === cNorm && (rr === rNorm || (r.status || '').toLowerCase() === 'submitted')) {
+        if (rr === rNorm) return true;
+      }
+    }
+    return false;
+  }
+
+  function getFilteredRadarJobs() {
+    var roleQ = (($('radarQueryInput') && $('radarQueryInput').value) || '').toLowerCase().trim();
+    var locQ = (($('radarLocInput') && $('radarLocInput').value) || '').toLowerCase().trim();
+    var hideApplied = $('radarHideAppliedChk') ? $('radarHideAppliedChk').checked : true;
+    var terms = roleQ ? roleQ.split(/\s+/).filter(Boolean) : [];
+
+    return radarJobs.filter(function (j) {
+      if (hideApplied && isJobInCrm(j)) return false;
+      var srcHay = ((j.ats || '') + ' ' + (j.altUrls || '') + ' ' + (j.url || '')).toLowerCase();
+      if (currentRadarChip === 'NEW' && !j.isNew) return false;
+      else if (currentRadarChip === 'JobStreet' && srcHay.indexOf('jobstreet') === -1) return false;
+      else if (currentRadarChip === 'LinkedIn' && srcHay.indexOf('linkedin') === -1) return false;
+      else if (currentRadarChip === 'Indeed' && srcHay.indexOf('indeed') === -1) return false;
+      else if (currentRadarChip === 'Remote' && !!j.isIndonesia) return false;
+      else if ((currentRadarChip === 'TRACK_A' || currentRadarChip === 'TRACK_B') && (j.recommendedTrack || 'TRACK_A') !== currentRadarChip) return false;
+
+      if (locQ && (j.location || '').toLowerCase().indexOf(locQ) === -1) return false;
+      if (terms.length) {
+        var h = ((j.title || '') + ' ' + (j.company || '') + ' ' + (j.ats || '') + ' ' + (j.location || '')).toLowerCase();
+        for (var t = 0; t < terms.length; t++) { if (h.indexOf(terms[t]) === -1) return false; }
+      }
+      return true;
+    });
+  }
+
   function renderDiscoverSection() {
     var roleQ = ($('radarQueryInput') && $('radarQueryInput').value) || state.role || 'Electrical Automation Engineer';
     var locQ = ($('radarLocInput') && $('radarLocInput').value) || 'Indonesia';
@@ -4497,56 +4866,111 @@ window.STUDIO_CONFIG = {"mode": "pwa", "embeddedSignatureDataUrl": "", "embedded
       }).join('');
     }
 
+    var countEl = $('radarCountInfo');
     var feedEl = $('radarFeedMount');
-    if (feedEl) {
-      if (!radarJobs.length) {
-        feedEl.innerHTML = '<div class="alert alert-info">Tekan <strong>Load 21+ ATS Radar JSON</strong> atau <strong>Pull Cloud Radar</strong> untuk memuat lowongan terfilter (hemat kuota data).</div>';
-      } else {
-        var qLow = (roleQ || '').toLowerCase();
-        var filtered = radarJobs.filter(function (j) {
-          if (!qLow || qLow === 'electrical automation engineer') return true;
-          var h = (j.title + ' ' + j.company + ' ' + (j.ats || j.category || '') + ' ' + (j.location || '')).toLowerCase();
-          var terms = qLow.split(/\s+/).filter(Boolean);
-          for (var t = 0; t < terms.length; t++) { if (h.indexOf(terms[t]) !== -1) return true; }
-          return false;
-        });
-        var viewList = filtered.length ? filtered : radarJobs;
-        feedEl.innerHTML = viewList.slice(0, 30).map(function (j, idx) {
-          var realIdx = radarJobs.indexOf(j);
-          return (
-            '<div class="job-card">' +
-              '<div class="card-head" style="margin-bottom:0">' +
-                '<strong style="font-size:14px">' + Engine.escHtml(j.title) + '</strong>' +
-                '<span class="tag">' + Engine.escHtml(String(j.matchScore || 80)) + '% Match</span>' +
-              '</div>' +
-              '<div style="font-size:13px; color:var(--muted)">' +
-                Engine.escHtml(j.company) + ' | ' + Engine.escHtml(j.ats || j.category || 'ATS') + ' | ' + Engine.escHtml(j.location || 'Remote/APAC') +
-              '</div>' +
-              '<div class="btn-row">' +
-                '<button type="button" class="btn btn-sm btn-primary" data-use-job="' + realIdx + '">Use in Builder</button>' +
-                (j.url ? '<a class="btn btn-sm btn-soft" href="' + Engine.escHtml(j.url) + '" target="_blank" rel="noopener">Buka Lowongan</a>' : '') +
-              '</div>' +
-            '</div>'
-          );
-        }).join('');
-
-        feedEl.querySelectorAll('button[data-use-job]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            var job = radarJobs[Number(btn.getAttribute('data-use-job'))];
-            if (!job) return;
-            state.company = job.company;
-            state.role = job.title;
-            state.source = job.ats || job.category || 'ATS Radar';
-            state.location = job.location || 'Indonesia';
-            state.jobUrl = job.url || '';
-            syncInputsFromState();
-            saveAndRefresh();
-            switchTab('build');
-            showToast('Lowongan "' + job.title + '" dimuat ke Builder');
-          });
-        });
-      }
+    if (!feedEl) return;
+    if (!radarJobs.length) {
+      if (countEl) countEl.textContent = '';
+      feedEl.innerHTML = '<div class="alert alert-info">Tekan <strong>Muat Cloud Radar Terbaru</strong> atau <strong>Pull Gmail + Sheets Bridge</strong> untuk memuat lowongan Teknik Elektro (0 kuota AI).</div>';
+      return;
     }
+
+    var viewList = getFilteredRadarJobs();
+    var idN = viewList.filter(function (j) { return !!j.isIndonesia; }).length;
+    var newN = viewList.filter(function (j) { return !!j.isNew; }).length;
+    if (countEl) {
+      countEl.textContent = 'Menampilkan ' + viewList.length + ' dari ' + radarJobs.length + ' lowongan aktif (Indonesia: ' + idN + ', Remote: ' + (viewList.length - idN) + ', BARU Hari Ini: ' + newN + ').';
+    }
+
+    if (!viewList.length) {
+      feedEl.innerHTML = '<div class="alert alert-warn">Tidak ada lowongan cocok dengan filter saat ini. Coba klik chip <strong>Semua</strong> atau kosongkan kotak pencarian.</div>';
+      return;
+    }
+
+    feedEl.innerHTML = viewList.map(function (j) {
+      var realIdx = radarJobs.indexOf(j);
+      var trackLbl = j.recommendedTrack || 'TRACK_A';
+      var appliedFlag = isJobInCrm(j);
+      return (
+        '<div class="job-card">' +
+          '<div class="card-head" style="margin-bottom:0">' +
+            '<strong style="font-size:14px">' + Engine.escHtml(j.title) + '</strong>' +
+            '<div>' +
+              (j.isNew ? '<span class="tag tag-drive" style="margin-right:4px">BARU</span>' : '') +
+              (appliedFlag ? '<span class="tag" style="margin-right:4px">SUDAH DILAMAR</span>' : '') +
+              '<span class="tag">' + Engine.escHtml(String(j.matchScore || 80)) + '% Match</span>' +
+            '</div>' +
+          '</div>' +
+          '<div style="font-size:13px; color:var(--muted)">' +
+            Engine.escHtml(j.company) + ' | ' + Engine.escHtml(j.ats || 'Cloud') + ' | ' + Engine.escHtml(j.location || 'Indonesia') + ' | <strong>' + Engine.escHtml(trackLbl) + '</strong>' +
+          '</div>' +
+          '<div class="btn-row">' +
+            '<button type="button" class="btn btn-sm btn-primary" data-use-job="' + realIdx + '">Buat Surat (Auto-Tailor)</button>' +
+            (j.url ? '<a class="btn btn-sm btn-soft" href="' + Engine.escHtml(j.url) + '" target="_blank" rel="noopener">Buka &amp; Lamar</a>' : '') +
+            '<button type="button" class="btn btn-sm btn-ok" data-apply-job="' + realIdx + '">' + (appliedFlag ? 'Applied (CRM)' : 'Tandai Applied') + '</button>' +
+          '</div>' +
+        '</div>'
+      );
+    }).join('');
+
+    feedEl.querySelectorAll('button[data-use-job]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var job = radarJobs[Number(btn.getAttribute('data-use-job'))];
+        if (!job) return;
+        state.company = job.company;
+        state.role = job.title;
+        state.source = job.ats || 'Cloud Radar';
+        state.location = job.location || 'Indonesia';
+        state.jobUrl = job.url || '';
+        var isIdBumn = /persero|bumn|pln|inka|pertamina|kai\b/i.test(job.company + ' ' + job.title);
+        if (isIdBumn) state.template = 'id_formal';
+        else state.template = 'en_mnc';
+        var analysis = Engine.analyzeJobDescription((job.title || '') + ' ' + (job.tags || []).join(' ') + ' ' + (job.company || ''));
+        if (analysis && Array.isArray(analysis.recommendedEvidenceIds) && analysis.recommendedEvidenceIds.length) {
+          state.selectedEvidenceIds = analysis.recommendedEvidenceIds.slice(0, 4);
+        }
+        syncInputsFromState();
+        renderEvidenceChecklist();
+        saveAndRefresh();
+        switchTab('build');
+        showToast('Surat untuk "' + job.company + ' - ' + job.title + '" siap (' + (job.recommendedTrack || 'TRACK_A') + ')');
+      });
+    });
+
+    feedEl.querySelectorAll('button[data-apply-job]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var job = radarJobs[Number(btn.getAttribute('data-apply-job'))];
+        if (!job) return;
+        var row = {
+          id: 'app_' + Date.now(),
+          updatedAt: new Date().toISOString(),
+          date: Engine.getTodayIso(),
+          company: job.company,
+          role: job.title,
+          source: job.ats || 'iPhone Safari',
+          template: state.template,
+          status: 'Submitted',
+          hrEmail: '',
+          followUpDate: Engine.addDaysIso(Engine.getTodayIso(), 7),
+          notes: 'Score ' + (job.matchScore || 85) + ' | Track ' + (job.recommendedTrack || 'TRACK_A'),
+          url: job.url || ''
+        };
+        trackerRows.unshift(row);
+        saveJson(KEYS.TRACKER, trackerRows);
+        renderTrackerSection();
+        updateDuplicateBanner();
+        renderDiscoverSection();
+        showToast('Dicatat APPLIED & dikecualikan: ' + job.company);
+        if (bridgeCfg.scriptUrl && bridgeCfg.pin) {
+          callAppsScriptBridge({ action: 'sync_crm', rows: trackerRows }).then(function (res) {
+            if (res && res.sheetUrl) {
+              lastSheetUrl = res.sheetUrl;
+              saveJson('obp_apply_studio_v6_sheet_url', lastSheetUrl);
+            }
+          }).catch(function () {});
+        }
+      });
+    });
   }
 
   function renderTrackerSection() {
@@ -4824,10 +5248,10 @@ window.STUDIO_CONFIG = {"mode": "pwa", "embeddedSignatureDataUrl": "", "embedded
       })
       .then(function (data) {
         if (data && Array.isArray(data.jobs) && data.jobs.length) {
-          radarJobs = data.jobs;
+          radarJobs = mergeRadarJobsClient(data.jobs, []);
           saveJson(KEYS.RADAR, radarJobs);
           renderDiscoverSection();
-          if (showFeedback) showToast(radarJobs.length + ' lowongan ATS/Remote terbaru dimuat');
+          if (showFeedback) showToast(radarJobs.length + ' lowongan Teknik Elektro dimuat');
         } else {
           throw new Error('empty feed');
         }
@@ -5235,16 +5659,62 @@ window.STUDIO_CONFIG = {"mode": "pwa", "embeddedSignatureDataUrl": "", "embedded
 
     if ($('radarQueryInput')) $('radarQueryInput').addEventListener('input', renderDiscoverSection);
     if ($('radarLocInput')) $('radarLocInput').addEventListener('input', renderDiscoverSection);
+    if ($('radarHideAppliedChk')) $('radarHideAppliedChk').addEventListener('change', renderDiscoverSection);
+    if ($('radarFilterChips')) {
+      $('radarFilterChips').addEventListener('click', function (ev) {
+        var b = ev.target.closest('button[data-radar-chip]');
+        if (!b) return;
+        currentRadarChip = b.getAttribute('data-radar-chip') || 'ALL';
+        $('radarFilterChips').querySelectorAll('button[data-radar-chip]').forEach(function (x) {
+          x.classList.toggle('active', x === b);
+        });
+        renderDiscoverSection();
+      });
+    }
     if ($('fetchRemotiveBtn')) $('fetchRemotiveBtn').addEventListener('click', function () { loadAtsRadarFeed(true); });
     if ($('pullCloudRadarBtn')) {
       $('pullCloudRadarBtn').addEventListener('click', function () {
-        callAppsScriptBridge({ action: 'get_radar' }).then(function (res) {
+        showToast('Menarik Gmail Alerts + Cloud Sheets Radar...');
+        callAppsScriptBridge({ action: 'get_radar', force: true }).then(function (res) {
           var jobs = Array.isArray(res.jobs) ? res.jobs : [];
-          radarJobs = jobs.concat(radarJobs).slice(0, 45);
+          if (res.sheetUrl) {
+            lastSheetUrl = res.sheetUrl;
+            saveJson('obp_apply_studio_v6_sheet_url', lastSheetUrl);
+          }
+          radarJobs = mergeRadarJobsClient(jobs, radarJobs);
           saveJson(KEYS.RADAR, radarJobs);
           renderDiscoverSection();
-          showToast(jobs.length + ' temuan Cloud Radar dimuat');
+          showToast(jobs.length + ' lowongan Gmail + Cloud dimuat (bebas duplikat)');
         }).catch(function (err) { showToast(err.message); });
+      });
+    }
+    if ($('downloadMobileXlsxBtn')) {
+      $('downloadMobileXlsxBtn').addEventListener('click', function () {
+        var list = getFilteredRadarJobs();
+        if (!list.length) list = radarJobs;
+        if (!ExcelMod) { showToast('Modul Excel tidak tersedia'); return; }
+        var bytes = ExcelMod.generateWorkbookBytes(list, trackerRows);
+        downloadBytes(bytes, 'LOWONGAN_TERKUMPUL_iPhone_' + Engine.getTodayIso() + '.xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+        showToast('Excel (.xlsx) berisi ' + list.length + ' lowongan siap disimpan di Files iPhone');
+      });
+    }
+    if ($('openSheetsLiveBtn')) {
+      $('openSheetsLiveBtn').addEventListener('click', function () {
+        if (lastSheetUrl) {
+          window.open(lastSheetUrl, '_blank', 'noopener');
+          return;
+        }
+        if (bridgeCfg.scriptUrl && bridgeCfg.pin) {
+          callAppsScriptBridge({ action: 'sync_crm', rows: trackerRows }).then(function (res) {
+            if (res && res.sheetUrl) {
+              lastSheetUrl = res.sheetUrl;
+              saveJson('obp_apply_studio_v6_sheet_url', lastSheetUrl);
+              window.open(lastSheetUrl, '_blank', 'noopener');
+            }
+          }).catch(function (err) { showToast(err.message); });
+        } else {
+          showToast('Aktifkan Bridge di Tab Kit dahulu untuk membuka Google Sheets Live');
+        }
       });
     }
 
@@ -5389,7 +5859,7 @@ window.STUDIO_CONFIG = {"mode": "pwa", "embeddedSignatureDataUrl": "", "embedded
       switchTab(loadJson(KEYS.ACTIVE_TAB, 'build'));
     }
 
-    if (window.location.protocol.indexOf('http') === 0 && !radarJobs.length) {
+    if (window.location.protocol.indexOf('http') === 0) {
       loadAtsRadarFeed(false);
     }
   }
