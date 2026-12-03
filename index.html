@@ -1074,11 +1074,11 @@ details > summary {
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <div class="brand-title">APPLY STUDIO v4.0 &middot; Oktafian Bayu Prakosa, S.T.</div>
+        <div class="brand-title">APPLY STUDIO v5.0 &middot; Oktafian Bayu Prakosa, S.T.</div>
         <div class="brand-sub">
           <span class="mode-badge">Mode B: Public Mobile PWA</span>
           <span id="bridgeStatusPill" class="bridge-pill">Bridge Belum Diatur</span>
-          <span>0 Kuota AI &middot; ATS Radar + PDF Merger + Sheets CRM</span>
+          <span>0 Kuota AI &middot; Precision Radar + PDF Merger + Sheets CRM</span>
         </div>
       </div>
       <nav class="desktop-nav" aria-label="Navigasi Desktop">
@@ -1096,9 +1096,9 @@ details > summary {
       <section class="tab-section tab-discover" aria-label="Job Discovery Radar">
         <div class="card">
           <div class="card-head">
-            <h2 class="card-title">Live ATS JSON Radar (21+ MNC &amp; Remote Boards)</h2>
+            <h2 class="card-title">Precision ATS JSON Radar (Indonesia + Worldwide Remote)</h2>
           </div>
-          <p class="card-desc">Dipindai otomatis setiap 6 jam tanpa server. Data ringan (&lt; 80 KB) langsung dari iPhone.</p>
+          <p class="card-desc">Filter ketat Engineering Indonesia/APAC/Worldwide (tanpa spam US-Only / Non-Engineering). Data ringan (&lt; 80 KB) langsung dari iPhone.</p>
           <div class="form-grid two-col" style="margin-bottom:10px">
             <div class="field">
               <label for="radarQueryInput">Kata Kunci Posisi</label>
@@ -1110,7 +1110,7 @@ details > summary {
             </div>
           </div>
           <div class="btn-row" style="margin-bottom:12px">
-            <button type="button" id="fetchRemotiveBtn" class="btn btn-primary">Muat Live 21+ ATS Radar</button>
+            <button type="button" id="fetchRemotiveBtn" class="btn btn-primary">Muat Live Precision Radar</button>
             <button type="button" id="pullCloudRadarBtn" class="btn btn-soft">Pull Cloud Radar (Gmail)</button>
           </div>
           <div id="radarFeedMount" class="check-list"></div>
@@ -1118,9 +1118,9 @@ details > summary {
 
         <div class="card">
           <div class="card-head">
-            <h2 class="card-title">16x Portal &amp; Direct MNC Launchpad</h2>
+            <h2 class="card-title">15x Portal &amp; Direct MNC Launchpad (JobStreet, LinkedIn, Indeed)</h2>
           </div>
-          <p class="card-desc">Langsung ke pencarian terfilter portal Indonesia maupun situs karir MNC global (Schneider, Siemens, ABB, Hitachi, Alstom, SLB).</p>
+          <p class="card-desc">Langsung ke pencarian terfilter portal utama Indonesia maupun situs karir MNC global (Schneider, Siemens, ABB, Hitachi, Alstom, SLB).</p>
           <div id="launchpadGrid" class="launchpad-grid"></div>
         </div>
       </section>
@@ -2700,7 +2700,6 @@ window.STUDIO_CONFIG = {"mode": "pwa", "embeddedSignatureDataUrl": "", "embedded
     return [
       { id: 'linkedin', name: 'LinkedIn Jobs', badge: 'Top MNC', url: 'https://www.linkedin.com/jobs/search/?keywords=' + qEnc + '&location=' + lEnc + '&f_TPR=r604800' },
       { id: 'jobstreet', name: 'JobStreet ID', badge: 'Cepat', url: 'https://id.jobstreet.com/id/' + slug + '-jobs' },
-      { id: 'glints', name: 'Glints ID', badge: 'Tech/Eng', url: 'https://glints.com/id/opportunities/jobs/explore?keyword=' + qEnc + '&country=ID' },
       { id: 'indeed', name: 'Indeed ID', badge: 'Global', url: 'https://id.indeed.com/jobs?q=' + qEnc + '&l=' + lEnc + '&fromage=7' },
       { id: 'kalibrr', name: 'Kalibrr', badge: 'MT/Corp', url: 'https://www.kalibrr.com/job-board/te/' + encodeURIComponent(role.toLowerCase()) + '/co/Indonesia/1' },
       { id: 'dealls', name: 'Dealls ID', badge: 'Curated', url: 'https://dealls.com/?search=' + qEnc },
