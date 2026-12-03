@@ -56,20 +56,29 @@ INDONESIA_LOC_TERMS = [
 ]
 
 APAC_WORLDWIDE_TERMS = [
-    "singapore", "malaysia", "apac", "southeast asia", "asia pacific",
+    "singapore", "malaysia", "johor", "penang", "kuala lumpur", "thailand", "vietnam",
+    "philippines", "brunei", "apac", "southeast asia", "asia pacific",
+    "australia", "new zealand", "middle east", "gcc", "uae", "dubai", "abu dhabi",
+    "saudi arabia", "riyadh", "neom", "qatar", "doha", "oman", "kuwait", "bahrain",
+    "europe", "germany", "netherlands", "ireland", "united kingdom", "japan", "korea",
     "worldwide", "anywhere in the world", "anywhere", "global", "remote - global",
-    "home based - worldwide", "home based - apac", "asia only",
+    "home based - worldwide", "home based - apac", "asia only", "relocation", "international",
 ]
 
 STRICT_LOC_REJECTS = [
     "united states", "u.s.", "usa", "us only", "us remote", "remote (us)", "remote - us",
     "us - remote", "san francisco", "new york", "boston", "austin", "chicago", "alameda",
-    "seattle", "mississippi", "california", "texas", "united kingdom", "remote, uk",
-    "remote, united kingdom", "london", "canada", "remote, canada", "poland", "germany",
-    "france", "spain", "netherlands", "europe", "emea", "americas", "latam", "brazil",
-    "mexico", "japan", "tokyo", "taiwan", "taipei", "korea", "seoul", "china",
-    "mandarin", "chinese speaking", "cantonese", "india only", "bengaluru", "bangalore",
-    "australia only", "sydney", "melbourne", "clearance", "citizen", "nordics",
+    "seattle", "mississippi", "california", "texas", "united states only",
+    "uk only", "canada only", "eu only", "americas only", "india only",
+    "mandarin speaker", "fluent in mandarin", "chinese speaking", "cantonese",
+    "jlpt n1", "jlpt n2", "fluent in japanese", "korean speaker",
+    "clearance", "citizenship required", "us citizen",
+]
+
+ENGLISH_TOEFL_TERMS = [
+    "toefl", "ielts", "toeic", "fluent in english", "proficient in english",
+    "english proficiency", "professional working english", "cross-border",
+    "international client", "global commissioning", "multinational team",
 ]
 
 STRICT_ROLE_REJECTS = [
@@ -197,9 +206,20 @@ PILLAR_HYBRID_MT = [
 MNC_ELECTRICAL_COMPANIES = [
     "schneider", "siemens", "eaton", "abb", "hitachi", "alstom", "yokogawa",
     "rockwell", "honeywell", "emerson", "ge vernova", "general electric",
-    "mitsubishi electric", "omron", "festo", "danfoss", "legrand", "chint",
-    "bosch", "slb", "schlumberger", "halliburton", "baker hughes", "sidel",
-    "aws", "amazon web services", "equinix", "digital edge", "bdx", "dci indonesia",
+    "endress+hauser", "beckhoff", "phoenix contact", "wago", "vestas",
+    "mitsubishi power", "mitsubishi electric", "toshiba", "fuji electric",
+    "hyundai electric", "ls electric", "delta electronics", "sungrow", "sma solar",
+    "fluence", "envision", "vena energy", "goldwind", "orsted", "edf ",
+    "omron", "festo", "danfoss", "legrand", "chint", "bosch",
+    "slb", "schlumberger", "halliburton", "baker hughes", "sidel", "krones", "tetra pak",
+    "aws", "amazon web services", "equinix", "digital realty", "digital edge",
+    "ntt global", "airtrunk", "princeton digital", "vertiv", "cummins", "bdx", "dci indonesia",
+    "fluor", "bechtel", "worley", "wood ", "technip", "mcdermott", "jgc", "chiyoda",
+    "saipem", "samsung e&a", "aecom", "arup", "afry", "ramboll", "black & veatch",
+    "atkinsrealis", "parsons", "beca", "downer", "cpb contractors",
+    "infineon", "stmicroelectronics", "texas instruments", "nxp", "intel", "aixtron",
+    "applied materials", "stadler", "caf ", "wabtec", "wartsila", "kongsberg",
+    "nes fircroft", "brunel", "airswift",
     "shell", "chevron", "exxon", "bp ", "totalenergies", "petrosea", "medco",
     "freeport", "vale", "amman", "antam", "adaro", "pama", "united tractors",
     "toyota", "astra", "denso", "hyundai", "honda", "panasonic", "daikin",
@@ -332,17 +352,17 @@ def evaluate_job_strict(title: str, company: str, location: str, text_blob: str 
 
     is_mnc_ee = any(mnc in c_low for mnc in MNC_ELECTRICAL_COMPANIES)
     is_junior = any(jr in t_low for jr in ("fresh", "junior", "graduate", "associate", "entry", "trainee", "odp", "enabler"))
+    english_match = any(et in hay for et in ENGLISH_TOEFL_TERMS)
 
-    # Transcript-aligned unified scoring:
-    # - Indonesia Core Electrical (Power/Smart Grid/Protection/Solar/PLC/SCADA/Instrumentation/FSE/Embedded/Telco/Biomed): 86 - 98
-    # - Indonesia Hybrid Electrical+Software / Industrial Software / IIoT / Engineering MT: 80 - 89
-    # - Worldwide Remote Embedded / IoT / Hardware / Linux / Electrical: 65 - 77
+    # Transcript & TOEFL-aligned unified scoring:
     if is_id:
         if core_ee_hits:
             score = 86 + min(6, len(core_ee_hits) * 3)
             if is_mnc_ee:
                 score += 6
             if is_junior:
+                score += 2
+            if english_match:
                 score += 2
             score = min(98, score)
         else:
@@ -351,23 +371,31 @@ def evaluate_job_strict(title: str, company: str, location: str, text_blob: str 
                 score += 4
             if is_junior:
                 score += 2
-            score = min(89, score)
+            if english_match:
+                score += 2
+            score = min(91, score)
     else:
         if core_ee_hits:
-            score = 68 + min(6, len(core_ee_hits) * 2)
+            score = 68 + min(8, len(core_ee_hits) * 2)
+            if is_mnc_ee:
+                score += 6
             if is_junior:
                 score += 3
-            score = min(77, score)
+            if english_match:
+                score += 4
+            score = min(86, score)
         else:
-            score = 66 + (3 if is_junior else 0) + (2 if hybrid_ee_context else 0)
-            score = min(74, score)
+            score = 66 + (4 if is_mnc_ee else 0) + (3 if is_junior else 0) + (2 if hybrid_ee_context else 0) + (3 if english_match else 0)
+            score = min(80, score)
 
+    tags_out = list(dict.fromkeys(all_hits + (["english_toefl_590"] if english_match else [])))[:6]
     return {
         "score": score,
         "track": track,
         "pillar": pillar,
         "isIndonesia": is_id,
-        "tags": list(dict.fromkeys(all_hits))[:6],
+        "englishMatch": english_match,
+        "tags": tags_out,
     }
 
 
@@ -519,13 +547,16 @@ def load_public_id_jobs_from_tracker(tracker_csv: str, max_id_jobs: int = 75) ->
 
 
 LINKEDIN_ID_GUEST_QUERIES = [
-    ("LinkedIn ID", "Electrical Engineer"),
-    ("LinkedIn ID", "Automation Engineer"),
-    ("LinkedIn ID", "PLC SCADA"),
-    ("LinkedIn ID", "Field Service"),
-    ("LinkedIn ID", "Power Solar Energy Engineer"),
-    ("LinkedIn ID", "Embedded IoT Telecommunication Engineer"),
-    ("LinkedIn ID", "Industrial IoT SCADA Software Engineer"),
+    ("LinkedIn ID", "Electrical Engineer", "Indonesia"),
+    ("LinkedIn ID", "Automation Engineer", "Indonesia"),
+    ("LinkedIn ID", "PLC SCADA", "Indonesia"),
+    ("LinkedIn ID", "Field Service", "Indonesia"),
+    ("LinkedIn ID", "Power Solar Energy Engineer", "Indonesia"),
+    ("LinkedIn ID", "Embedded IoT Telecommunication Engineer", "Indonesia"),
+    ("LinkedIn ID", "Industrial IoT SCADA Software Engineer", "Indonesia"),
+    ("LinkedIn APAC (Singapore)", "Electrical Automation SCADA Engineer", "Singapore"),
+    ("LinkedIn Global (UAE/GCC)", "Electrical Commissioning Power Engineer", "United Arab Emirates"),
+    ("LinkedIn Global (Australia)", "Power Systems SCADA Engineer", "Australia"),
 ]
 
 _CLOUD_CO_NOISE = re.compile(
@@ -579,13 +610,15 @@ def _cloud_same_job(a: dict, b: dict) -> bool:
     return (len(ta & tb) / len(ta | tb)) >= 0.85
 
 
-def _fetch_linkedin_guest_single(kw_tuple: tuple[str, str], pages: int = 2) -> list[dict]:
-    _, kw = kw_tuple
+def _fetch_linkedin_guest_single(kw_tuple: tuple, pages: int = 2) -> list[dict]:
+    src_label = kw_tuple[0]
+    kw = kw_tuple[1]
+    loc_filter = kw_tuple[2] if len(kw_tuple) > 2 else "Indonesia"
     out = []
     for p in range(1, max(1, pages) + 1):
         params = urllib.parse.urlencode({
             "keywords": kw,
-            "location": "Indonesia",
+            "location": loc_filter,
             "f_TPR": "r604800",
             "sortBy": "DD",
             "start": str((p - 1) * 25),
@@ -615,22 +648,22 @@ def _fetch_linkedin_guest_single(kw_tuple: tuple[str, str], pages: int = 2) -> l
                 if not title or "***" in title or "***" in company:
                     continue
                 page_hits += 1
-                ev = evaluate_job_strict(title, company, loc, "", "LinkedIn ID")
+                ev = evaluate_job_strict(title, company, loc, "", src_label)
                 if not ev:
                     continue
                 out.append({
                     "id": _cloud_portal_id(href).replace(":", "_"),
                     "title": title,
                     "company": company,
-                    "ats": "LinkedIn ID",
-                    "location": loc,
+                    "ats": src_label,
+                    "location": loc or loc_filter,
                     "salary": "Competitive",
                     "url": href,
                     "postedAt": dt.date.today().isoformat(),
                     "matchScore": ev["score"],
                     "recommendedTrack": ev["track"],
                     "pillar": ev["pillar"],
-                    "isIndonesia": True,
+                    "isIndonesia": ev["isIndonesia"],
                     "tags": ev["tags"],
                 })
             if page_hits == 0:
@@ -736,8 +769,8 @@ def collect_ats_radar(max_jobs: int = 120, tracker_csv: str = "", linkedin_pages
     deduped, dedup_stats = merge_cloud_radar_feed(existing_out, all_jobs, max_jobs=max_jobs)
     return {
         "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
-        "focus": "Electrical Engineering (Power, Smart Grid, Protection, Solar, PLC/SCADA, Instrumentation, Embedded/IoT, Telco, Biomedical + Industrial Software)",
-        "sourcesScanned": len(PUBLIC_ATS_BOARDS) + 3 + (7 if linkedin_pages > 0 else 0) + (3 if tracker_csv and os.path.isfile(tracker_csv) else 0),
+        "focus": "Global Electrical, Power, PLC/SCADA & IIoT Engineering (Indonesia Priority #1 + APAC/GCC/EU/AU/Remote + English/TOEFL 590)",
+        "sourcesScanned": len(PUBLIC_ATS_BOARDS) + 3 + (len(LINKEDIN_ID_GUEST_QUERIES) if linkedin_pages > 0 else 0) + (3 if tracker_csv and os.path.isfile(tracker_csv) else 0),
         "totalMatchedBeforeCap": len(all_jobs),
         "dedupStats": dedup_stats,
         "jobs": deduped,

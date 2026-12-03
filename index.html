@@ -2138,7 +2138,7 @@ window.STUDIO_CONFIG = {"mode": "pwa", "embeddedSignatureDataUrl": "", "embedded
       location: sanitizeText(cfg.address || cfg.defaultAddress || 'Madiun, East Java, Indonesia'),
       linkedin: 'https://linkedin.com/in/oktafianbp',
       github: 'https://github.com/oktafianbp',
-      portfolio: 'https://bit.ly/oktafianbp-portfolio',
+      portfolio: 'https://oktafianbp.github.io/',
       university: 'Universitas Islam Indonesia',
       degree: 'S1 Teknik Elektro (IABEE Accredited)',
       gpa: '3.20',
@@ -2254,7 +2254,7 @@ window.STUDIO_CONFIG = {"mode": "pwa", "embeddedSignatureDataUrl": "", "embedded
     var phone = sanitizeText(st.phone != null ? st.phone : cfg.defaultPhone);
     var address = sanitizeText(st.address != null ? st.address : cfg.defaultAddress);
     var birth = sanitizeText(st.birth != null ? st.birth : cfg.defaultBirth);
-    var portfolioUrl = sanitizeText(st.portfolioUrl) || 'https://bit.ly/oktafianbp-portfolio';
+    var portfolioUrl = sanitizeText(st.portfolioUrl) || 'https://oktafianbp.github.io/';
     var linkedinUrl = sanitizeText(st.linkedinUrl) || 'https://linkedin.com/in/oktafianbp';
     var githubUrl = sanitizeText(st.githubUrl) || 'https://github.com/oktafianbp';
     var driveUrl = sanitizeText(st.driveUrl != null ? st.driveUrl : cfg.defaultDriveUrl);
@@ -2275,7 +2275,7 @@ window.STUDIO_CONFIG = {"mode": "pwa", "embeddedSignatureDataUrl": "", "embedded
     var contactLinks = [
       { label: 'LinkedIn', display: 'linkedin.com/in/oktafianbp', url: linkedinUrl },
       { label: 'GitHub', display: 'github.com/oktafianbp', url: githubUrl },
-      { label: 'Portfolio', display: 'bit.ly/oktafianbp-portfolio', url: portfolioUrl }
+      { label: 'Portfolio', display: 'oktafianbp.github.io', url: portfolioUrl }
     ];
     if (driveUrl) {
       contactLinks.push({ label: 'Career Dossier', display: 'Drive Dossier', url: driveUrl });
@@ -2488,7 +2488,7 @@ window.STUDIO_CONFIG = {"mode": "pwa", "embeddedSignatureDataUrl": "", "embedded
             '<div class="cand-meta">' +
               'Sarjana Teknik Elektro<span class="sep">|</span>' +
               '<a href="' + escHtml(spec.linkedinUrl) + '" target="_blank" rel="noopener">linkedin.com/in/oktafianbp</a><span class="sep">|</span>' +
-              'Portofolio: <a href="' + escHtml(spec.portfolioUrl) + '" target="_blank" rel="noopener">bit.ly/oktafianbp-portfolio</a>' +
+              'Portofolio: <a href="' + escHtml(spec.portfolioUrl) + '" target="_blank" rel="noopener">oktafianbp.github.io</a>' +
             '</div>' +
           '</header>' +
           '<div class="formal-top-row">' +
@@ -2636,7 +2636,7 @@ window.STUDIO_CONFIG = {"mode": "pwa", "embeddedSignatureDataUrl": "", "embedded
     var items = [
       { id: 'linkedin', label: 'LinkedIn URL', value: 'https://linkedin.com/in/oktafianbp' },
       { id: 'github', label: 'GitHub URL', value: 'https://github.com/oktafianbp' },
-      { id: 'portfolio', label: 'Technical Portfolio URL', value: 'https://bit.ly/oktafianbp-portfolio' },
+      { id: 'portfolio', label: 'Technical Portfolio URL', value: 'https://oktafianbp.github.io/' },
       { id: 'edu', label: 'Pendidikan & Akreditasi', value: 'S1 Teknik Elektro, Universitas Islam Indonesia (IABEE Internationally Accredited, IPK 3,20/4,00) | TOEFL ITP 590' },
       {
         id: 'jobstreet_summary',
@@ -3052,7 +3052,7 @@ window.STUDIO_CONFIG = {"mode": "pwa", "embeddedSignatureDataUrl": "", "embedded
       y -= 13;
       var formalLinks = [
         { prefix: 'Sarjana Teknik Elektro  |  ', display: 'linkedin.com/in/oktafianbp', url: spec.linkedinUrl },
-        { prefix: '  |  Portofolio: ', display: 'bit.ly/oktafianbp-portfolio', url: spec.portfolioUrl }
+        { prefix: '  |  Portofolio: ', display: 'oktafianbp.github.io', url: spec.portfolioUrl }
       ];
       var fx = MARGIN_L;
       for (var fli = 0; fli < formalLinks.length; fli++) {
@@ -3503,7 +3503,7 @@ window.STUDIO_CONFIG = {"mode": "pwa", "embeddedSignatureDataUrl": "", "embedded
 
     if (isFormal) {
       bodyChunks.push(wParagraph(spec.candidateName, { font: fontName, size: 27, bold: true, color: '18181B', after: 20 }));
-      bodyChunks.push(wParagraph('Sarjana Teknik Elektro  |  linkedin.com/in/oktafianbp  |  Portofolio: bit.ly/oktafianbp-portfolio', { font: fontName, size: 17, color: '52525B', borderBottom: true, after: 120 }));
+      bodyChunks.push(wParagraph('Sarjana Teknik Elektro  |  linkedin.com/in/oktafianbp  |  Portofolio: oktafianbp.github.io', { font: fontName, size: 17, color: '52525B', borderBottom: true, after: 120 }));
       bodyChunks.push(wParagraph(spec.location + ', ' + spec.dateFormatted, { font: fontName, size: 19, align: 'right', after: 40 }));
       bodyChunks.push(wParagraph('Perihal  : Lamaran Pekerjaan (Posisi ' + spec.role + ')', { font: fontName, size: 19, bold: true, after: 30 }));
       bodyChunks.push(wParagraph('Lampiran : 1 (Satu) Berkas', { font: fontName, size: 19, after: 110 }));
