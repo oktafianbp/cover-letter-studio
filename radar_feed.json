@@ -1,177 +1,512 @@
 {
-  "generatedAt": "2026-12-03T04:25:42.615134+00:00",
-  "sourcesScanned": 9,
-  "totalMatchedBeforeCap": 31,
+  "generatedAt": "2026-12-03T04:42:38.685937+00:00",
+  "focus": "Electrical Engineering (Power, Smart Grid, Protection, Solar, PLC/SCADA, Instrumentation, Embedded/IoT, Telco, Biomedical)",
+  "sourcesScanned": 10,
+  "totalMatchedBeforeCap": 34,
   "jobs": [
     {
-      "id": "gh_canonical_6448444",
-      "title": "Associate Linux Support Engineer",
-      "company": "Canonical",
-      "ats": "Greenhouse",
-      "location": "Home based - Worldwide",
-      "salary": "Competitive",
-      "url": "https://job-boards.greenhouse.io/canonical/jobs/6448444",
-      "postedAt": "2026-08-05",
-      "matchScore": 75,
-      "recommendedTrack": "TRACK_B",
-      "isIndonesia": false,
+      "id": "id_job-cc829711",
+      "title": "Regional FSE-Automation",
+      "company": "Sidel",
+      "ats": "LinkedIn ID",
+      "location": "Jakarta, Indonesia",
+      "salary": "Not Disclosed",
+      "url": "https://id.linkedin.com/jobs/view/regional-fse-automation-at-sidel-4496252545",
+      "postedAt": "2026-12-03",
+      "matchScore": 96,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "AUTOMATION_PLC",
+      "isIndonesia": true,
       "tags": [
-        "linux",
-        "support engineer"
+        "automation",
+        "fse"
       ]
     },
     {
-      "id": "gh_canonical_8379825",
-      "title": "Graduate Software Engineer, Open Source and Linux, Canonical Ubuntu",
-      "company": "Canonical",
-      "ats": "Greenhouse",
-      "location": "Home based - Worldwide",
-      "salary": "Competitive",
-      "url": "https://job-boards.greenhouse.io/canonical/jobs/8379825",
-      "postedAt": "2026-11-16",
-      "matchScore": 75,
-      "recommendedTrack": "MASTER",
-      "isIndonesia": false,
+      "id": "id_job-26d82081",
+      "title": "Electroautomation Technician",
+      "company": "Waruna Shipping Group",
+      "ats": "LinkedIn ID",
+      "location": "Jakarta, Indonesia",
+      "salary": "Not Disclosed",
+      "url": "https://id.linkedin.com/jobs/view/electroautomation-technician-at-waruna-shipping-group-4496267784",
+      "postedAt": "2026-12-03",
+      "matchScore": 96,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "AUTOMATION_PLC",
+      "isIndonesia": true,
       "tags": [
-        "software engineer",
-        "linux"
+        "automation",
+        "electroautomation"
       ]
     },
     {
-      "id": "gh_canonical_3821346",
-      "title": "Embedded & Desktop Linux Systems Engineer - Optimisation",
-      "company": "Canonical",
-      "ats": "Greenhouse",
-      "location": "Home based - Worldwide",
-      "salary": "Competitive",
-      "url": "https://job-boards.greenhouse.io/canonical/jobs/3821346",
-      "postedAt": "2026-11-22",
-      "matchScore": 73,
-      "recommendedTrack": "TRACK_B",
-      "isIndonesia": false,
+      "id": "id_job-75586b17",
+      "title": "Instrument & Control System Engineer",
+      "company": "PT Vale Indonesia Tbk",
+      "ats": "JobStreet ID",
+      "location": "Luwu Timur, Sulawesi Selatan",
+      "salary": "Not Disclosed",
+      "url": "https://id.jobstreet.com/id/job/96227347",
+      "postedAt": "2026-12-03",
+      "matchScore": 96,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "AUTOMATION_PLC",
+      "isIndonesia": true,
       "tags": [
-        "embedded",
-        "linux",
-        "systems engineer"
+        "instrument",
+        "control system"
       ]
     },
     {
-      "id": "gh_canonical_3362765",
-      "title": "Embedded Linux Field Engineer for Devices/IoT",
-      "company": "Canonical",
-      "ats": "Greenhouse",
-      "location": "Home based - Worldwide",
-      "salary": "Competitive",
-      "url": "https://job-boards.greenhouse.io/canonical/jobs/3362765",
-      "postedAt": "2026-08-05",
-      "matchScore": 73,
-      "recommendedTrack": "TRACK_B",
-      "isIndonesia": false,
+      "id": "id_job-908737cc",
+      "title": "High Voltage Field Service Engineer",
+      "company": "Hitachi Energy",
+      "ats": "LinkedIn ID",
+      "location": "Jakarta Metropolitan Area",
+      "salary": "Not Disclosed",
+      "url": "https://id.linkedin.com/jobs/view/high-voltage-field-service-engineer-at-hitachi-energy-4455277367",
+      "postedAt": "2026-12-03",
+      "matchScore": 96,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "POWER_ENERGY",
+      "isIndonesia": true,
       "tags": [
-        "field engineer",
+        "high voltage",
+        "field service"
+      ]
+    },
+    {
+      "id": "id_job-091a248d",
+      "title": "CYME Application Engineer - APAC",
+      "company": "Eaton",
+      "ats": "LinkedIn ID",
+      "location": "Gambir, Jakarta, Indonesia",
+      "salary": "Not Disclosed",
+      "url": "https://id.linkedin.com/jobs/view/cyme-application-engineer-apac-at-eaton-4494521498",
+      "postedAt": "2026-12-03",
+      "matchScore": 93,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "POWER_ENERGY",
+      "isIndonesia": true,
+      "tags": [
+        "cyme",
+        "application engineer"
+      ]
+    },
+    {
+      "id": "id_job-4e41ace8",
+      "title": "Data Center Infrastructure Engineer",
+      "company": "Amazon Web Services (AWS)",
+      "ats": "LinkedIn ID",
+      "location": "Jakarta Metropolitan Area",
+      "salary": "Not Disclosed",
+      "url": "https://id.linkedin.com/jobs/view/data-center-infrastructure-engineer-at-amazon-web-services-aws-4496332979",
+      "postedAt": "2026-12-03",
+      "matchScore": 93,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "POWER_ENERGY",
+      "isIndonesia": true,
+      "tags": [
+        "data center"
+      ]
+    },
+    {
+      "id": "id_job-dc3a9ef3",
+      "title": "CYME Application Engineer - APAC",
+      "company": "Eaton Group, East Asia",
+      "ats": "JobStreet ID",
+      "location": "Jakarta Raya",
+      "salary": "Not Disclosed",
+      "url": "https://id.jobstreet.com/id/job/96212341",
+      "postedAt": "2026-12-03",
+      "matchScore": 93,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "POWER_ENERGY",
+      "isIndonesia": true,
+      "tags": [
+        "cyme",
+        "application engineer"
+      ]
+    },
+    {
+      "id": "id_job-f3ad8a2d",
+      "title": "Field Service Engineer",
+      "company": "Siemens Energy",
+      "ats": "LinkedIn ID",
+      "location": "Jakarta Metropolitan Area",
+      "salary": "Not Disclosed",
+      "url": "https://id.linkedin.com/jobs/view/field-service-engineer-at-siemens-energy-4461649618",
+      "postedAt": "2026-12-03",
+      "matchScore": 93,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "AUTOMATION_PLC",
+      "isIndonesia": true,
+      "tags": [
+        "field service"
+      ]
+    },
+    {
+      "id": "id_job-5b928ae6",
+      "title": "Data & Automation Engineer (Production System)",
+      "company": "DELOS",
+      "ats": "LinkedIn ID",
+      "location": "Jakarta, Indonesia",
+      "salary": "Not Disclosed",
+      "url": "https://id.linkedin.com/jobs/view/data-automation-engineer-production-system-at-delos-4491134205",
+      "postedAt": "2026-12-03",
+      "matchScore": 93,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "AUTOMATION_PLC",
+      "isIndonesia": true,
+      "tags": [
+        "automation"
+      ]
+    },
+    {
+      "id": "id_job-b57c5196",
+      "title": "Automation Engineer",
+      "company": "PT Formulatrix Indonesia",
+      "ats": "JobStreet ID",
+      "location": "Salatiga, Jawa Tengah",
+      "salary": "Not Disclosed",
+      "url": "https://id.jobstreet.com/id/job/96138460",
+      "postedAt": "2026-12-03",
+      "matchScore": 93,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "AUTOMATION_PLC",
+      "isIndonesia": true,
+      "tags": [
+        "automation"
+      ]
+    },
+    {
+      "id": "id_job-f2538f63",
+      "title": "SCADA Engineer",
+      "company": "PT Yokogawa Indonesia",
+      "ats": "JobStreet ID",
+      "location": "Jakarta Selatan, Jakarta Raya",
+      "salary": "Not Disclosed",
+      "url": "https://id.jobstreet.com/id/job/95882555",
+      "postedAt": "2026-12-03",
+      "matchScore": 93,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "AUTOMATION_PLC",
+      "isIndonesia": true,
+      "tags": [
+        "scada"
+      ]
+    },
+    {
+      "id": "id_job-3a90df08",
+      "title": "Controls Technician - CGK, APAC Controls Deployment & Service",
+      "company": "Amazon Web Services (AWS)",
+      "ats": "LinkedIn ID",
+      "location": "Jakarta Metropolitan Area",
+      "salary": "Not Disclosed",
+      "url": "https://id.linkedin.com/jobs/view/controls-technician-cgk-apac-controls-deployment-service-at-amazon-web-services-aws-4497820055",
+      "postedAt": "2026-12-03",
+      "matchScore": 93,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "AUTOMATION_PLC",
+      "isIndonesia": true,
+      "tags": [
+        "controls"
+      ]
+    },
+    {
+      "id": "id_job-80e1b8f1",
+      "title": "Data Center Engineering Operations, DC Communities",
+      "company": "Amazon Web Services (AWS)",
+      "ats": "LinkedIn ID",
+      "location": "Jakarta Metropolitan Area",
+      "salary": "Not Disclosed",
+      "url": "https://id.linkedin.com/jobs/view/data-center-engineering-operations-dc-communities-at-amazon-web-services-aws-4481507277",
+      "postedAt": "2026-12-03",
+      "matchScore": 93,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "POWER_ENERGY",
+      "isIndonesia": true,
+      "tags": [
+        "data center"
+      ]
+    },
+    {
+      "id": "id_job-7e8b8d8f",
+      "title": "Instrumentation & Controls Engineer",
+      "company": "Beca",
+      "ats": "Indeed ID",
+      "location": "Gresik",
+      "salary": "Not Disclosed",
+      "url": "https://id.indeed.com/viewjob?jk=a0d98522c615c009",
+      "postedAt": "2026-12-03",
+      "matchScore": 92,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "AUTOMATION_PLC",
+      "isIndonesia": true,
+      "tags": [
+        "instrumentation",
+        "instrument",
+        "controls"
+      ]
+    },
+    {
+      "id": "id_job-a7327eda",
+      "title": "Project Instrumentation Electrical Engineer",
+      "company": "PT Natuna Setom Aurum",
+      "ats": "JobStreet ID",
+      "location": "Kalimantan Tengah",
+      "salary": "Rp 4,333,333 - Rp 6,500,000",
+      "url": "https://id.jobstreet.com/id/job/96182719",
+      "postedAt": "2026-12-03",
+      "matchScore": 92,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "AUTOMATION_PLC",
+      "isIndonesia": true,
+      "tags": [
+        "electrical",
+        "instrumentation",
+        "instrument"
+      ]
+    },
+    {
+      "id": "id_job-14fb6881",
+      "title": "Electrical & Instrumentation Engineer Staf",
+      "company": "PT Karya Unggulan Cemerlang (TSH Group)",
+      "ats": "JobStreet ID",
+      "location": "Kalimantan Timur",
+      "salary": "Not Disclosed",
+      "url": "https://id.jobstreet.com/id/job/96093597",
+      "postedAt": "2026-12-03",
+      "matchScore": 92,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "AUTOMATION_PLC",
+      "isIndonesia": true,
+      "tags": [
+        "electrical",
+        "instrumentation",
+        "instrument"
+      ]
+    },
+    {
+      "id": "id_job-a667db37",
+      "title": "Engineer, Instrumentation & Control Engineering",
+      "company": "Mubadala Energy Indonesia",
+      "ats": "JobStreet ID",
+      "location": "Jakarta Raya",
+      "salary": "Not Disclosed",
+      "url": "https://id.jobstreet.com/id/job/95334070",
+      "postedAt": "2026-12-03",
+      "matchScore": 92,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "AUTOMATION_PLC",
+      "isIndonesia": true,
+      "tags": [
+        "instrumentation",
+        "instrument",
+        "control engineer"
+      ]
+    },
+    {
+      "id": "id_job-23b0066d",
+      "title": "RO & Electrical Instrumentation Control Engineer",
+      "company": "PT Cinta Air Minum",
+      "ats": "JobStreet ID",
+      "location": "Bandung, Jawa Barat",
+      "salary": "Rp 8,000,000 - Rp 9,000,000",
+      "url": "https://id.jobstreet.com/id/job/96193056",
+      "postedAt": "2026-12-03",
+      "matchScore": 92,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "AUTOMATION_PLC",
+      "isIndonesia": true,
+      "tags": [
+        "electrical",
+        "instrumentation",
+        "instrument",
+        "control engineer"
+      ]
+    },
+    {
+      "id": "id_job-e036e176",
+      "title": "Instrumentation & Controls Engineer",
+      "company": "PT Bimatekno Karyatama Konsultan",
+      "ats": "JobStreet ID",
+      "location": "Gresik, Jawa Timur",
+      "salary": "Not Disclosed",
+      "url": "https://id.jobstreet.com/id/job/96150961",
+      "postedAt": "2026-12-03",
+      "matchScore": 92,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "AUTOMATION_PLC",
+      "isIndonesia": true,
+      "tags": [
+        "instrumentation",
+        "instrument",
+        "controls"
+      ]
+    },
+    {
+      "id": "id_job-c1b732ec",
+      "title": "Automation Engineer (PLC & IoT)",
+      "company": "PT Alam Tehnik Semesta",
+      "ats": "JobStreet ID",
+      "location": "Jakarta Raya",
+      "salary": "Not Disclosed",
+      "url": "https://id.jobstreet.com/id/job/95685157",
+      "postedAt": "2026-12-03",
+      "matchScore": 92,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "AUTOMATION_PLC",
+      "isIndonesia": true,
+      "tags": [
+        "automation",
+        "plc",
+        "iot"
+      ]
+    },
+    {
+      "id": "id_job-c58518c9",
+      "title": "DevSecOps (Network & IoT/Embedded Security)",
+      "company": "Maestronic",
+      "ats": "LinkedIn ID",
+      "location": "Denpasar, Bali, Indonesia",
+      "salary": "Not Disclosed",
+      "url": "https://id.linkedin.com/jobs/view/devsecops-network-iot-embedded-security-at-maestronic-4496282235",
+      "postedAt": "2026-12-03",
+      "matchScore": 90,
+      "recommendedTrack": "TRACK_B",
+      "pillar": "EMBEDDED_TELCO_BIO",
+      "isIndonesia": true,
+      "tags": [
         "embedded",
         "iot",
-        "linux"
+        "devsecops"
       ]
     },
     {
-      "id": "gh_canonical_5370815",
-      "title": "Junior Linux Kernel Engineer - Ubuntu",
-      "company": "Canonical",
-      "ats": "Greenhouse",
-      "location": "Home based - Worldwide",
-      "salary": "Competitive",
-      "url": "https://job-boards.greenhouse.io/canonical/jobs/5370815",
-      "postedAt": "2026-08-05",
-      "matchScore": 72,
-      "recommendedTrack": "TRACK_B",
-      "isIndonesia": false,
+      "id": "id_job-b9c009b7",
+      "title": "Electrical Testing & Commissioning Engineer (English Speaker)",
+      "company": "PT Terralink Talent Solutions",
+      "ats": "Indeed ID",
+      "location": "Tangerang",
+      "salary": "Rp 10,000,000 - Rp 17,000,000",
+      "url": "https://id.indeed.com/viewjob?jk=5846404db9ee59b3",
+      "postedAt": "2026-12-03",
+      "matchScore": 90,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "POWER_ENERGY",
+      "isIndonesia": true,
       "tags": [
-        "linux"
+        "electrical",
+        "commissioning"
       ]
     },
     {
-      "id": "gh_canonical_6707669",
-      "title": "Junior Ubuntu Software Engineer",
-      "company": "Canonical",
-      "ats": "Greenhouse",
-      "location": "Home based - Worldwide",
-      "salary": "Competitive",
-      "url": "https://job-boards.greenhouse.io/canonical/jobs/6707669",
-      "postedAt": "2026-08-05",
-      "matchScore": 72,
-      "recommendedTrack": "TRACK_B",
-      "isIndonesia": false,
+      "id": "id_job-79874dfd",
+      "title": "Automation Engineer (PLC Programmer)",
+      "company": "PT TAIWAN ENDURANCE AUTOMATION",
+      "ats": "JobStreet ID",
+      "location": "Tangerang, Banten",
+      "salary": "Not Disclosed",
+      "url": "https://id.jobstreet.com/id/job/96194872",
+      "postedAt": "2026-12-03",
+      "matchScore": 90,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "AUTOMATION_PLC",
+      "isIndonesia": true,
       "tags": [
-        "software engineer"
+        "automation",
+        "plc"
       ]
     },
     {
-      "id": "gh_canonical_7569126",
-      "title": "Dedicated Linux Desktop & Devices Support Engineer, Singapore",
-      "company": "Canonical",
-      "ats": "Greenhouse",
-      "location": "Home Based - APAC",
-      "salary": "Competitive",
-      "url": "https://job-boards.greenhouse.io/canonical/jobs/7569126",
-      "postedAt": "2026-08-05",
-      "matchScore": 71,
-      "recommendedTrack": "TRACK_B",
-      "isIndonesia": false,
+      "id": "id_job-b817027c",
+      "title": "ELECTRICAL & AUTOMATION ENGINEER – INDUSTRIAL MACHINERY RECOVERY",
+      "company": "PT International Recovery Services Indonesia",
+      "ats": "JobStreet ID",
+      "location": "Tangerang Selatan, Banten",
+      "salary": "Rp 8,000,000 - Rp 10,000,000",
+      "url": "https://id.jobstreet.com/id/job/96146383",
+      "postedAt": "2026-12-03",
+      "matchScore": 90,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "POWER_ENERGY",
+      "isIndonesia": true,
       "tags": [
-        "linux",
-        "support engineer"
+        "electrical",
+        "automation"
       ]
     },
     {
-      "id": "gh_canonical_5703396",
-      "title": "Python and Kubernetes Software Engineer - Data, Workflows, AI/ML & Analytics",
-      "company": "Canonical",
-      "ats": "Greenhouse",
-      "location": "Home based - Worldwide",
-      "salary": "Competitive",
-      "url": "https://job-boards.greenhouse.io/canonical/jobs/5703396",
-      "postedAt": "2026-08-05",
-      "matchScore": 71,
-      "recommendedTrack": "TRACK_B",
-      "isIndonesia": false,
+      "id": "id_job-d130897c",
+      "title": "Electrical Testing & Commissioning Engineer (English Speaker)",
+      "company": "Terralink Talent Solutions",
+      "ats": "JobStreet ID",
+      "location": "Tangerang Selatan, Banten",
+      "salary": "Not Disclosed",
+      "url": "https://id.jobstreet.com/id/job/96270346",
+      "postedAt": "2026-12-03",
+      "matchScore": 90,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "POWER_ENERGY",
+      "isIndonesia": true,
       "tags": [
-        "software engineer",
-        "python"
+        "electrical",
+        "commissioning"
       ]
     },
     {
-      "id": "gh_canonical_3752633",
-      "title": "Software Engineer - Python and K8s",
-      "company": "Canonical",
-      "ats": "Greenhouse",
-      "location": "Home based - Worldwide",
-      "salary": "Competitive",
-      "url": "https://job-boards.greenhouse.io/canonical/jobs/3752633",
-      "postedAt": "2026-08-05",
-      "matchScore": 71,
-      "recommendedTrack": "TRACK_B",
-      "isIndonesia": false,
+      "id": "id_job-ebf6b51c",
+      "title": "SCADA IoT Engineer",
+      "company": "PT Luwes Inovasi Mandiri (Depok)",
+      "ats": "JobStreet ID",
+      "location": "Depok, Jawa Barat",
+      "salary": "Not Disclosed",
+      "url": "https://id.jobstreet.com/id/job/96254285",
+      "postedAt": "2026-12-03",
+      "matchScore": 90,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "AUTOMATION_PLC",
+      "isIndonesia": true,
       "tags": [
-        "software engineer",
-        "python"
+        "scada",
+        "iot"
       ]
     },
     {
-      "id": "gh_canonical_6076942",
-      "title": "Ubuntu Linux Kernel Engineer - BIOS/Firmware",
-      "company": "Canonical",
-      "ats": "Greenhouse",
-      "location": "Home Based - APAC",
-      "salary": "Competitive",
-      "url": "https://job-boards.greenhouse.io/canonical/jobs/6076942",
-      "postedAt": "2026-08-05",
-      "matchScore": 71,
-      "recommendedTrack": "TRACK_B",
-      "isIndonesia": false,
+      "id": "id_job-5a8ca38a",
+      "title": "Junior Technician Automation",
+      "company": "PT. HITO GLOBAL SINERGI",
+      "ats": "JobStreet ID",
+      "location": "Jawa Timur",
+      "salary": "Not Disclosed",
+      "url": "https://id.jobstreet.com/id/job/96260468",
+      "postedAt": "2026-12-03",
+      "matchScore": 90,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "AUTOMATION_PLC",
+      "isIndonesia": true,
       "tags": [
-        "firmware",
-        "linux"
+        "automation"
+      ]
+    },
+    {
+      "id": "id_job-a640f81c",
+      "title": "Automation Engineer (PLC/ Robot)",
+      "company": "Weldcom.JSC",
+      "ats": "LinkedIn ID",
+      "location": "Subang, West Java, Indonesia",
+      "salary": "Not Disclosed",
+      "url": "https://id.linkedin.com/jobs/view/automation-engineer-plc-robot-4497105325",
+      "postedAt": "2026-12-03",
+      "matchScore": 90,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "AUTOMATION_PLC",
+      "isIndonesia": true,
+      "tags": [
+        "automation",
+        "plc"
       ]
     },
     {
@@ -183,8 +518,9 @@
       "salary": "Competitive",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/3433732",
       "postedAt": "2026-08-05",
-      "matchScore": 68,
+      "matchScore": 70,
       "recommendedTrack": "TRACK_A",
+      "pillar": "AUTOMATION_PLC",
       "isIndonesia": false,
       "tags": [
         "field engineer"
@@ -199,91 +535,29 @@
       "salary": "Competitive",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/6132532",
       "postedAt": "2026-08-05",
-      "matchScore": 68,
+      "matchScore": 70,
       "recommendedTrack": "TRACK_A",
+      "pillar": "AUTOMATION_PLC",
       "isIndonesia": false,
       "tags": [
         "field engineer"
       ]
     },
     {
-      "id": "gh_canonical_2456563",
-      "title": "Cloud Support Engineer",
+      "id": "gh_canonical_5823852",
+      "title": "Embedded Devices Software Solution Sales - All Roles",
       "company": "Canonical",
       "ats": "Greenhouse",
       "location": "Home based - Worldwide",
       "salary": "Competitive",
-      "url": "https://job-boards.greenhouse.io/canonical/jobs/2456563",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/5823852",
       "postedAt": "2026-08-05",
-      "matchScore": 68,
+      "matchScore": 70,
       "recommendedTrack": "TRACK_B",
+      "pillar": "EMBEDDED_TELCO_BIO",
       "isIndonesia": false,
       "tags": [
-        "support engineer"
-      ]
-    },
-    {
-      "id": "gh_canonical_4581200",
-      "title": "Distributed Systems Engineer",
-      "company": "Canonical",
-      "ats": "Greenhouse",
-      "location": "Home based - Worldwide",
-      "salary": "Competitive",
-      "url": "https://job-boards.greenhouse.io/canonical/jobs/4581200",
-      "postedAt": "2026-08-05",
-      "matchScore": 68,
-      "recommendedTrack": "TRACK_B",
-      "isIndonesia": false,
-      "tags": [
-        "systems engineer"
-      ]
-    },
-    {
-      "id": "gh_canonical_4857458",
-      "title": "Go (Golang) Software Engineer, Developer Tooling and Containers",
-      "company": "Canonical",
-      "ats": "Greenhouse",
-      "location": "Home Based - APAC",
-      "salary": "Competitive",
-      "url": "https://job-boards.greenhouse.io/canonical/jobs/4857458",
-      "postedAt": "2026-11-19",
-      "matchScore": 68,
-      "recommendedTrack": "TRACK_B",
-      "isIndonesia": false,
-      "tags": [
-        "software engineer"
-      ]
-    },
-    {
-      "id": "gh_canonical_4717512",
-      "title": "Linux Cryptography and Security Engineer",
-      "company": "Canonical",
-      "ats": "Greenhouse",
-      "location": "Home based - Worldwide",
-      "salary": "Competitive",
-      "url": "https://job-boards.greenhouse.io/canonical/jobs/4717512",
-      "postedAt": "2026-08-05",
-      "matchScore": 68,
-      "recommendedTrack": "TRACK_B",
-      "isIndonesia": false,
-      "tags": [
-        "linux"
-      ]
-    },
-    {
-      "id": "gh_canonical_5151903",
-      "title": "Linux Kernel Engineer",
-      "company": "Canonical",
-      "ats": "Greenhouse",
-      "location": "Home based - Worldwide",
-      "salary": "Competitive",
-      "url": "https://job-boards.greenhouse.io/canonical/jobs/5151903",
-      "postedAt": "2026-08-05",
-      "matchScore": 68,
-      "recommendedTrack": "TRACK_B",
-      "isIndonesia": false,
-      "tags": [
-        "linux"
+        "embedded"
       ]
     },
     {
@@ -295,123 +569,29 @@
       "salary": "Competitive",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/6783943",
       "postedAt": "2026-08-05",
-      "matchScore": 68,
+      "matchScore": 70,
       "recommendedTrack": "TRACK_A",
+      "pillar": "AUTOMATION_PLC",
       "isIndonesia": false,
       "tags": [
         "field engineer"
       ]
     },
     {
-      "id": "gh_canonical_5143074",
-      "title": "Python Engineer",
+      "id": "gh_canonical_4468036",
+      "title": "Site Reliability Engineer",
       "company": "Canonical",
       "ats": "Greenhouse",
       "location": "Home based - Worldwide",
       "salary": "Competitive",
-      "url": "https://job-boards.greenhouse.io/canonical/jobs/5143074",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/4468036",
       "postedAt": "2026-08-05",
-      "matchScore": 68,
-      "recommendedTrack": "TRACK_B",
+      "matchScore": 70,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "AUTOMATION_PLC",
       "isIndonesia": false,
       "tags": [
-        "python"
-      ]
-    },
-    {
-      "id": "gh_canonical_5146620",
-      "title": "Security Software Engineer",
-      "company": "Canonical",
-      "ats": "Greenhouse",
-      "location": "Home based - Worldwide",
-      "salary": "Competitive",
-      "url": "https://job-boards.greenhouse.io/canonical/jobs/5146620",
-      "postedAt": "2026-08-05",
-      "matchScore": 68,
-      "recommendedTrack": "TRACK_B",
-      "isIndonesia": false,
-      "tags": [
-        "software engineer"
-      ]
-    },
-    {
-      "id": "gh_canonical_3159992",
-      "title": "Software Engineer - App Stores",
-      "company": "Canonical",
-      "ats": "Greenhouse",
-      "location": "Home based - Worldwide",
-      "salary": "Competitive",
-      "url": "https://job-boards.greenhouse.io/canonical/jobs/3159992",
-      "postedAt": "2026-08-05",
-      "matchScore": 68,
-      "recommendedTrack": "TRACK_B",
-      "isIndonesia": false,
-      "tags": [
-        "software engineer"
-      ]
-    },
-    {
-      "id": "gh_canonical_3062022",
-      "title": "Software Engineer, Cloud - Sustaining Engineering",
-      "company": "Canonical",
-      "ats": "Greenhouse",
-      "location": "Home based - Worldwide",
-      "salary": "Competitive",
-      "url": "https://job-boards.greenhouse.io/canonical/jobs/3062022",
-      "postedAt": "2026-08-05",
-      "matchScore": 68,
-      "recommendedTrack": "TRACK_B",
-      "isIndonesia": false,
-      "tags": [
-        "software engineer"
-      ]
-    },
-    {
-      "id": "gh_canonical_6635671",
-      "title": "Software Engineer - L3 Support",
-      "company": "Canonical",
-      "ats": "Greenhouse",
-      "location": "Home based - Worldwide",
-      "salary": "Competitive",
-      "url": "https://job-boards.greenhouse.io/canonical/jobs/6635671",
-      "postedAt": "2026-08-05",
-      "matchScore": 68,
-      "recommendedTrack": "TRACK_B",
-      "isIndonesia": false,
-      "tags": [
-        "software engineer"
-      ]
-    },
-    {
-      "id": "gh_canonical_3290946",
-      "title": "Software Engineer - Solutions Engineering",
-      "company": "Canonical",
-      "ats": "Greenhouse",
-      "location": "Home based - Worldwide",
-      "salary": "Competitive",
-      "url": "https://job-boards.greenhouse.io/canonical/jobs/3290946",
-      "postedAt": "2026-11-11",
-      "matchScore": 68,
-      "recommendedTrack": "TRACK_B",
-      "isIndonesia": false,
-      "tags": [
-        "software engineer"
-      ]
-    },
-    {
-      "id": "gh_canonical_3326693",
-      "title": "Software Engineer, Sustaining Engineering",
-      "company": "Canonical",
-      "ats": "Greenhouse",
-      "location": "Home based - Worldwide",
-      "salary": "Competitive",
-      "url": "https://job-boards.greenhouse.io/canonical/jobs/3326693",
-      "postedAt": "2026-08-05",
-      "matchScore": 68,
-      "recommendedTrack": "TRACK_B",
-      "isIndonesia": false,
-      "tags": [
-        "software engineer"
+        "reliability engineer"
       ]
     },
     {
@@ -423,75 +603,12 @@
       "salary": "Competitive",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/6635681",
       "postedAt": "2026-08-05",
-      "matchScore": 68,
+      "matchScore": 70,
       "recommendedTrack": "TRACK_A",
+      "pillar": "AUTOMATION_PLC",
       "isIndonesia": false,
       "tags": [
-        "maintenance"
-      ]
-    },
-    {
-      "id": "gh_canonical_6635593",
-      "title": "Software Support Engineer",
-      "company": "Canonical",
-      "ats": "Greenhouse",
-      "location": "Home based - Worldwide",
-      "salary": "Competitive",
-      "url": "https://job-boards.greenhouse.io/canonical/jobs/6635593",
-      "postedAt": "2026-08-05",
-      "matchScore": 68,
-      "recommendedTrack": "TRACK_B",
-      "isIndonesia": false,
-      "tags": [
-        "support engineer"
-      ]
-    },
-    {
-      "id": "gh_canonical_6076909",
-      "title": "Ubuntu Linux Kernel Engineer - Silicon Enablement",
-      "company": "Canonical",
-      "ats": "Greenhouse",
-      "location": "Home based - Worldwide",
-      "salary": "Competitive",
-      "url": "https://job-boards.greenhouse.io/canonical/jobs/6076909",
-      "postedAt": "2026-10-07",
-      "matchScore": 68,
-      "recommendedTrack": "TRACK_B",
-      "isIndonesia": false,
-      "tags": [
-        "linux"
-      ]
-    },
-    {
-      "id": "gh_canonical_6707824",
-      "title": "Ubuntu Software Engineer",
-      "company": "Canonical",
-      "ats": "Greenhouse",
-      "location": "Home based - Worldwide",
-      "salary": "Competitive",
-      "url": "https://job-boards.greenhouse.io/canonical/jobs/6707824",
-      "postedAt": "2026-08-05",
-      "matchScore": 68,
-      "recommendedTrack": "TRACK_B",
-      "isIndonesia": false,
-      "tags": [
-        "software engineer"
-      ]
-    },
-    {
-      "id": "rem_2091165",
-      "title": "Full-Stack Developer",
-      "company": "Fluence International, Inc.",
-      "ats": "Remotive",
-      "location": "Worldwide",
-      "salary": "$3.5k\u2013$5k/month",
-      "url": "https://remotive.com/remote-jobs/software-development/full-stack-developer-2091165",
-      "postedAt": "2026-11-29",
-      "matchScore": 68,
-      "recommendedTrack": "TRACK_B",
-      "isIndonesia": false,
-      "tags": [
-        "full-stack"
+        "maintenance engineer"
       ]
     }
   ]

@@ -1,11 +1,25 @@
 """
-Apply Studio v5.0 - Strict Precision ATS & Remote Radar (Zero Server, Zero AI Token, Zero PII)
-==============================================================================================
-Focuses strictly on Indonesia / APAC / Worldwide Remote engineering roles matching
-Oktafian Bayu Prakosa's actual verified profile:
-  - Track A: Electrical, Power, PLC, SCADA, Instrumentation, Commissioning, Field Service, Solar/Energy
-  - Track B: Backend, Full-Stack, Laravel/PHP, Python, DevOps, Linux, Embedded/ESP32, IIoT/MQTT
-Strictly eliminates US-only / UK-only / EU-only / Mandarin-only / Senior / Non-Engineering spam.
+Apply Studio v5.1 - Electrical Engineering-First Precision Radar
+================================================================
+Grounded 1:1 in Oktafian Bayu Prakosa's verified UII Ijazah & Transkrip Akademik
+(NIM 21524065, S.T. Teknik Elektro, IABEE Accredited, IPK 3.20/4.00, 144 SKS):
+  - Pillar 1 (Power, Smart Grid, Protection & Renewable Energy):
+      Smart Grid (A), Energi Terbarukan (A/B), Proteksi Tenaga Listrik (B+),
+      Sistem Tenaga Listrik (B), KP PT PLN 20 kV / 347 PDKB (A/B), PLTS 600W (DOI)
+  - Pillar 2 (PLC, SCADA, Control, Instrumentation & Field Automation):
+      PLC & SCADA (A/B), PT INKA 15 kW Motor Protection & Web SCADA (<10 ms),
+      Siemens S7-1200, Beckhoff TwinCAT 3, Pengukuran & Instrumentasi, Sistem Kendali
+  - Pillar 3 (Telecommunications, Cellular, Embedded IoT, Hardware & Biomedical):
+      Sistem Komunikasi Selular (A), Kapita Selekta Telekomunikasi (A),
+      Skripsi Solar 4G LTE/NB-IoT (A), Mikroprosesor (A), Sistem Biomedis (A/B),
+      Perancangan Sistem Elektronis (B+), Sertifikat UKK TKJ (VLAN & Routing)
+  - Pillar 4 (Hybrid Graduate / MT / Application / Industrial IIoT & Linux Systems)
+
+Strictly rejects:
+  - Pure non-industrial software CRUD (banking/fintech backend, frontend, mobile, web)
+  - Non-electrical engineering disciplines (civil, structural, chemical, geology, garment)
+  - US/UK/EU/Japan-only locations, Mandarin/Japanese required, Senior/Manager/VP roles
+  - Non-engineering spam (Office Assistant, Customer Success, Sales, HR, Glints)
 """
 
 import argparse
@@ -16,13 +30,13 @@ import os
 import re
 import urllib.request
 
-# Strictly curated boards that hire in Indonesia / APAC / Worldwide Remote (NO US-only defense/fintech)
+# Curated public ATS boards with genuine Embedded/IoT/Hardware/Linux/Infra Worldwide/APAC roles
+# (Major Electrical/Power/Automation MNCs like Siemens, Eaton, Schneider, ABB, Sidel, AWS
+#  are harvested live via JobStreet ID, LinkedIn ID, Indeed ID & Gmail Alerts.)
 PUBLIC_ATS_BOARDS = [
-    ("greenhouse", "Xendit", "xendit"),
-    ("greenhouse", "Workato", "workato"),
     ("greenhouse", "Canonical", "canonical"),
-    ("greenhouse", "GitLab", "gitlab"),
     ("greenhouse", "Cloudflare", "cloudflare"),
+    ("greenhouse", "GitLab", "gitlab"),
     ("greenhouse", "Grafana Labs", "grafanalabs"),
 ]
 
@@ -34,6 +48,8 @@ INDONESIA_LOC_TERMS = [
     "jabodetabek", "jawa", "banten", "bogor", "depok", "solo", "surakarta",
     "malang", "purwakarta", "cikande", "pasuruan", "mojokerto", "cilacap",
     "cirebon", "palembang", "pekanbaru", "lampung", "denpasar", "manado",
+    "morowali", "halmahera", "sorowako", "timika", "gresik", "subang",
+    "serang", "kendal", "demak", "klaten", "boyolali", "kudus", "lamongan",
 ]
 
 APAC_WORLDWIDE_TERMS = [
@@ -54,55 +70,129 @@ STRICT_LOC_REJECTS = [
 ]
 
 STRICT_ROLE_REJECTS = [
+    # Non-engineering & admin/business noise
     "customer success", "office assistant", "executive assistant", "virtual assistant",
-    "assistant", "project manager", "product manager", "program manager", "pmo",
-    "service desk", "helpdesk", "desktop engineer", "desktop support", "tier iii",
-    "recruiter", "talent acquisition", "sales", "account executive", "business development",
+    "assistant manager", "admin ", "administrasi", "project manager", "product manager",
+    "program manager", "pmo", "service desk", "helpdesk", "desktop support", "it support",
+    "tier iii", "recruiter", "talent acquisition", "sales executive", "account executive",
+    "business development", "inside sales", "account manager", "deal desk",
     "marketing", "gtm", "growth ", "analytics manager", "manager", "director", "vp ",
     "vice president", "head of", "chief ", "principal", "staff ", "senior", "sr.", "sr ",
     "lead ", "architect", "fellow", "phd", "engineer 4", "engineer iv", "engineer iii",
-    "engineer ii", "level 4", "level 3", "mandarin", "japanese", "korean",
-    "unity ", "ruby on rails", "ruby)", "sap ", "abap", ".net", "java developer",
-    "backend developer (java)", "junior java", "ios ", "swift", "android developer",
-    "cdp specialist", "llm engineer", "machine learning engineer", "designer",
-    "copywriter", "content writer", "legal", "counsel", "attorney", "finance",
-    "accounting", "hr ", "human resources", "payroll", "nurse", "chef", "driver",
-    "security guard", "cleaning", "barista", "kasir", "intern ", "internship",
+    "engineer ii", "engr 3", "engr 4", "level 4", "level 3", "superintendent",
+    "supervisor", "spv ", "section head", "dept head", "expert",
+    "mandarin", "japanese", "korean", "chinese",
+    "designer", "ui/ux", "ux ", "graphic", "copywriter", "content writer", "social media",
+    "legal", "counsel", "attorney", "finance", "accounting", "tax ", "audit ",
+    "hr ", "hrga", "human resources", "payroll", "nurse", "perawat", "dokter", "apoteker",
+    "chef", "driver", "supir", "sopir", "security guard", "satpam", "cleaning",
+    "barista", "kasir", "waiter", "kurir", "warehouse", "gudang", "purchasing",
+    "procurement", "intern ", "internship", "magang", "lecturer", "dosen", "guru", "teacher",
+    # Non-electrical engineering disciplines
+    "civil engineer", "teknik sipil", "sipil", "structural engineer", "struktur bangunan",
+    "geotechnical", "geologist", "mining engineer", "pertambangan", "chemical engineer",
+    "teknik kimia", "process engineer (chemical", "metallurg", "metalurgi", "petroleum",
+    "quantity surveyor", "arsitek", "architectural", "interior", "landscape",
+    "piping engineer", "welding engineer", "welder", "fitter", "forklift", "cnc operator",
+    "hvac only", "plumbing only", "textile", "garment", "garmen", "food technologist",
+    "agronom", "environmental engineer", "lingkungan", "industrial designer",
+    # Email / portal non-job notifications
     "lamaranmu berhasil", "hapus hal ini", "new jobs match", "tips cv", "your application",
+    "glints",
 ]
 
-TITLE_TRACK_A_SIGNALS = [
-    "electrical", "elektro", "listrik", "automation", "otomasi", "plc", "scada",
-    "hmi", "control", "instrumentation", "instrumentasi", "power", "switchgear",
-    "substation", "commissioning", "field service", "fse", "field engineer",
-    "maintenance", "facility", "production engineer", "electro", "protection",
-    "relay", "energy", "solar", "renewable", "data center", "utility", "mep",
-    "mechatronics", "robotics", "hardware", "electronics", "cyme", "etap",
+# Pure software / banking / fintech / web CRUD roles (rejected unless title explicitly carries an Electrical/Hardware/Embedded/IoT/SCADA/Telco signal)
+PURE_SOFTWARE_CRUD_REJECTS = [
+    "backend developer", "back-end developer", "back end developer",
+    "backend engineer", "back-end engineer", "back end engineer",
+    "fullstack", "full stack", "full-stack",
+    "frontend", "front-end", "front end",
+    "web developer", "web programmer", "software developer",
+    "software engineer", "programmer",
+    "react developer", "vue developer", "angular", "next.js", "nodejs", "node.js",
+    "laravel", "php developer", "golang", "ruby on rails", "ruby)", "java developer",
+    "junior java", ".net", "c# developer", "sap ", "abap", "odoo", "salesforce",
+    "ios ", "swift", "android developer", "flutter", "react native", "mobile developer",
+    "unity ", "game developer", "wordpress", "shopify", "seo ", "blockchain", "web3",
+    "solidity", "crypto", "banking client", "fintech", "e-commerce",
+    "data analyst", "data engineer", "data scientist", "business intelligence",
+    "llm engineer", "machine learning engineer", "ai engineer", "cdp specialist",
+    "qa engineer", "quality assurance software", "sdet", "cloud consultant",
+    "go-to-market", "alliances", "revops",
 ]
 
-TITLE_TRACK_B_SIGNALS = [
-    "software engineer", "software developer", "backend", "full stack", "full-stack",
-    "fullstack", "laravel", "php", "python", "devops", "devsecops", "embedded",
-    "firmware", "iot", "iiot", "linux", "systems engineer", "system integration",
-    "network engineer", "infrastructure engineer", "application engineer",
-    "forward deployed", "operations support system", "platform engineer",
-    "support engineer", "qa engineer", "test engineer", "management trainee",
-    "graduate engineer", "enabler",
+# Pillar 1: Power Systems, Smart Grid, Protection, Energy/Solar/EV, MEP & Data Center Electrical
+PILLAR_POWER_ENERGY = [
+    "electrical", "elektro", "listrik", "power system", "power engineer",
+    "power distribution", "power plant", "pembangkit", "substation", "gardu",
+    "switchgear", "protection", "proteksi", "relay", "smart grid", "grid",
+    "high voltage", "medium voltage", "20 kv", "tegangan menengah", "tegangan tinggi",
+    "solar", "pv", "plts", "renewable", "energi terbarukan", "energy engineer",
+    "energy system", "bess", "battery", "electric vehicle", "ev charging",
+    "kendaraan listrik", "mep", "m&e", "transformer", "trafo", "generator",
+    "genset", "turbine", "turbin", "inverter", "ups", "data center",
+    "critical facility", "critical infrastructure", "cyme", "etap",
+    "panel listrik", "panel maker", "arus kuat", "ketenagalistrikan",
 ]
 
-MNC_PRIORITY_COMPANIES = [
+# Pillar 2: PLC, SCADA, Control, Instrumentation, Field Service & Industrial Automation
+PILLAR_AUTOMATION_PLC = [
+    "automation", "otomasi", "plc", "scada", "hmi", "dcs", "rtu",
+    "instrumentation", "instrumentasi", "instrument", "control engineer",
+    "controls", "control system", "sistem kendali", "commissioning",
+    "field service", "fse", "field engineer", "electrical maintenance",
+    "maintenance engineer", "reliability engineer", "utility engineer",
+    "facility engineer", "plant engineer", "electroautomation",
+    "electromechanical", "elektromekanikal", "mechatronics", "mekatronika",
+    "robotics", "robotika", "calibration", "kalibrasi", "modbus",
+    "motor control", "vfd", "servo", "teknisi listrik", "teknisi elektro",
+    "teknisi instrument", "teknisi otomasi", "electrician",
+]
+
+# Pillar 3: Telecommunications, Cellular, Embedded IoT, Hardware, Electronics & Biomedical
+PILLAR_EMBEDDED_TELCO_BIO = [
+    "embedded", "firmware", "microcontroller", "mikrokontroler", "esp32", "stm32",
+    "pcb", "hardware engineer", "hardware systems", "electronics", "elektronika",
+    "electronic engineer", "iot", "iiot", "telemetry", "telemetri",
+    "telecommunication", "telekomunikasi", "telco", "rf engineer", "cellular",
+    "selular", "4g", "5g", "bts", "drive test", "fiber optic", "network engineer",
+    "it/ot", "it-ot", "biomedical", "biomedis", "elektromedis", "medical device",
+    "medical equipment", "silicon", "fpga", "dsp", "signal processing", "sensor",
+    "arus lemah", "elv", "bms", "building automation", "kernel engineer",
+]
+
+# Pillar 4: Hybrid Graduate / MT / Application / Project / Linux Systems (secondary score tier)
+PILLAR_HYBRID_MT = [
+    "application engineer", "graduate engineer", "management trainee",
+    "officer development", "odp", "mt engineering", "mt teknik", "enabler",
+    "system integration", "operations support system", "production engineer",
+    "manufacturing engineer", "project engineer", "site engineer",
+    "test engineer", "hardware test", "linux support", "embedded linux",
+    "linux field", "linux systems", "devsecops",
+]
+
+MNC_ELECTRICAL_COMPANIES = [
     "schneider", "siemens", "eaton", "abb", "hitachi", "alstom", "yokogawa",
-    "rockwell", "honeywell", "bosch", "slb", "schlumberger", "sidel", "aws",
-    "amazon web services", "shell", "freeport", "vale", "toyota", "astra",
-    "unilever", "nestle", "pertamina", "pln", "inka", "kai", "xendit", "workato",
-    "canonical", "gitlab", "cloudflare", "ntt data", "formulatrix", "delos",
+    "rockwell", "honeywell", "emerson", "ge vernova", "general electric",
+    "mitsubishi electric", "omron", "festo", "danfoss", "legrand", "chint",
+    "bosch", "slb", "schlumberger", "halliburton", "baker hughes", "sidel",
+    "aws", "amazon web services", "equinix", "digital edge", "bdx", "dci indonesia",
+    "shell", "chevron", "exxon", "bp ", "totalenergies", "petrosea", "medco",
+    "freeport", "vale", "amman", "antam", "adaro", "pama", "united tractors",
+    "toyota", "astra", "denso", "hyundai", "honda", "panasonic", "daikin",
+    "lg ", "samsung", "philips", "ge healthcare", "mindray", "ericsson",
+    "huawei", "nokia", "zte", "telkomsel", "indosat", "xl axiata", "telkom",
+    "unilever", "nestle", "danone", "pertamina", "pln", "inka", "kai",
+    "pupuk", "semen indonesia", "len industri", "pindad", "wika", "tripatra",
+    "rekayasa industri", "ikpt", "sun energy", "xurya", "total energies",
+    "delos", "formulatrix", "canonical", "waruna",
 ]
 
 
 def http_get_json(url: str, timeout: int = 12):
     req = urllib.request.Request(
         url,
-        headers={"User-Agent": "Mozilla/5.0 (compatible; ApplyStudioRadar/5.0)"},
+        headers={"User-Agent": "Mozilla/5.0 (compatible; ApplyStudioRadar/5.1)"},
     )
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return json.loads(resp.read().decode("utf-8", "ignore"))
@@ -124,6 +214,12 @@ def is_indonesia_location(location: str, company: str = "", channel: str = "") -
     return any(t in hay for t in INDONESIA_LOC_TERMS) or "jobstreet" in hay or "id.indeed" in hay
 
 
+def _kw_in(kw: str, text: str) -> bool:
+    if len(kw) <= 3 and kw.isalpha():
+        return bool(re.search(rf"\b{re.escape(kw)}\b", text))
+    return kw in text
+
+
 def evaluate_job_strict(title: str, company: str, location: str, text_blob: str = "", channel: str = "") -> dict | None:
     t_low = (title or "").strip().lower()
     c_low = (company or "").strip().lower()
@@ -137,14 +233,17 @@ def evaluate_job_strict(title: str, company: str, location: str, text_blob: str 
         return None
     if any(bad in c_low for bad in ("jobstreet employer", "linkedin employer")):
         return None
+    if any(non_el in f"{t_low} {c_low}" for non_el in ("sipil", "civil", "fintech", "banking client", "bank ocbc", "ocbc indonesia", "crypto", "web3")):
+        # Allow if title explicitly requires electrical/data center/facility/power/embedded
+        if not any(_kw_in(k, t_low) for k in ("electrical", "elektro", "listrik", "power", "mep", "data center", "plc", "scada")):
+            return None
 
-    # Location check: Indonesia/APAC/Worldwide ONLY (strict allowlist + strict denylist)
+    # Location check: Indonesia / APAC / Worldwide ONLY
     is_id = is_indonesia_location(location, company, channel)
     has_apac_world = any(ok in loc_low for ok in APAC_WORLDWIDE_TERMS)
     has_reject_loc = any(rej in loc_low or rej in t_low for rej in STRICT_LOC_REJECTS)
 
     if is_id:
-        # Even for Indonesia listings, reject explicit Mandarin/Japanese/Korean language requirements
         if any(lang_rej in t_low for lang_rej in ("mandarin", "chinese speaking", "japanese", "korean")):
             return None
         if any(lang_req in blob_low for lang_req in ("mandarin speaker", "fluent in mandarin", "fluent in japanese", "jlpt n1", "jlpt n2", "korean speaker")):
@@ -152,49 +251,93 @@ def evaluate_job_strict(title: str, company: str, location: str, text_blob: str 
     else:
         if has_reject_loc or not has_apac_world:
             return None
-        # Reject multi-region strings that explicitly list Americas/EMEA without Worldwide/APAC/Indonesia
         if "americas" in loc_low and "worldwide" not in loc_low and "apac" not in loc_low:
             return None
 
-    # Role relevance MUST appear in title (prevents Marketing/Office Assistant matching generic "remote" or "automation" in body)
-    hits_a = [k for k in TITLE_TRACK_A_SIGNALS if k in t_low]
-    hits_b = [k for k in TITLE_TRACK_B_SIGNALS if k in t_low]
-    if not hits_a and not hits_b:
+    # Match against Oktafian's 4 transcript-grounded engineering pillars
+    hits_p1 = [k for k in PILLAR_POWER_ENERGY if _kw_in(k, t_low)]
+    hits_p2 = [k for k in PILLAR_AUTOMATION_PLC if _kw_in(k, t_low)]
+    hits_p3 = [k for k in PILLAR_EMBEDDED_TELCO_BIO if _kw_in(k, t_low)]
+    hits_p4 = [k for k in PILLAR_HYBRID_MT if _kw_in(k, t_low)]
+
+    core_ee_hits = hits_p1 + hits_p2 + hits_p3
+    # Reject pure software / web / mobile / fintech CRUD unless tied explicitly to Core Electrical/Embedded/IoT/Telco/SCADA
+    if any(sw in t_low for sw in PURE_SOFTWARE_CRUD_REJECTS) and not core_ee_hits:
         return None
 
-    # Track selection (check body too if tie)
-    extra_a = sum(1 for k in TITLE_TRACK_A_SIGNALS if k in hay)
-    extra_b = sum(1 for k in TITLE_TRACK_B_SIGNALS if k in hay)
-    if len(hits_a) > len(hits_b):
+    # Special guard: generic DevOps/DevSecOps only passes if tied to IoT/Embedded/Network/Hardware/Industrial
+    if ("devops" in t_low or "devsecops" in t_low) and not core_ee_hits:
+        if not any(_kw_in(k, hay) for k in ("iot", "iiot", "embedded", "scada", "plc", "network", "hardware", "electrical", "telemetry", "industrial")):
+            return None
+
+    # Special guard: generic Management Trainee / Project / Site / Production Engineer must NOT be pure HR/Sales/Civil/Retail/F&B
+    if not core_ee_hits and hits_p4:
+        non_tech_mt = ("sales", "marketing", "retail", "store", "restaurant", "f&b", "outlet", "branch", "credit", "funding", "relationship", "accounting", "finance", "hr", "supply chain", "logistics", "sipil", "civil", "arsitek")
+        if any(bad in f"{t_low} {blob_low[:200]}" for bad in non_tech_mt):
+            return None
+        # Reject generic non-electrical company titles like "Software Engineer" caught earlier
+        if any(t in t_low for t in ("project engineer", "site engineer", "production engineer", "manufacturing engineer")):
+            # Require at least 1 electrical/automation/industrial cue in title/company/body if body exists
+            if blob_low and any(bad in blob_low for bad in ("teknik sipil", "s1 sipil", "civil engineering", "kimia", "textile", "garment", "jahit")):
+                return None
+
+    all_hits = core_ee_hits + hits_p4
+    if not all_hits:
+        return None
+
+    # Determine primary pillar & recommended CV track (TRACK_A = default Electrical & Automation)
+    if hits_p1 or hits_p2:
+        pillar = "POWER_ENERGY" if len(hits_p1) >= len(hits_p2) else "AUTOMATION_PLC"
         track = "TRACK_A"
-    elif len(hits_b) > len(hits_a):
-        track = "TRACK_B"
+    elif hits_p3:
+        pillar = "EMBEDDED_TELCO_BIO"
+        is_sw_heavy = any(k in t_low for k in ("linux", "kernel", "devsecops", "firmware", "software", "iot platform"))
+        track = "TRACK_B" if is_sw_heavy else "TRACK_A"
     else:
-        track = "TRACK_A" if extra_a >= extra_b else "TRACK_B"
+        pillar = "HYBRID_GRADUATE"
+        if any(k in t_low for k in ("linux", "devsecops", "operations support system")):
+            track = "TRACK_B"
+        else:
+            track = "MASTER"
 
-    if any(m in t_low for m in ("management trainee", "graduate", "enabler", "system integration")):
-        track = "MASTER" if not hits_a else track
+    is_mnc_ee = any(mnc in c_low for mnc in MNC_ELECTRICAL_COMPANIES)
+    is_junior = any(jr in t_low for jr in ("fresh", "junior", "graduate", "associate", "entry", "trainee", "odp", "enabler"))
 
-    # Unified scoring: Indonesia ALWAYS ranks 78-98 above Worldwide Remote 65-77
+    # Transcript-aligned unified scoring:
+    # - Indonesia Core Electrical (Power/Smart Grid/Protection/Solar/PLC/SCADA/Instrumentation/FSE/Embedded/Telco/Biomed): 84 - 98
+    # - Indonesia Hybrid Engineering / MT / Industrial Systems: 78 - 86
+    # - Worldwide Remote Embedded / IoT / Hardware / Linux / Electrical: 65 - 77
     if is_id:
-        score = 78 + min(10, (len(hits_a) + len(hits_b)) * 4)
-        if any(mnc in c_low for mnc in MNC_PRIORITY_COMPANIES):
-            score += 8
-        if any(jr in t_low for jr in ("fresh", "junior", "graduate", "associate", "entry", "staff", "trainee", "enabler")):
-            score += 4
-        score = min(98, score)
+        if core_ee_hits:
+            score = 84 + min(8, len(core_ee_hits) * 3)
+            if is_mnc_ee:
+                score += 6
+            if is_junior:
+                score += 3
+            score = min(98, score)
+        else:
+            score = 78 + min(4, len(hits_p4) * 2)
+            if is_mnc_ee:
+                score += 4
+            if is_junior:
+                score += 2
+            score = min(86, score)
     else:
-        score = 65 + min(8, (len(hits_a) + len(hits_b)) * 3)
-        if any(jr in t_low for jr in ("junior", "graduate", "associate", "entry")):
-            score += 4
-        score = min(77, score)
+        if core_ee_hits:
+            score = 68 + min(6, len(core_ee_hits) * 2)
+            if is_junior:
+                score += 3
+            score = min(77, score)
+        else:
+            score = 65 + (3 if is_junior else 0)
+            score = min(72, score)
 
-    tags = (hits_a + hits_b)[:6]
     return {
         "score": score,
         "track": track,
+        "pillar": pillar,
         "isIndonesia": is_id,
-        "tags": tags,
+        "tags": list(dict.fromkeys(all_hits))[:6],
     }
 
 
@@ -221,6 +364,7 @@ def fetch_board_jobs(board_tuple) -> list[dict]:
                     "postedAt": str(j.get("updated_at") or "")[:10],
                     "matchScore": ev["score"],
                     "recommendedTrack": ev["track"],
+                    "pillar": ev["pillar"],
                     "isIndonesia": ev["isIndonesia"],
                     "tags": ev["tags"],
                 })
@@ -231,8 +375,8 @@ def fetch_board_jobs(board_tuple) -> list[dict]:
 
 def fetch_remote_aggregators() -> list[dict]:
     out = []
-    # Strictly software-dev & devops categories ONLY (never marketing/office!)
-    for cat in ("software-dev", "devops-sysadmin"):
+    # Strictly filter for Embedded / IoT / Hardware / Electrical / Systems engineering only
+    for cat in ("devops-sysadmin", "software-dev"):
         try:
             data = http_get_json(f"https://remotive.com/api/remote-jobs?category={cat}&limit=35")
             for j in data.get("jobs", []):
@@ -254,13 +398,13 @@ def fetch_remote_aggregators() -> list[dict]:
                     "postedAt": str(j.get("publication_date") or "")[:10],
                     "matchScore": ev["score"],
                     "recommendedTrack": ev["track"],
+                    "pillar": ev["pillar"],
                     "isIndonesia": ev["isIndonesia"],
                     "tags": ev["tags"],
                 })
         except Exception:
             pass
 
-    # Jobicy engineering public JSON feed
     try:
         data = http_get_json("https://jobicy.com/api/v2/remote-jobs?count=40&tag=engineering")
         for j in data.get("jobs", []):
@@ -281,6 +425,7 @@ def fetch_remote_aggregators() -> list[dict]:
                 "postedAt": str(j.get("pubDate") or "")[:10],
                 "matchScore": ev["score"],
                 "recommendedTrack": ev["track"],
+                "pillar": ev["pillar"],
                 "isIndonesia": ev["isIndonesia"],
                 "tags": ev["tags"],
             })
@@ -289,9 +434,65 @@ def fetch_remote_aggregators() -> list[dict]:
     return out
 
 
-def collect_ats_radar(max_jobs: int = 40) -> dict:
+def load_public_id_jobs_from_tracker(tracker_csv: str, max_id_jobs: int = 25) -> list[dict]:
+    """Export strictly ZERO-PII public Indonesia Electrical job cards into radar_feed.json so iPhone PWA also sees Indonesia core roles first."""
+    import csv
+    if not tracker_csv or not os.path.isfile(tracker_csv):
+        return []
+    out = []
+    seen = set()
+    with open(tracker_csv, "r", encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            st = str(r.get("status") or "").upper()
+            if st not in ("DISCOVERED", "DRAFT_READY"):
+                continue
+            url = str(r.get("hr_email_or_url") or "").strip()
+            if not is_specific_job_url(url) or "@" in url:
+                continue
+            # Never leak Gmail tracking params or private links
+            if "glints" in url.lower():
+                continue
+            clean_url = url.split("&qd=")[0].split("&tk=")[0]
+            title = str(r.get("role") or "").strip()
+            company = str(r.get("company") or "").strip()
+            loc = str(r.get("location") or "Indonesia").strip()
+            chan = str(r.get("channel") or "").strip()
+            ev = evaluate_job_strict(title, company, loc, "", chan)
+            if not ev or not ev["isIndonesia"]:
+                continue
+            key = re.sub(r"[^a-z0-9]+", "", (company + title).lower())
+            if key in seen:
+                continue
+            seen.add(key)
+            portal_label = (
+                "JobStreet ID" if "jobstreet" in chan.lower() or "jobstreet" in clean_url.lower()
+                else ("LinkedIn ID" if "linkedin" in chan.lower() or "linkedin" in clean_url.lower()
+                else ("Indeed ID" if "indeed" in chan.lower() or "indeed" in clean_url.lower() else "Indonesia"))
+            )
+            out.append({
+                "id": f"id_{str(r.get('job_id') or len(out)).lower()}",
+                "title": title,
+                "company": company,
+                "ats": portal_label,
+                "location": loc,
+                "salary": str(r.get("salary_info") or "Not Disclosed"),
+                "url": clean_url,
+                "postedAt": str(r.get("discovered_date") or "")[:10],
+                "matchScore": ev["score"],
+                "recommendedTrack": ev["track"],
+                "pillar": ev["pillar"],
+                "isIndonesia": True,
+                "tags": ev["tags"],
+            })
+    out.sort(key=lambda x: x["matchScore"], reverse=True)
+    return out[:max_id_jobs]
+
+
+def collect_ats_radar(max_jobs: int = 45, tracker_csv: str = "") -> dict:
     all_jobs = []
-    with ThreadPoolExecutor(max_workers=8) as pool:
+    if tracker_csv:
+        all_jobs.extend(load_public_id_jobs_from_tracker(tracker_csv, max_id_jobs=28))
+    with ThreadPoolExecutor(max_workers=6) as pool:
         for res in pool.map(fetch_board_jobs, PUBLIC_ATS_BOARDS):
             all_jobs.extend(res)
     all_jobs.extend(fetch_remote_aggregators())
@@ -310,28 +511,35 @@ def collect_ats_radar(max_jobs: int = 40) -> dict:
 
     return {
         "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
-        "sourcesScanned": len(PUBLIC_ATS_BOARDS) + 3,
+        "focus": "Electrical Engineering (Power, Smart Grid, Protection, Solar, PLC/SCADA, Instrumentation, Embedded/IoT, Telco, Biomedical)",
+        "sourcesScanned": len(PUBLIC_ATS_BOARDS) + 3 + (3 if tracker_csv and os.path.isfile(tracker_csv) else 0),
         "totalMatchedBeforeCap": len(all_jobs),
         "jobs": deduped,
     }
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Apply Studio v5.0 Strict Precision Indonesia + Worldwide Radar")
+    parser = argparse.ArgumentParser(description="Apply Studio v5.1 Electrical Engineering-First Precision Radar")
     parser.add_argument(
         "--out",
         default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "pwa", "radar_feed.json"),
         help="Output path for radar_feed.json",
     )
-    parser.add_argument("--max-jobs", type=int, default=40)
+    parser.add_argument(
+        "--include-tracker",
+        default="",
+        help="Optional path to APPLICATION_TRACKER.csv to include public zero-PII Indonesia Electrical job links",
+    )
+    parser.add_argument("--max-jobs", type=int, default=45)
     args = parser.parse_args()
 
-    payload = collect_ats_radar(max_jobs=args.max_jobs)
+    payload = collect_ats_radar(max_jobs=args.max_jobs, tracker_csv=args.include_tracker)
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=2, ensure_ascii=True)
+        json.dump(payload, f, ensure_ascii=False, indent=2)
     size_kb = os.path.getsize(args.out) / 1024.0
-    print(f"[ATS_RADAR v5] Scanned {payload['sourcesScanned']} clean sources -> saved {len(payload['jobs'])} high-precision jobs to {args.out} ({size_kb:.1f} KB)")
+    id_n = sum(1 for j in payload["jobs"] if j.get("isIndonesia"))
+    print(f"[ATS_RADAR v5.1] Scanned {payload['sourcesScanned']} sources -> saved {len(payload['jobs'])} EE-focused jobs (ID={id_n}, Remote={len(payload['jobs'])-id_n}) to {args.out} ({size_kb:.1f} KB)")
 
 
 if __name__ == "__main__":

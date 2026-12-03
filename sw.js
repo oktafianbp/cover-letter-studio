@@ -1,4 +1,4 @@
-const CACHE_NAME = "obp-apply-studio-v5";
+const CACHE_NAME = "obp-apply-studio-v5-ee";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./icon.svg", "./icon-180.png", "./vendor/pdf-lib.min.js"];
 
 self.addEventListener("install", (event) => {
