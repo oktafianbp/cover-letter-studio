@@ -1,0 +1,23 @@
+{
+  "name": "Apply Studio - Oktafian Bayu Prakosa",
+  "short_name": "Apply Studio",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FAF8F5",
+  "theme_color": "#9A3412",
+  "description": "Zero-quota mobile jobseeker command center: Smart JD Match, Gmail Ready Compose/EML, 1-page A4 PDF & client-side .docx, Quick-Apply kit & Tracker CRM.",
+  "icons": [
+    {
+      "src": "icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

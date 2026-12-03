@@ -1,0 +1,2753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Apply Studio v2.0 (iPhone & Desktop PWA) - Oktafian Bayu Prakosa</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#9A3412">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Apply Studio">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <style>
+    :root {
+      --paper: #FFFFFF;
+      --canvas: #FAF8F5;
+      --stone: #F3EFE6;
+      --ink: #18181B;
+      --graphite: #52525B;
+      --rule: #D4D4D8;
+      --copper: #9A3412;
+      --copper-hover: #7C2D12;
+      --copper-tint: #FFF7ED;
+      --ok-text: #166534;
+      --ok-bg: #F0FDF4;
+      --warn-text: #9A3412;
+      --warn-bg: #FFF7ED;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: "Calibri", "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    a { color: var(--copper); }
+    :focus-visible {
+      outline: 2px solid var(--copper);
+      outline-offset: 2px;
+    }
+
+    .app-header {
+      background: var(--paper);
+      border-bottom: 1px solid var(--rule);
+      padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .header-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .brand-title {
+      font-family: Georgia, Cambria, "Times New Roman", serif;
+      font-size: clamp(1.02rem, 2.5vw, 1.32rem);
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+      line-height: 1.2;
+    }
+    .brand-sub {
+      font-size: 0.74rem;
+      color: var(--copper);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .header-meta {
+      font-size: 0.78rem;
+      color: var(--graphite);
+    }
+
+    /* 4-Tab Bar */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      max-width: 1360px;
+      margin: 10px auto 0;
+      padding: 0 12px;
+    }
+    .tab-btn {
+      min-height: 44px;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      color: var(--graphite);
+      font-weight: 700;
+      font-size: clamp(0.76rem, 2.2vw, 0.88rem);
+      border-radius: 6px;
+      cursor: pointer;
+      padding: 6px 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    .workspace {
+      max-width: 1360px;
+      margin: 12px auto 96px;
+      padding: 0 12px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .panel-card {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 14px;
+      min-width: 0;
+    }
+    .section-title {
+      font-family: Georgia, Cambria, "Times New Roman", serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin: 0 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--rule);
+      color: var(--ink);
+    }
+
+    .field-group {
+      margin-bottom: 11px;
+      min-width: 0;
+    }
+    .field-group label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .field-hint {
+      font-size: 0.78rem;
+      color: var(--graphite);
+      margin-top: 3px;
+    }
+    /* Strictly 16px on all form controls to prevent iPhone Safari auto-zoom */
+    input[type="text"],
+    input[type="email"],
+    input[type="url"],
+    input[type="date"],
+    textarea,
+    select {
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 11px;
+      font-family: inherit;
+      font-size: 16px;
+      color: var(--ink);
+      background: #FFFFFF;
+      border: 1px solid #A1A1AA;
+      border-radius: 6px;
+    }
+    textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .matcher-box {
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      background: var(--stone);
+    }
+    .matcher-box summary {
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      color: var(--ink);
+    }
+    .matcher-result {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 6px;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      font-size: 0.85rem;
+      display: none;
+    }
+    .matcher-result.visible { display: block; }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      border: 1px solid var(--rule);
+      background: var(--stone);
+      color: var(--ink);
+    }
+    .badge-copper {
+      background: var(--copper-tint);
+      border-color: var(--copper);
+      color: var(--copper);
+    }
+    .badge-ok {
+      background: var(--ok-bg);
+      border-color: #86EFAC;
+      color: var(--ok-text);
+    }
+    .warning-list {
+      margin: 6px 0 0 18px;
+      padding: 0;
+      color: var(--copper);
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    .tpl-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .tpl-btn {
+      min-height: 46px;
+      text-align: left;
+      padding: 9px 11px;
+      background: var(--canvas);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .tpl-btn[aria-pressed="true"] {
+      background: var(--copper-tint);
+      border: 2px solid var(--copper);
+    }
+    .tpl-title {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+    .tpl-desc {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--graphite);
+    }
+
+    .sig-box {
+      background: var(--stone);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .sig-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 44px;
+    }
+    .sig-label-main { font-weight: 700; font-size: 0.9rem; color: var(--ink); }
+    .sig-label-sub { font-size: 0.78rem; color: var(--graphite); }
+    .switch-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .switch-wrap input[type="checkbox"] {
+      width: 24px;
+      height: 24px;
+      accent-color: var(--copper);
+      cursor: pointer;
+    }
+    .sig-upload-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+      align-items: center;
+    }
+    .sig-pad-wrap {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--rule);
+    }
+    .sig-canvas {
+      width: 100%;
+      height: 128px;
+      background: #FFFFFF;
+      border: 1px dashed #71717A;
+      border-radius: 6px;
+      touch-action: none;
+      display: block;
+      margin: 6px 0 8px;
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid #A1A1AA;
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    details.optional-box {
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      background: var(--canvas);
+    }
+    details.optional-box summary {
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      color: var(--ink);
+    }
+    .optional-body { padding-top: 10px; }
+
+    .action-deck-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--graphite);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 10px 0 6px;
+    }
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .btn {
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--ink);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-primary {
+      background: var(--copper);
+      border-color: var(--copper);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { background: var(--copper-hover); }
+    .btn-secondary {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+    .btn-outline {
+      background: #FFFFFF;
+      border-color: #A1A1AA;
+      color: var(--ink);
+    }
+
+    .status-toast {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 6px;
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border: 1px solid #86EFAC;
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: none;
+    }
+    .status-toast.visible { display: block; }
+
+    /* Quick-Apply Kit Cards */
+    .qa-card {
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 12px;
+      background: var(--canvas);
+      margin-bottom: 10px;
+    }
+    .qa-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .qa-title { font-weight: 700; font-size: 0.9rem; color: var(--ink); }
+    .qa-text {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--graphite);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Tracker CRM */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .kpi-card {
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 8px 10px;
+      background: var(--stone);
+    }
+    .kpi-val {
+      font-family: Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--copper);
+      line-height: 1.1;
+    }
+    .kpi-lbl { font-size: 0.76rem; font-weight: 700; color: var(--graphite); }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .filter-pill {
+      min-height: 38px;
+      padding: 4px 10px;
+      border-radius: 16px;
+      border: 1px solid var(--rule);
+      background: #FFFFFF;
+      color: var(--graphite);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .filter-pill[aria-pressed="true"] {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+    .history-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .history-item {
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 10px 12px;
+      background: var(--canvas);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .history-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .history-co { font-weight: 700; font-size: 0.92rem; color: var(--ink); }
+    .history-sub { font-size: 0.79rem; color: var(--graphite); }
+    .history-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .history-controls select {
+      width: auto;
+      min-width: 130px;
+      min-height: 44px;
+    }
+
+    /* View Switching */
+    .panel-hidden { display: none; }
+
+    /* Mobile Sticky Bottom Bar */
+    .mobile-sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--paper);
+      border-top: 1px solid var(--rule);
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      z-index: 40;
+    }
+    .mobile-sticky-bar .btn {
+      padding: 6px 4px;
+      font-size: 0.8rem;
+    }
+
+    /* A4 Letter Preview Sheet */
+    .preview-shell {
+      background: var(--stone);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 10px;
+      min-width: 0;
+      overflow-x: auto;
+    }
+    .preview-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding: 8px 10px;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+    }
+    .a4-sheet {
+      background: #FFFFFF;
+      color: #18181B;
+      width: 100%;
+      max-width: 210mm;
+      margin: 0 auto;
+      padding: 12mm 16mm;
+      border: 1px solid var(--rule);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 9.45pt;
+      line-height: 1.37;
+      font-variant-numeric: tabular-nums;
+    }
+    .sheet-inner a { color: #9A3412; text-decoration: none; }
+    .letterhead {
+      padding-bottom: 5.5pt;
+      margin-bottom: 9pt;
+      border-bottom: 1.5pt solid #18181B;
+    }
+    .letterhead-name {
+      font-size: 14pt;
+      font-weight: 700;
+      color: #18181B;
+      margin-bottom: 1.5pt;
+    }
+    .letterhead-role {
+      font-family: "Calibri", "Segoe UI", Arial, sans-serif;
+      font-size: 9pt;
+      font-weight: 700;
+      color: #9A3412;
+      margin-bottom: 2pt;
+    }
+    .letterhead-meta {
+      font-family: "Calibri", "Segoe UI", Arial, sans-serif;
+      font-size: 8.3pt;
+      color: #52525B;
+      line-height: 1.28;
+    }
+    .sep { color: #A1A1AA; margin: 0 4pt; }
+    .date-line-en { margin-bottom: 8pt; font-size: 9.4pt; }
+    .recipient-block { margin-bottom: 8pt; line-height: 1.34; }
+    .recipient-org { font-weight: 700; color: #18181B; }
+    .subject-line { margin-bottom: 7pt; font-weight: 700; }
+    .salutation { margin-bottom: 6pt; }
+    p.body-para { margin: 0 0 6.5pt; text-align: left; }
+    p.body-para.justify { text-align: justify; }
+    ul.highlights { margin: 2pt 0 7.5pt 15pt; padding: 0; }
+    ul.highlights li { margin-bottom: 3.5pt; padding-left: 2pt; }
+    .top-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8pt;
+      margin-bottom: 7pt;
+    }
+    table.meta-table, table.biodata-table { border-collapse: collapse; }
+    table.meta-table td { padding: 0.5pt 3pt 0.5pt 0; vertical-align: top; font-size: 9.2pt; line-height: 1.3; }
+    table.meta-table td.meta-label { width: 46pt; color: #52525B; }
+    table.meta-table td.meta-colon { width: 8pt; color: #52525B; }
+    .date-line { text-align: right; white-space: nowrap; font-size: 9.2pt; }
+    table.biodata-table { width: calc(100% - 10pt); margin: 2pt 0 5.5pt 10pt; }
+    table.biodata-table td { padding: 0.8pt 3pt; vertical-align: top; font-size: 9.1pt; line-height: 1.28; }
+    table.biodata-table td.label { width: 122pt; color: #52525B; }
+    table.biodata-table td.colon { width: 8pt; color: #52525B; }
+    .biodata-name { font-weight: 700; }
+    ol.attachments { margin: 2pt 0 6pt 22pt; padding: 0; font-size: 9.1pt; line-height: 1.27; }
+    ol.attachments li { margin-bottom: 1pt; padding-left: 3pt; }
+    .signature-block { margin-top: 9pt; width: 175pt; page-break-inside: avoid; break-inside: avoid; }
+    .signature-block.align-right { margin-left: auto; text-align: center; width: 155pt; }
+    .signature-closing { margin-bottom: 3pt; }
+    .signature-img-wrap { height: 46pt; display: flex; align-items: center; margin-bottom: 2pt; }
+    .signature-block.align-right .signature-img-wrap { justify-content: center; }
+    .signature-img { max-height: 46pt; width: auto; display: block; }
+    .signature-spacer { height: 34pt; }
+    .signature-name { font-weight: 700; color: #18181B; }
+    .signature-name.underline { text-decoration: underline; }
+    .signature-title { font-family: "Calibri", "Segoe UI", Arial, sans-serif; font-size: 8.5pt; color: #52525B; }
+
+    @media (min-width: 680px) {
+      .tpl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .workspace { padding: 0 18px; }
+      .a4-sheet { padding: 13mm 17mm; }
+    }
+
+    @media (min-width: 1080px) {
+      .mobile-sticky-bar { display: none !important; }
+      #tabPreview { display: none; }
+      .nav-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 640px; margin-left: max(18px, calc((100vw - 1360px) / 2 + 18px)); }
+      .workspace {
+        grid-template-columns: 470px minmax(0, 1fr);
+        margin-bottom: 28px;
+      }
+      #panelPreview { display: block !important; }
+      .preview-shell { padding: 18px; position: sticky; top: 76px; }
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 11.5mm 17mm 11.5mm 17mm;
+    }
+    @media print {
+      html, body {
+        background: #FFFFFF !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .app-header, .nav-tabs, .left-col, .mobile-sticky-bar, .preview-toolbar, .no-print {
+        display: none !important;
+      }
+      .workspace {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: none !important;
+      }
+      #panelPreview { display: block !important; }
+      .preview-shell {
+        border: none !important;
+        background: #FFFFFF !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        position: static !important;
+      }
+      .a4-sheet {
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: none !important;
+        font-size: 9.4pt !important;
+        line-height: 1.35 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .sheet-id {
+        font-size: 9.15pt !important;
+        line-height: 1.3 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div>
+        <div class="brand-sub">APPLY STUDIO v2.0 | PWA OFFLINE | 0 AI QUOTA</div>
+        <h1 class="brand-title">Apply Studio - Oktafian Bayu Prakosa, S.T.</h1>
+      </div>
+      <div class="header-meta">Smart JD Match | Gmail Ready | 1-Page A4 PDF &amp; .docx | Quick-Apply Kit</div>
+    </div>
+  </header>
+
+  <nav class="nav-tabs" role="tablist" aria-label="Apply Studio Views">
+    <button type="button" class="tab-btn" id="tabBuild" role="tab" aria-selected="true">1. Build</button>
+    <button type="button" class="tab-btn" id="tabPreview" role="tab" aria-selected="false">2. A4 Preview</button>
+    <button type="button" class="tab-btn" id="tabQuickApply" role="tab" aria-selected="false">3. Quick-Apply</button>
+    <button type="button" class="tab-btn" id="tabTracker" role="tab" aria-selected="false">4. Tracker</button>
+  </nav>
+
+  <main class="workspace">
+    <div class="left-col">
+      <section class="panel-card" id="panelBuild">
+        <h2 class="section-title">Application Builder &amp; Smart Matcher</h2>
+
+        <details class="matcher-box" open>
+          <summary>Smart JD Matcher (Paste Job Description - 0 AI Quota)</summary>
+          <div class="optional-body">
+            <div class="field-group">
+              <label for="inpJdText">Paste Job Description / Persyaratan Lowongan</label>
+              <textarea id="inpJdText" placeholder="Paste job posting from LinkedIn, JobStreet, Indeed, or Remote portal to auto-score match, pick best CV track, detect blockers, and generate a tailored sentence."></textarea>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button type="button" class="btn-sm" id="btnAnalyzeJd">Analyze JD &amp; Auto-Fit</button>
+              <button type="button" class="btn-sm" id="btnClearJd">Clear JD</button>
+            </div>
+            <div class="matcher-result" id="matcherResult"></div>
+          </div>
+        </details>
+
+        <div class="badge-row">
+          <span class="badge badge-copper" id="badgeRecCv">Recommended CV: Track A - Electrical &amp; Automation</span>
+          <span class="badge badge-ok" id="badgePageFit">1-Page A4 Fit: OPTIMAL</span>
+        </div>
+
+        <div class="field-group">
+          <label for="inpCompany">Target Company / Nama Perusahaan</label>
+          <input type="text" id="inpCompany" placeholder="e.g. PT Schneider Electric Indonesia">
+        </div>
+
+        <div class="field-group">
+          <label for="inpRole">Target Position / Posisi Tujuan</label>
+          <input type="text" id="inpRole" placeholder="e.g. Field Service Engineer (PLC/SCADA)">
+        </div>
+
+        <div class="field-group">
+          <label for="inpDate">Letter Date / Tanggal Surat</label>
+          <input type="date" id="inpDate">
+        </div>
+
+        <div class="field-group">
+          <label>Template Profile</label>
+          <div class="tpl-grid" role="group" aria-label="Cover letter template selector">
+            <button type="button" class="tpl-btn" data-tpl="EN_TRACK_A" aria-pressed="true">
+              <span class="tpl-title">EN - Track A (Electrical &amp; Automation)</span>
+              <span class="tpl-desc">Motor protection, PLC/SCADA, 20 kV PDKB</span>
+            </button>
+            <button type="button" class="tpl-btn" data-tpl="EN_TRACK_B" aria-pressed="false">
+              <span class="tpl-title">EN - Track B (Software, IIoT &amp; Remote)</span>
+              <span class="tpl-desc">Laravel 11, Python, Docker, ESP32 MQTT</span>
+            </button>
+            <button type="button" class="tpl-btn" data-tpl="EN_MASTER" aria-pressed="false">
+              <span class="tpl-title">EN - Master Hybrid (Manufacturing / MT)</span>
+              <span class="tpl-desc">Balanced automation hardware + enterprise IT</span>
+            </button>
+            <button type="button" class="tpl-btn" data-tpl="ID_BUMN" aria-pressed="false">
+              <span class="tpl-title">ID - Formal BUMN &amp; Nasional</span>
+              <span class="tpl-desc">Surat Lamaran resmi + tabel biodata &amp; lampiran</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="sig-box">
+          <div class="sig-row">
+            <div>
+              <div class="sig-label-main">Include Digital Signature</div>
+              <div class="sig-label-sub" id="sigStatusText">Signature status loading...</div>
+            </div>
+            <label class="switch-wrap" for="chkSignature">
+              <input type="checkbox" id="chkSignature" role="switch">
+              <span class="sig-label-main" id="sigSwitchState">OFF</span>
+            </label>
+          </div>
+          <div class="sig-upload-row">
+            <label for="inpSigFile" class="btn-sm" tabindex="0">Upload PNG (Device)</label>
+            <input type="file" id="inpSigFile" accept="image/png" hidden>
+            <button type="button" class="btn-sm" id="btnTogglePad">Draw Signature</button>
+            <button type="button" class="btn-sm" id="btnClearSig">Remove Local</button>
+          </div>
+          <div class="sig-pad-wrap panel-hidden" id="sigPadWrap">
+            <div class="field-hint">Draw signature with finger or mouse (saved strictly on this device):</div>
+            <canvas class="sig-canvas" id="sigCanvas" width="360" height="128"></canvas>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn-sm" id="btnSaveCanvasSig">Save Drawing &amp; Enable</button>
+              <button type="button" class="btn-sm" id="btnClearCanvasSig">Clear Canvas</button>
+            </div>
+          </div>
+        </div>
+
+        <details class="optional-box">
+          <summary>Optional Details &amp; Device Profile Preferences</summary>
+          <div class="optional-body">
+            <div class="field-group">
+              <label for="inpLocation">City / Location</label>
+              <input type="text" id="inpLocation" placeholder="e.g. Jakarta / Cikarang / Batam / Remote">
+            </div>
+            <div class="field-group">
+              <label for="inpRecipient">Recipient Title</label>
+              <input type="text" id="inpRecipient" placeholder="e.g. Talent Acquisition / Kepala Divisi HC">
+            </div>
+            <div class="field-group">
+              <label for="inpSource">Job Source Channel</label>
+              <input type="text" id="inpSource" placeholder="e.g. LinkedIn / JobStreet / Career Portal">
+            </div>
+            <div class="field-group">
+              <label for="inpHrEmail">HR Email (Target for Gmail)</label>
+              <input type="email" id="inpHrEmail" placeholder="e.g. recruitment@company.com">
+            </div>
+            <div class="field-group">
+              <label for="inpHook">Custom Tailored Sentence (Optional)</label>
+              <textarea id="inpHook" placeholder="Optional 1-sentence link between your projects and this company's domain."></textarea>
+            </div>
+            <div class="field-group">
+              <label for="inpPhone">Phone / WhatsApp (Saved on This Device Only)</label>
+              <input type="text" id="inpPhone" placeholder="+62 8...">
+            </div>
+            <div class="field-group">
+              <label for="inpAddress">Domicile Address / City (Saved on This Device Only)</label>
+              <input type="text" id="inpAddress" placeholder="Madiun, East Java, Indonesia">
+            </div>
+            <div class="field-group">
+              <label for="inpBirth">Place &amp; Date of Birth (ID Formal Only, Device Only)</label>
+              <input type="text" id="inpBirth" placeholder="Optional for formal ID applications">
+            </div>
+            <div class="field-group">
+              <label for="inpDriveUrl">Private Google Drive Career Dossier URL (Device Only)</label>
+              <input type="url" id="inpDriveUrl" placeholder="https://drive.google.com/drive/folders/...">
+            </div>
+          </div>
+        </details>
+
+        <div class="action-deck-title">Send to Gmail / Mobile Share</div>
+        <div class="action-grid">
+          <button type="button" class="btn btn-primary" id="btnGmailWeb">Open Gmail Compose</button>
+          <button type="button" class="btn btn-secondary" id="btnGmailIos">Open iPhone Gmail App</button>
+          <button type="button" class="btn btn-outline" id="btnShareDocx">Share .docx (iPhone/Gmail)</button>
+          <button type="button" class="btn btn-outline" id="btnDownloadEml">Download Draft (.eml + .docx)</button>
+        </div>
+
+        <div class="action-deck-title">Export Document &amp; Track</div>
+        <div class="action-grid">
+          <button type="button" class="btn btn-primary" id="btnSavePdf">Save / Print 1-Page PDF</button>
+          <button type="button" class="btn btn-secondary" id="btnDownloadDocx">Download Word (.docx)</button>
+          <button type="button" class="btn btn-outline" id="btnCopyPitch">Copy Portal Pitch</button>
+          <button type="button" class="btn btn-outline" id="btnLogApplied">Log Applied to Tracker</button>
+        </div>
+
+        <div class="status-toast" id="statusToast" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="panel-card panel-hidden" id="panelQuickApply">
+        <h2 class="section-title">Quick-Apply Kit &amp; Recruiter Outreach</h2>
+
+        <div class="qa-card">
+          <div class="qa-head">
+            <span class="qa-title">Google Drive Career Dossier Vault</span>
+            <button type="button" class="btn-sm" id="btnOpenDriveVault">Open Drive Vault</button>
+          </div>
+          <p class="qa-text" id="driveVaultHint">Access your 2026 ATS CVs, 8-page Monograph, TOEFL 590, Ijazah, and supporting PDFs directly on phone.</p>
+        </div>
+
+        <div id="outreachPackMount"></div>
+        <div id="quickCopyMount"></div>
+      </section>
+
+      <section class="panel-card panel-hidden" id="panelTracker">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+          <h2 class="section-title" style="margin:0;border:none;padding:0;">Application Tracker CRM</h2>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn-sm" id="btnExportCsv">Export CSV</button>
+            <label for="inpImportCsv" class="btn-sm" tabindex="0">Import CSV</label>
+            <input type="file" id="inpImportCsv" accept=".csv,text/csv" hidden>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="trackerKpis"></div>
+        <div class="filter-row" id="trackerFilters"></div>
+        <ul class="history-list" id="historyList"></ul>
+        <p class="field-hint" id="historyEmpty">No applications logged on this device yet.</p>
+      </section>
+    </div>
+
+    <section class="preview-shell panel-hidden" id="panelPreview" aria-label="Live A4 Letter Preview">
+      <div class="preview-toolbar no-print">
+        <span class="badge" id="previewBarInfo">Live A4 Print Preview</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn-sm" id="prevPdfBtn">PDF A4</button>
+          <button type="button" class="btn-sm" id="prevDocxBtn">.docx</button>
+          <button type="button" class="btn-sm" id="prevGmailBtn">Gmail</button>
+        </div>
+      </div>
+      <article class="a4-sheet" id="a4Preview"></article>
+    </section>
+  </main>
+
+  <div class="mobile-sticky-bar">
+    <button type="button" class="btn btn-primary" id="mobGmail">Gmail</button>
+    <button type="button" class="btn btn-secondary" id="mobPdf">PDF A4</button>
+    <button type="button" class="btn btn-outline" id="mobDocx">.docx</button>
+    <button type="button" class="btn btn-outline" id="mobCopy">Copy</button>
+  </div>
+
+  <script>
+// === STUDIO_CONFIG ===
+var STUDIO_CONFIG = {"mode": "pwa", "embeddedSignatureDataUrl": "", "defaultIncludeSignature": false, "defaultPhone": "", "defaultAddress": "Madiun, East Java, Indonesia", "defaultBirth": "", "defaultDriveUrl": ""};
+
+// === STUDIO_CORE_START ===
+
+(function (root) {
+  "use strict";
+
+  var MONTHS_EN = [
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December"
+  ];
+  var MONTHS_ID = [
+    "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+    "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+  ];
+
+  var CRC_TABLE = (function () {
+    var table = new Uint32Array(256);
+    for (var n = 0; n < 256; n++) {
+      var c = n;
+      for (var k = 0; k < 8; k++) {
+        c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+      }
+      table[n] = c >>> 0;
+    }
+    return table;
+  })();
+
+  function crc32(bytes) {
+    var c = 0xffffffff;
+    for (var i = 0; i < bytes.length; i++) {
+      c = CRC_TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+    }
+    return (c ^ 0xffffffff) >>> 0;
+  }
+
+  function utf8Bytes(str) {
+    if (typeof TextEncoder !== "undefined") {
+      return new TextEncoder().encode(str);
+    }
+    return Uint8Array.from(Buffer.from(str, "utf8"));
+  }
+
+  function bytesToBase64(bytes) {
+    if (typeof Buffer !== "undefined" && typeof window === "undefined") {
+      return Buffer.from(bytes).toString("base64");
+    }
+    var chunks = [];
+    var step = 0x8000;
+    for (var i = 0; i < bytes.length; i += step) {
+      var sub = bytes.subarray(i, Math.min(i + step, bytes.length));
+      chunks.push(String.fromCharCode.apply(null, sub));
+    }
+    return btoa(chunks.join(""));
+  }
+
+  function decodeBase64ToBytes(b64) {
+    if (typeof atob === "function") {
+      var bin = atob(b64);
+      var out = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+    return new Uint8Array(Buffer.from(b64, "base64"));
+  }
+
+  function extractPngBytes(dataUrl) {
+    if (!dataUrl || typeof dataUrl !== "string") return null;
+    var m = dataUrl.match(/^data:image\/png;base64,([A-Za-z0-9+/=]+)$/);
+    if (!m) return null;
+    return decodeBase64ToBytes(m[1]);
+  }
+
+  function getPngDimensions(bytes) {
+    if (!bytes || bytes.length < 24) return { w: 136, h: 217 };
+    var w = ((bytes[16] << 24) | (bytes[17] << 16) | (bytes[18] << 8) | bytes[19]) >>> 0;
+    var h = ((bytes[20] << 24) | (bytes[21] << 16) | (bytes[22] << 8) | bytes[23]) >>> 0;
+    if (!w || !h) return { w: 136, h: 217 };
+    return { w: w, h: h };
+  }
+
+  function sanitizeText(s) {
+    if (s === null || s === undefined) return "";
+    return String(s).replace(/\u2014/g, "-").replace(/\u2013/g, "-").trim();
+  }
+
+  function escHtml(s) {
+    return sanitizeText(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function escXml(s) {
+    return sanitizeText(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&apos;");
+  }
+
+  function formatLetterDate(isoDate, lang) {
+    var parts = (isoDate || "").split("-");
+    var d;
+    if (parts.length === 3) {
+      d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    } else {
+      d = new Date();
+    }
+    if (isNaN(d.getTime())) d = new Date();
+    if (lang === "ID") {
+      return d.getDate() + " " + MONTHS_ID[d.getMonth()] + " " + d.getFullYear();
+    }
+    return MONTHS_EN[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear();
+  }
+
+  function getTodayIso() {
+    var d = new Date();
+    var m = String(d.getMonth() + 1).padStart(2, "0");
+    var day = String(d.getDate()).padStart(2, "0");
+    return d.getFullYear() + "-" + m + "-" + day;
+  }
+
+  function addDaysIso(isoDate, days) {
+    var parts = (isoDate || getTodayIso()).split("-");
+    var d = parts.length === 3 ? new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])) : new Date();
+    if (isNaN(d.getTime())) d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+
+  function safeFilenamePart(s) {
+    return sanitizeText(s).replace(/[^A-Za-z0-9]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 42) || "Target_Company";
+  }
+
+  var TRACK_A_KEYWORDS = [
+    ["plc", "PLC control"],
+    ["scada", "SCADA/HMI"],
+    ["siemens", "Siemens S7-1200"],
+    ["s7-1200", "S7-1200 TIA Portal"],
+    ["twincat", "Beckhoff TwinCAT 3"],
+    ["modbus", "Modbus RS485"],
+    ["rs485", "RS485 industrial comms"],
+    ["motor", "3-phase motor protection"],
+    ["20 kv", "20 kV medium-voltage"],
+    ["switchgear", "MV switchgear"],
+    ["substation", "substation engineering"],
+    ["electrical", "electrical systems"],
+    ["automation", "industrial automation"],
+    ["field service", "field service commissioning"],
+    ["commissioning", "testing & commissioning"],
+    ["instrumentation", "instrumentation"],
+    ["etap", "ETAP power analysis"],
+    ["autocad", "AutoCAD Electrical"],
+    ["inverter", "drive/inverter systems"],
+    ["panel", "control panel wiring"],
+    ["data center", "data center MEP/power"],
+    ["ups", "UPS & backup power"],
+    ["transformer", "power transformers"],
+    ["power", "power systems"],
+    ["relay", "protection relays"],
+    ["proteksi", "proteksi tenaga listrik"],
+    ["elektro", "teknik elektro"]
+  ];
+
+  var TRACK_B_KEYWORDS = [
+    ["laravel", "Laravel 11 (PHP 8.3)"],
+    ["php", "PHP 8.3"],
+    ["python", "Python (FastAPI)"],
+    ["fastapi", "FastAPI REST"],
+    ["node", "Node.js"],
+    ["typescript", "TypeScript"],
+    ["mysql", "MySQL 8.0"],
+    ["postgresql", "PostgreSQL"],
+    ["docker", "Docker Compose"],
+    ["gitlab", "GitLab CI/CD"],
+    ["ci/cd", "CI/CD automation"],
+    ["devops", "DevSecOps/Nginx"],
+    ["backend", "backend engineering"],
+    ["full stack", "full-stack engineering"],
+    ["fullstack", "full-stack engineering"],
+    ["rest api", "REST API design"],
+    ["owasp", "OWASP AppSec"],
+    ["iot", "Industrial IoT"],
+    ["iiot", "IIoT telemetry"],
+    ["esp32", "ESP32 FreeRTOS"],
+    ["mqtt", "MQTT telemetry"],
+    ["embedded", "embedded C/C++"],
+    ["firmware", "real-time firmware"],
+    ["remote", "remote async workflows"],
+    ["software", "software engineering"]
+  ];
+
+  var ID_SIGNAL_TERMS = [
+    "lowongan", "lamaran", "bumn", "persero", "penempatan",
+    "persyaratan", "jurusan", "gaji", "kualifikasi", "tugas dan tanggung jawab"
+  ];
+
+  function analyzeJobDescription(jdText, roleTitle) {
+    var combined = sanitizeText((roleTitle || "") + " " + (jdText || "")).toLowerCase();
+    var matchedA = [];
+    var matchedB = [];
+
+    for (var i = 0; i < TRACK_A_KEYWORDS.length; i++) {
+      if (combined.indexOf(TRACK_A_KEYWORDS[i][0]) !== -1) {
+        matchedA.push(TRACK_A_KEYWORDS[i][1]);
+      }
+    }
+    for (var j = 0; j < TRACK_B_KEYWORDS.length; j++) {
+      if (combined.indexOf(TRACK_B_KEYWORDS[j][0]) !== -1) {
+        matchedB.push(TRACK_B_KEYWORDS[j][1]);
+      }
+    }
+
+    var idHits = 0;
+    for (var k = 0; k < ID_SIGNAL_TERMS.length; k++) {
+      if (combined.indexOf(ID_SIGNAL_TERMS[k]) !== -1) idHits++;
+    }
+
+    var warnings = [];
+    var yrMatch = combined.match(/(\d+)\s*\+?\s*(?:years|yrs|tahun)/g);
+    if (yrMatch) {
+      for (var y = 0; y < yrMatch.length; y++) {
+        var numM = yrMatch[y].match(/\d+/);
+        if (numM && Number(numM[0]) >= 3) {
+          warnings.push("Requires " + numM[0] + "+ years experience (check strictness before applying)");
+          break;
+        }
+      }
+    }
+    if (/\b(senior|sr\.|principal|staff engineer|head of|director)\b/.test(combined)) {
+      warnings.push("Senior/Principal title detected (may exceed fresh grad/junior tier)");
+    }
+    if (/\bmandarin\b/.test(combined) || /chinese speaking/.test(combined)) {
+      warnings.push("Mentions Mandarin language requirement");
+    }
+    if (/\bk3 umum\b|\bk3 listrik\b|\bkemenaker\b|\bska\b|\bsbu\b/.test(combined)) {
+      warnings.push("Check whether external Kemenaker K3/SKA/SBU license is mandatory");
+    }
+    if (/(?:ipk|gpa)[^\d]{0,12}(3\.[3-9]\d*|4\.0)/.test(combined)) {
+      warnings.push("Checks GPA floor >= 3.30+ (verified UII GPA is 3.20/4.00)");
+    }
+    var rpMatches = combined.match(/rp\.?\s*([0-9][0-9.,]{4,})/g);
+    if (rpMatches) {
+      var maxRp = 0;
+      for (var r = 0; r < rpMatches.length; r++) {
+        var digits = rpMatches[r].replace(/[^\d]/g, "");
+        if (digits) {
+          var val = Number(digits);
+          if (val < 100000 && combined.indexOf("juta") !== -1) val = val * 1000000;
+          if (val > maxRp) maxRp = val;
+        }
+      }
+      if (maxRp > 0 && maxRp < 6500000) {
+        warnings.push("Disclosed max salary appears below Rp 6,500,000/month floor");
+      }
+    }
+
+    var countA = matchedA.length;
+    var countB = matchedB.length;
+    var recommendedTemplate = "EN_MASTER";
+    var recommendedCvLabel = "CV Master Hybrid (2-Page PDF)";
+
+    if (idHits >= 2 && (combined.indexOf("bumn") !== -1 || combined.indexOf("persero") !== -1 || combined.indexOf("lamaran") !== -1)) {
+      recommendedTemplate = "ID_BUMN";
+      recommendedCvLabel = countA >= countB ? "CV Track A - Electrical & Automation" : "CV Master Hybrid";
+    } else if (countA > countB + 1 || (countA > 0 && countB === 0)) {
+      recommendedTemplate = "EN_TRACK_A";
+      recommendedCvLabel = "CV Track A - Electrical & Automation";
+    } else if (countB > countA + 1 || (countB > 0 && countA === 0)) {
+      recommendedTemplate = "EN_TRACK_B";
+      recommendedCvLabel = "CV Track B - Industrial Software & Systems";
+    } else if (countA > 0 && countB > 0) {
+      recommendedTemplate = "EN_MASTER";
+      recommendedCvLabel = "CV Master Hybrid (IT + OT Automation)";
+    }
+
+    var rawScore = 35 + Math.min(45, (countA + countB) * 7) + (combined.indexOf("fresh graduate") !== -1 ? 12 : 0) + (combined.indexOf("remote") !== -1 ? 5 : 0) - Math.min(35, warnings.length * 14);
+    var score = Math.max(10, Math.min(99, rawScore));
+
+    var seen = {};
+    var matchedSkills = [];
+    var pool = matchedA.concat(matchedB);
+    for (var p = 0; p < pool.length && matchedSkills.length < 8; p++) {
+      if (!seen[pool[p]]) {
+        seen[pool[p]] = true;
+        matchedSkills.push(pool[p]);
+      }
+    }
+
+    var suggestedHook = "";
+    if (matchedSkills.length > 0) {
+      var topSkills = matchedSkills.slice(0, 3).join(", ");
+      if (recommendedTemplate === "ID_BUMN") {
+        suggestedHook = "Keahlian saya dalam " + topSkills + " siap mendukung target operasional serta keandalan proyek di perusahaan.";
+      } else {
+        suggestedHook = "My hands-on delivery across " + topSkills + " equips me to contribute immediately to your engineering team.";
+      }
+    }
+
+    return {
+      score: score,
+      recommendedTemplate: recommendedTemplate,
+      recommendedCvLabel: recommendedCvLabel,
+      matchedSkills: matchedSkills,
+      warnings: warnings,
+      suggestedHook: suggestedHook
+    };
+  }
+
+  function getTemplateSpec(templateId, input) {
+    var company = sanitizeText(input.company) || (templateId === "ID_BUMN" ? "PT Industri / Perusahaan Tujuan" : "Target Engineering Company");
+    var role = sanitizeText(input.role) || "Electrical & Automation Engineer";
+    var location = sanitizeText(input.location) || (templateId === "ID_BUMN" ? "Tempat" : "Indonesia / Global Operations");
+    var recipient = sanitizeText(input.recipient) || (templateId === "ID_BUMN" ? "Tim Rekrutmen & Human Capital" : "Talent Acquisition & Engineering Hiring Team");
+    var source = sanitizeText(input.source) || (templateId === "ID_BUMN" ? "portal karir resmi perusahaan" : "your official career portal");
+    var customHook = sanitizeText(input.customHook);
+    var phone = sanitizeText(input.phone);
+    var address = sanitizeText(input.address);
+    var birth = sanitizeText(input.birth);
+    var dateIso = input.date || getTodayIso();
+
+    if (templateId === "ID_BUMN") {
+      var dateId = "Madiun, " + formatLetterDate(dateIso, "ID");
+      var hookParagraph = customHook ? customHook + " " : "";
+      var summaryParagraph =
+        "Melalui surat ini, saya mengajukan lamaran untuk posisi " + role + ". " +
+        "Saya memiliki rekam jejak teruji melalui program MagangHub di Engineering Development Center (EDC) PT Industri Kereta Api (Persero) (Agustus 2026 - Sekarang) serta kerja praktik distribusi 20 kV di PT PLN (Persero) ULP Kartasura. " +
+        "Pada penugasan tersebut, saya merancang panel proteksi dan SCADA motor kompresor industri 3-fasa 15 kW (380 VAC, Schneider Modbus RS485, PT100), menguji logika PLC Siemens S7-1200 dan Beckhoff TwinCAT 3, mengevaluasi 347 titik pemeliharaan PDKB 20 kV (908.834 pelanggan), serta turut membangun platform otomasi estimasi biaya produksi lintas enam divisi (Laravel 11, MySQL, GitLab CI/CD) yang lolos 394 pengujian otomatis. " +
+        hookParagraph +
+        "Kompetensi tersebut dilengkapi sertifikat keahlian rancang bangun jaringan dan TOEFL ITP 590.";
+
+      var closingPara =
+        "Demikian surat lamaran pekerjaan ini saya sampaikan. Besar harapan saya untuk memperoleh kesempatan mengikuti tahapan seleksi berikutnya guna memaparkan kontribusi nyata yang dapat saya berikan bagi " + company + ". Atas perhatian dan kesempatan yang Bapak/Ibu berikan, saya ucapkan terima kasih.";
+
+      var biodataRows = [
+        { label: "Nama", value: "Oktafian Bayu Prakosa, S.T.", bold: true }
+      ];
+      if (birth) biodataRows.push({ label: "Tempat, Tanggal Lahir", value: birth, bold: false });
+      biodataRows.push({ label: "Pendidikan Terakhir", value: "S1 Teknik Elektro, Universitas Islam Indonesia (IABEE & Unggul, IPK 3,20/4,00)", bold: false });
+      if (address) biodataRows.push({ label: "Alamat Domisili", value: address, bold: false });
+      if (phone) biodataRows.push({ label: "Nomor Telepon / WA", value: phone, bold: false });
+      biodataRows.push({ label: "Email", value: "ooktafian77@gmail.com", bold: false });
+
+      var attachments = [
+        "Curriculum Vitae (ATS) - Oktafian Bayu Prakosa.pdf",
+        "Portofolio Teknis (Technical Engineering Monograph, 8 Halaman)",
+        "Pas Foto Formal & Scan E-KTP",
+        "Scan Ijazah & Transkrip Nilai S1 Teknik Elektro",
+        "Sertifikat TOEFL ITP (Skor 590) & Sertifikat UKK Rancang Bangun Jaringan",
+        "Surat Keterangan Sehat & SKCK (Siap Dilengkapi Sesuai Tahapan)"
+      ];
+
+      var pitchId =
+        "Yth. " + recipient + " " + company + ",\n\n" +
+        "Saya Oktafian Bayu Prakosa, S.T. (Lulusan S1 Teknik Elektro UII terakreditasi IABEE, TOEFL ITP 590) mengajukan lamaran untuk posisi " + role + ".\n\n" +
+        summaryParagraph + "\n\n" +
+        "Portofolio Online: https://bit.ly/oktafianbp-portfolio | GitHub: https://github.com/oktafianbp | LinkedIn: https://linkedin.com/in/oktafianbp\n\n" +
+        "Hormat saya,\nOktafian Bayu Prakosa, S.T." + (phone ? "\n" + phone + " | ooktafian77@gmail.com" : "\nooktafian77@gmail.com");
+
+      return {
+        lang: "ID",
+        templateId: templateId,
+        company: company,
+        role: role,
+        location: location,
+        recipient: recipient,
+        source: source,
+        dateIso: dateIso,
+        dateFormatted: dateId,
+        subject: "Lamaran Pekerjaan - " + role + " - Oktafian Bayu Prakosa, S.T.",
+        filenameBase: "SL - Oktafian Bayu Prakosa - " + safeFilenamePart(company),
+        salutation: "Dengan hormat,",
+        introLead: "Berdasarkan informasi rekrutmen resmi pada " + source + ", saya mengetahui bahwa " + company + " sedang membuka kesempatan berkarir untuk posisi " + role + ". Sehubungan dengan hal tersebut, saya yang bertanda tangan di bawah ini:",
+        biodataRows: biodataRows,
+        summaryParagraph: summaryParagraph,
+        attachmentsLead: "Sebagai bahan pertimbangan Bapak/Ibu, bersama surat lamaran ini saya lampirkan berkas kualifikasi dan pendukung sebagai berikut:",
+        attachments: attachments,
+        closingPara: closingPara,
+        signClosing: "Hormat saya,",
+        pitchText: pitchId,
+        phone: phone,
+        address: address
+      };
+    }
+
+    var dateEn = formatLetterDate(dateIso, "EN");
+    var focusText = {
+      "EN_TRACK_A": "industrial motor protection, PLC/SCADA automation, and medium-voltage 20 kV power systems",
+      "EN_TRACK_B": "enterprise web architecture, industrial IoT telemetry, and automated DevSecOps quality gates",
+      "EN_MASTER": "shop-floor protection hardware, PLC/SCADA control logic, and production-grade operational software"
+    }[templateId] || "industrial automation, power systems, and enterprise engineering software";
+
+    var introEn =
+      "I am writing to apply for the " + role + " position at " + company + " (via " + source + "). As an IABEE-accredited Electrical Engineering graduate (S.T., Universitas Islam Indonesia, TOEFL ITP 590) with hands-on execution across rail manufacturing at PT Industri Kereta Api (Persero) (Aug 2026 - Present) and utility grid operations at PT PLN (Persero), I build reliable " + focusText + ".";
+
+    var bMotor = {
+      title: "Industrial Motor Protection & Dual-Core SCADA (IEC 60947 / IEC 62053-21): ",
+      text: "Designed and bench-validated a 3-phase 15 kW (380 VAC, 25.64 A nominal) compressor protection panel pairing Schneider PM2220/PM2230 Modbus RS485 metering, 300/5A CTs, and 3-wire Platinum PT100 sensing with an ESP32 controller that isolates a 500 ms auto-trip loop (7.0 s inrush debounce, NVS latch) from a sub-10 ms local Web SCADA HMI."
+    };
+    var bSoftware = {
+      title: "Enterprise Cost Governance & DevSecOps (394 Automated Tests): ",
+      text: "Co-architected a 6-division rolling stock cost-estimation and tiered approval platform (Laravel 11, PHP 8.3, MySQL 8.0, FastAPI/TypeScript prototypes, Docker, GitLab CI/CD, Nginx/Ansible) supporting 2,000-car BOMs and Incoterms 2020 cascades, hardened with Zero-Trust IAM, OWASP Top 10 defenses, SHA-256 hash-chained audit logs, and HTTP 304 ETag caching (-85% payload)."
+    };
+    var bPower = {
+      title: "20 kV Grid Reliability & PLC Control Systems: ",
+      text: "Supported zero-incident live 20 kV switchgear maintenance at PT PLN while quantifying 347 PDKB live-line interventions across 908,834 customers (>55% SAIDI and 68% SAIFI reductions, preserving 18,143.197 kWh), complemented by Siemens S7-1200 (TIA Portal LAD/FBD), Beckhoff TwinCAT 3, AutoCAD Electrical, and ETAP modeling."
+    };
+    var bIiot = {
+      title: "Full-Stack Edge Telemetry & Embedded Systems (IIoT): ",
+      text: "Engineered decoupled FreeRTOS/MQTT telemetry controllers (ESP32, Arduino, PlatformIO, SIM7000E 4G LTE/NB-IoT) and C# .NET serial HMIs, including a solar off-grid field station with on-device Gaussian Naive Bayes inference (93.34% field accuracy, peer-reviewed in JUPAMU) and LiFePO4 sizing (87.6% cost savings)."
+    };
+
+    var bullets = templateId === "EN_TRACK_A"
+      ? [bMotor, bPower, bSoftware]
+      : (templateId === "EN_TRACK_B" ? [bSoftware, bIiot, bMotor] : [bMotor, bSoftware, bPower]);
+
+    var closingEn =
+      (customHook ? customHook + " " : "") +
+      "I have enclosed my Curriculum Vitae and 8-page Technical Engineering Monograph detailing schematics, test matrices, and clean-room reference repositories. I am immediately available, comfortable collaborating in English across cross-functional engineering teams, and ready for shift operations or international/nationwide assignment to support " + company + ". Thank you for your time and consideration.";
+
+    var pitchEn =
+      "Dear Hiring Team at " + company + ",\n\n" +
+      "I am writing to apply for the " + role + " position. " +
+      "As an IABEE-accredited Electrical Engineering graduate (S.T., TOEFL ITP 590) with hands-on delivery at PT Industri Kereta Api (Persero) (Aug 2026 - Present) and PT PLN (Persero), I contribute immediately in " + focusText + ".\n\n" +
+      "Key engineering outcomes:\n" +
+      "- " + bullets[0].title + bullets[0].text + "\n" +
+      "- " + bullets[1].title + bullets[1].text + "\n" +
+      "- " + bullets[2].title + bullets[2].text + "\n" +
+      (customHook ? "\n" + customHook + "\n" : "") +
+      "\nPortfolio Monograph: https://bit.ly/oktafianbp-portfolio\n" +
+      "GitHub: https://github.com/oktafianbp\n" +
+      "LinkedIn: https://linkedin.com/in/oktafianbp\n\n" +
+      "Sincerely,\nOktafian Bayu Prakosa, S.T.\n" +
+      (phone ? phone + " | " : "") + "ooktafian77@gmail.com";
+
+    return {
+      lang: "EN",
+      templateId: templateId,
+      company: company,
+      role: role,
+      location: location,
+      recipient: recipient,
+      source: source,
+      dateIso: dateIso,
+      dateFormatted: dateEn,
+      subject: "Application for " + role + " - Oktafian Bayu Prakosa, S.T.",
+      filenameBase: "Cover_Letter - Oktafian Bayu Prakosa - " + safeFilenamePart(company),
+      salutation: "Dear Hiring Manager,",
+      introPara: introEn,
+      leadLine: "Across my industrial engineering experience and commissioned technical systems, I have delivered verified outcomes aligned with international standards:",
+      bullets: bullets,
+      closingPara: closingEn,
+      signClosing: "Sincerely,",
+      pitchText: pitchEn,
+      phone: phone,
+      address: address || "Indonesia (Open to Global & Nationwide Assignment)"
+    };
+  }
+
+  function estimatePageFit(spec) {
+    var totalChars = spec.lang === "ID"
+      ? (spec.introLead.length + spec.summaryParagraph.length + spec.closingPara.length + spec.company.length + spec.role.length)
+      : (spec.introPara.length + spec.closingPara.length + spec.bullets.reduce(function (a, b) { return a + b.title.length + b.text.length; }, 0));
+    var status = totalChars <= 2450 ? "OPTIMAL" : (totalChars <= 2850 ? "TIGHT" : "LONG");
+    return { charCount: totalChars, status: status };
+  }
+
+  function buildGmailWebUrl(to, subject, body) {
+    return "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(sanitizeText(to)) +
+      "&su=" + encodeURIComponent(sanitizeText(subject)) +
+      "&body=" + encodeURIComponent(sanitizeText(body));
+  }
+
+  function buildGmailIosUrl(to, subject, body) {
+    return "googlegmail:///co?to=" + encodeURIComponent(sanitizeText(to)) +
+      "&subject=" + encodeURIComponent(sanitizeText(subject)) +
+      "&body=" + encodeURIComponent(sanitizeText(body));
+  }
+
+  function buildMailtoUrl(to, subject, body) {
+    return "mailto:" + encodeURIComponent(sanitizeText(to)) +
+      "?subject=" + encodeURIComponent(sanitizeText(subject)) +
+      "&body=" + encodeURIComponent(sanitizeText(body));
+  }
+
+  function wrapBase6476(b64) {
+    var out = [];
+    for (var i = 0; i < b64.length; i += 76) {
+      out.push(b64.slice(i, i + 76));
+    }
+    return out.join("\r\n");
+  }
+
+  function generateEmlBytes(spec, docxBytes, hrEmail) {
+    var boundary = "----=_OBP_ApplyStudio_MIME_7b2d9a";
+    var toLine = sanitizeText(hrEmail) || "hr@company.example";
+    var bodyB64 = wrapBase6476(bytesToBase64(utf8Bytes(spec.pitchText)));
+    var docxFilename = spec.filenameBase + ".docx";
+    var docxB64 = docxBytes && docxBytes.length ? wrapBase6476(bytesToBase64(docxBytes)) : "";
+
+    var mimeParts = [
+      "From: Oktafian Bayu Prakosa <ooktafian77@gmail.com>",
+      "To: " + toLine,
+      "Subject: " + sanitizeText(spec.subject),
+      "MIME-Version: 1.0",
+      'Content-Type: multipart/mixed; boundary="' + boundary + '"',
+      "",
+      "--" + boundary,
+      'Content-Type: text/plain; charset="utf-8"',
+      "Content-Transfer-Encoding: base64",
+      "",
+      bodyB64,
+      ""
+    ];
+
+    if (docxB64) {
+      mimeParts.push(
+        "--" + boundary,
+        'Content-Type: application/vnd.openxmlformats-officedocument.wordprocessingml.document; name="' + docxFilename + '"',
+        'Content-Disposition: attachment; filename="' + docxFilename + '"',
+        "Content-Transfer-Encoding: base64",
+        "",
+        docxB64,
+        ""
+      );
+    }
+    mimeParts.push("--" + boundary + "--", "");
+    return utf8Bytes(mimeParts.join("\r\n"));
+  }
+
+  function buildOutreachPack(spec) {
+    var co = spec.company;
+    var role = spec.role;
+    var liNote;
+    if (spec.lang === "ID") {
+      liNote = "Halo Tim " + co + ", saya Oktafian (S.T. Teknik Elektro UII, pengalaman PT INKA SCADA & Laravel 394 tes, PT PLN 20 kV). Saya tertarik melamar posisi " + role + " & izin terhubung.";
+      if (liNote.length > 295) {
+        liNote = "Halo Tim " + co + ", saya Oktafian (S.T. Elektro UII, PT INKA SCADA/Laravel & PT PLN 20 kV). Tertarik melamar " + role + " & izin terhubung.";
+      }
+      return {
+        linkedinNote: liNote.slice(0, 295),
+        followUpSubject: "Follow-up Lamaran - " + role + " - Oktafian Bayu Prakosa, S.T.",
+        followUpBody:
+          "Yth. Tim Rekrutmen " + co + ",\n\n" +
+          "Dengan hormat, saya Oktafian Bayu Prakosa, S.T. bermaksud menindaklanjuti lamaran untuk posisi " + role + " yang telah saya kirimkan sebelumnya.\n\n" +
+          "Saya tetap sangat antusias terhadap kesempatan ini dan siap segera mengikuti tahapan wawancara atau asesmen teknis.\n\n" +
+          "Portofolio: https://bit.ly/oktafianbp-portfolio | GitHub: https://github.com/oktafianbp\n\n" +
+          "Hormat saya,\nOktafian Bayu Prakosa, S.T.\n" + (spec.phone ? spec.phone + " | " : "") + "ooktafian77@gmail.com",
+        whatsappIntro:
+          "Selamat pagi/siang Tim Rekrutmen " + co + ". Perkenalkan saya Oktafian Bayu Prakosa, S.T. (Lulusan S1 Teknik Elektro UII, pengalaman PT INKA EDC & PT PLN 20 kV). Saya telah mengirimkan berkas lamaran untuk posisi " + role + ". Apabila diperlukan informasi tambahan atau jadwal interview, saya siap dihubungi. Terima kasih."
+      };
+    }
+
+    liNote = "Hi Hiring Team at " + co + ", I am an IABEE Electrical Eng grad (PT INKA Web SCADA & Laravel 394 tests, PT PLN 20 kV) applying for " + role + ". Would value connecting!";
+    if (liNote.length > 295) {
+      liNote = "Hi " + co + " team, I am Oktafian (B.Eng Electrical, PT INKA SCADA/Laravel, PT PLN 20 kV) applying for " + role + ". Let us connect!";
+    }
+    return {
+      linkedinNote: liNote.slice(0, 295),
+      followUpSubject: "Follow-up: Application for " + role + " - Oktafian Bayu Prakosa, S.T.",
+      followUpBody:
+        "Dear Hiring Team at " + co + ",\n\n" +
+        "I hope you are doing well. I am writing to follow up on my application for the " + role + " position.\n\n" +
+        "I remain strongly interested in contributing across industrial automation, power reliability, and enterprise engineering systems, and am immediately available for an interview.\n\n" +
+        "Portfolio: https://bit.ly/oktafianbp-portfolio | GitHub: https://github.com/oktafianbp\n\n" +
+        "Sincerely,\nOktafian Bayu Prakosa, S.T.\n" + (spec.phone ? spec.phone + " | " : "") + "ooktafian77@gmail.com",
+      whatsappIntro:
+        "Hello " + co + " Recruitment Team, I am Oktafian Bayu Prakosa, S.T. (IABEE Electrical Engineering graduate experienced at PT INKA EDC & PT PLN 20 kV, TOEFL ITP 590). I recently submitted my application for " + role + " and am immediately available for screening or technical interviews. Thank you."
+    };
+  }
+
+  function getQuickCopyItems(prefs) {
+    prefs = prefs || {};
+    var phoneLine = sanitizeText(prefs.phone);
+    var contactStr = (phoneLine ? phoneLine + " | " : "") + "ooktafian77@gmail.com";
+    return [
+      {
+        id: "summary_en",
+        title: "Summary / Bio (English - JobStreet / LinkedIn)",
+        text: "IABEE-accredited Electrical Engineering graduate (S.T., TOEFL ITP 590) experienced at PT Industri Kereta Api (Persero) and PT PLN (Persero). Built a 3-phase 15 kW (380 VAC) motor protection & Dual-Core Web SCADA panel (Schneider Modbus RS485, 300/5A CT, PT100), supported zero-incident 20 kV PDKB utility maintenance, programmed Siemens S7-1200 & TwinCAT 3 PLCs, and co-architected a 6-division Laravel 11 / Docker cost platform (394 automated tests). Immediately available."
+      },
+      {
+        id: "summary_id",
+        title: "Ringkasan Profil (Bahasa Indonesia)",
+        text: "Lulusan S1 Teknik Elektro UII (Akreditasi Unggul & IABEE, TOEFL ITP 590) berpengalaman di Engineering Development Center PT Industri Kereta Api (Persero) (Agustus 2026 - Sekarang) dan PT PLN (Persero). Membangun panel proteksi motor 3-fasa 15 kW Dual-Core Web SCADA, memprogram PLC Siemens S7-1200 & TwinCAT 3, menganalisis keandalan 20 kV PDKB (908.834 pelanggan), dan mengembangkan platform Laravel 11 / Docker (394 automated tests). Siap kerja segera & kerja shift."
+      },
+      {
+        id: "salary_avail",
+        title: "Expected Salary & Availability (Screening)",
+        text: "Expected Salary: Rp 6,500,000 - Rp 7,500,000 / month (Negotiable for MNC/Remote) | Availability: Immediately Available (0 days notice, open to shift work and global/nationwide relocation)"
+      },
+      {
+        id: "edu_cert",
+        title: "Education & Credentials (Workday / Form)",
+        text: "B.Eng. (S.T.) Electrical Engineering, Universitas Islam Indonesia (IABEE & Unggul Accredited, GPA 3.20/4.00) | TOEFL ITP 590 | UKK Network Technician (MikroTik) | SIM A | Contact: " + contactStr
+      },
+      {
+        id: "links",
+        title: "Portfolio, GitHub & LinkedIn Links",
+        text: "Portfolio: https://bit.ly/oktafianbp-portfolio | GitHub: https://github.com/oktafianbp | LinkedIn: https://www.linkedin.com/in/oktafianbp/"
+      }
+    ];
+  }
+
+  var CSV_HEADER = ["date", "company", "role", "location", "lang", "template", "status", "follow_up_date", "hr_email", "source", "notes"];
+
+  function formatTrackerCsv(records) {
+    var lines = [CSV_HEADER.join(",")];
+    (records || []).forEach(function (r) {
+      var vals = [
+        r.date || "",
+        r.company || "",
+        r.role || "",
+        r.location || "",
+        r.lang || "",
+        r.templateId || r.template || "",
+        r.status || "Draft",
+        r.followUpDate || r.follow_up_date || addDaysIso(r.date || getTodayIso(), 7),
+        r.hrEmail || r.hr_email || "",
+        r.source || "",
+        r.notes || ""
+      ];
+      lines.push(vals.map(function (v) {
+        return '"' + String(v).replace(/"/g, '""') + '"';
+      }).join(","));
+    });
+    return lines.join("\n");
+  }
+
+  function parseCsvLine(line) {
+    var fields = [];
+    var cur = "";
+    var inQuotes = false;
+    for (var i = 0; i < line.length; i++) {
+      var ch = line[i];
+      if (ch === '"') {
+        if (inQuotes && line[i + 1] === '"') {
+          cur += '"';
+          i++;
+        } else {
+          inQuotes = !inQuotes;
+        }
+      } else if (ch === "," && !inQuotes) {
+        fields.push(cur);
+        cur = "";
+      } else {
+        cur += ch;
+      }
+    }
+    fields.push(cur);
+    return fields;
+  }
+
+  function parseTrackerCsv(csvText) {
+    var lines = String(csvText || "").replace(/\r\n/g, "\n").split("\n").filter(function (l) { return l.trim().length > 0; });
+    if (lines.length < 2) return [];
+    var headers = parseCsvLine(lines[0]).map(function (h) { return h.trim().toLowerCase(); });
+    var out = [];
+    for (var i = 1; i < lines.length; i++) {
+      var cols = parseCsvLine(lines[i]);
+      var obj = {};
+      for (var c = 0; c < headers.length; c++) {
+        obj[headers[c]] = (cols[c] || "").trim();
+      }
+      if (!obj.company && !obj.role) continue;
+      out.push({
+        id: String(Date.now()) + "_" + i,
+        date: obj.date || obj.applied_date || obj.discovered_date || getTodayIso(),
+        company: obj.company || "",
+        role: obj.role || "",
+        location: obj.location || "",
+        lang: obj.lang || "EN",
+        templateId: obj.template || (obj.recommended_track === "TRACK_B" ? "EN_TRACK_B" : (obj.lang === "ID" ? "ID_BUMN" : "EN_TRACK_A")),
+        status: obj.status || "Draft",
+        followUpDate: obj.follow_up_date || addDaysIso(obj.date || getTodayIso(), 7),
+        hrEmail: obj.hr_email || (obj.hr_email_or_url && obj.hr_email_or_url.indexOf("@") !== -1 ? obj.hr_email_or_url : ""),
+        source: obj.source || obj.channel || "",
+        notes: obj.notes || ""
+      });
+    }
+    return out;
+  }
+
+  function renderLetterHtml(spec, options) {
+    var includeSig = Boolean(options && options.includeSignature);
+    var sigDataUrl = (options && options.signatureDataUrl) || "";
+    var showSigImg = includeSig && Boolean(extractPngBytes(sigDataUrl));
+
+    if (spec.lang === "ID") {
+      var contactParts = [
+        "Sarjana Teknik Elektro",
+        '<a href="https://linkedin.com/in/oktafianbp">linkedin.com/in/oktafianbp</a>',
+        'Portofolio: <a href="https://bit.ly/oktafianbp-portfolio">bit.ly/oktafianbp-portfolio</a>'
+      ];
+      var bioHtml = spec.biodataRows.map(function (r) {
+        var val = r.label === "Email"
+          ? '<a href="mailto:' + escHtml(r.value) + '">' + escHtml(r.value) + "</a>"
+          : escHtml(r.value);
+        return '<tr><td class="label">' + escHtml(r.label) + '</td><td class="colon">:</td><td class="' + (r.bold ? "biodata-name" : "") + '">' + val + "</td></tr>";
+      }).join("");
+      var attHtml = spec.attachments.map(function (a) { return "<li>" + escHtml(a) + "</li>"; }).join("");
+      var sigInnerId = showSigImg
+        ? '<div class="signature-img-wrap"><img class="signature-img" src="' + sigDataUrl + '" alt="Tanda tangan Oktafian Bayu Prakosa"></div>'
+        : '<div class="signature-spacer"></div>';
+
+      return (
+        '<div class="sheet-inner sheet-id">' +
+        '  <header class="letterhead">' +
+        '    <div class="letterhead-name">Oktafian Bayu Prakosa, S.T.</div>' +
+        '    <div class="letterhead-meta">' + contactParts.join('<span class="sep">|</span>') + "</div>" +
+        "  </header>" +
+        '  <div class="top-meta-row">' +
+        '    <table class="meta-table">' +
+        '      <tr><td class="meta-label">Perihal</td><td class="meta-colon">:</td><td><strong>Lamaran Pekerjaan (' + escHtml(spec.role) + ")</strong></td></tr>" +
+        '      <tr><td class="meta-label">Lampiran</td><td class="meta-colon">:</td><td>1 (Satu) Berkas</td></tr>' +
+        "    </table>" +
+        '    <div class="date-line">' + escHtml(spec.dateFormatted) + "</div>" +
+        "  </div>" +
+        '  <div class="recipient-block">' +
+        '    Yth. <span class="recipient-org">' + escHtml(spec.recipient) + "</span><br>" +
+        '    <span class="recipient-org">' + escHtml(spec.company) + "</span><br>" +
+        "    di " + escHtml(spec.location) +
+        "  </div>" +
+        '  <div class="salutation">' + escHtml(spec.salutation) + "</div>" +
+        '  <p class="body-para justify">' + escHtml(spec.introLead) + "</p>" +
+        '  <table class="biodata-table">' + bioHtml + "</table>" +
+        '  <p class="body-para justify">' + escHtml(spec.summaryParagraph) + "</p>" +
+        '  <p class="body-para justify">' + escHtml(spec.attachmentsLead) + "</p>" +
+        '  <ol class="attachments">' + attHtml + "</ol>" +
+        '  <p class="body-para justify">' + escHtml(spec.closingPara) + "</p>" +
+        '  <div class="signature-block align-right">' +
+        '    <div class="signature-closing">' + escHtml(spec.signClosing) + "</div>" +
+        sigInnerId +
+        '    <div class="signature-name underline">Oktafian Bayu Prakosa, S.T.</div>' +
+        "  </div>" +
+        "</div>"
+      );
+    }
+
+    var metaTop = [];
+    metaTop.push(escHtml(spec.address));
+    if (spec.phone) metaTop.push(escHtml(spec.phone));
+    metaTop.push('<a href="mailto:ooktafian77@gmail.com">ooktafian77@gmail.com</a>');
+    var bulletsHtml = spec.bullets.map(function (b) {
+      return "<li><strong>" + escHtml(b.title) + "</strong>" + escHtml(b.text) + "</li>";
+    }).join("");
+    var sigInnerEn = showSigImg
+      ? '<div class="signature-img-wrap"><img class="signature-img" src="' + sigDataUrl + '" alt="Signature of Oktafian Bayu Prakosa"></div>'
+      : '<div class="signature-spacer"></div>';
+
+    return (
+      '<div class="sheet-inner sheet-en">' +
+      '  <header class="letterhead">' +
+      '    <div class="letterhead-name">Oktafian Bayu Prakosa, S.T.</div>' +
+      '    <div class="letterhead-role">Electrical &amp; Industrial Automation Engineer | Power Systems, PLC/SCADA &amp; Enterprise Software</div>' +
+      '    <div class="letterhead-meta">' +
+             metaTop.join('<span class="sep">|</span>') + "<br>" +
+      '      LinkedIn: <a href="https://linkedin.com/in/oktafianbp">linkedin.com/in/oktafianbp</a>' +
+      '      <span class="sep">|</span>GitHub: <a href="https://github.com/oktafianbp">github.com/oktafianbp</a>' +
+      '      <span class="sep">|</span>Portfolio: <a href="https://bit.ly/oktafianbp-portfolio">bit.ly/oktafianbp-portfolio</a>' +
+      "    </div>" +
+      "  </header>" +
+      '  <div class="date-line-en">' + escHtml(spec.dateFormatted) + "</div>" +
+      '  <div class="recipient-block">' +
+      "    <strong>" + escHtml(spec.recipient) + "</strong><br>" +
+      "    <strong>" + escHtml(spec.company) + "</strong><br>" +
+           escHtml(spec.location) +
+      "  </div>" +
+      '  <div class="subject-line">Subject: Application for ' + escHtml(spec.role) + "</div>" +
+      '  <div class="salutation">' + escHtml(spec.salutation) + "</div>" +
+      '  <p class="body-para">' + escHtml(spec.introPara) + "</p>" +
+      '  <p class="body-para">' + escHtml(spec.leadLine) + "</p>" +
+      '  <ul class="highlights">' + bulletsHtml + "</ul>" +
+      '  <p class="body-para">' + escHtml(spec.closingPara) + "</p>" +
+      '  <div class="signature-block">' +
+      '    <div class="signature-closing">' + escHtml(spec.signClosing) + "</div>" +
+      sigInnerEn +
+      '    <div class="signature-name">Oktafian Bayu Prakosa, S.T.</div>' +
+      '    <div class="signature-title">B.Eng. in Electrical Engineering</div>' +
+      "  </div>" +
+      "</div>"
+    );
+  }
+
+  function wParagraph(runs, opts) {
+    opts = opts || {};
+    var ppr = [];
+    if (opts.align && opts.align !== "left") ppr.push('<w:jc w:val="' + opts.align + '"/>');
+    if (opts.bottomBorder) ppr.push('<w:pBdr><w:bottom w:val="single" w:sz="12" w:space="6" w:color="18181B"/></w:pBdr>');
+    ppr.push('<w:spacing w:before="' + (opts.spaceBefore || 0) + '" w:after="' + (opts.spaceAfter !== undefined ? opts.spaceAfter : 80) + '" w:line="' + (opts.line || 260) + '" w:lineRule="auto"/>');
+    if (opts.leftIndent || opts.hanging) {
+      ppr.push('<w:ind w:left="' + (opts.leftIndent || 0) + '"' + (opts.hanging ? ' w:hanging="' + opts.hanging + '"' : "") + "/>");
+    }
+    var rXml = runs.map(function (run) {
+      var font = run.font || opts.font || "Georgia";
+      var sz = run.sz || opts.sz || 20;
+      var rpr = [
+        '<w:rFonts w:ascii="' + font + '" w:hAnsi="' + font + '" w:cs="' + font + '"/>',
+        '<w:sz w:val="' + sz + '"/><w:szCs w:val="' + sz + '"/>'
+      ];
+      if (run.bold) rpr.push("<w:b/>");
+      if (run.italic) rpr.push("<w:i/>");
+      if (run.underline) rpr.push('<w:u w:val="single"/>');
+      if (run.color) rpr.push('<w:color w:val="' + run.color + '"/>');
+      return '<w:r><w:rPr>' + rpr.join("") + '</w:rPr><w:t xml:space="preserve">' + escXml(run.text) + "</w:t></w:r>";
+    }).join("");
+    return "<w:p><w:pPr>" + ppr.join("") + "</w:pPr>" + rXml + "</w:p>";
+  }
+
+  function wNoBordersTblPr(widthDxa, indentDxa) {
+    return (
+      '<w:tblPr>' +
+      '<w:tblW w:w="' + widthDxa + '" w:type="dxa"/>' +
+      (indentDxa ? '<w:tblInd w:w="' + indentDxa + '" w:type="dxa"/>' : "") +
+      '<w:tblBorders>' +
+      '<w:top w:val="none"/><w:left w:val="none"/><w:bottom w:val="none"/>' +
+      '<w:right w:val="none"/><w:insideH w:val="none"/><w:insideV w:val="none"/>' +
+      "</w:tblBorders></w:tblPr>"
+    );
+  }
+
+  function wSignatureTable(hasSigImg, cxEmu, cyEmu, closingText, alignRight, subTitle) {
+    var cellAlign = alignRight ? "center" : "left";
+    var sigDrawing = "";
+    if (hasSigImg) {
+      sigDrawing =
+        '<w:p><w:pPr><w:jc w:val="' + cellAlign + '"/><w:spacing w:before="40" w:after="40"/></w:pPr>' +
+        "<w:r><w:drawing>" +
+        '<wp:inline distT="0" distB="0" distL="0" distR="0">' +
+        '<wp:extent cx="' + cxEmu + '" cy="' + cyEmu + '"/>' +
+        '<wp:effectExtent l="0" t="0" r="0" b="0"/>' +
+        '<wp:docPr id="1" name="Signature"/>' +
+        '<wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr>' +
+        "<a:graphic>" +
+        '<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
+        "<pic:pic>" +
+        '<pic:nvPicPr><pic:cNvPr id="1" name="signature.png"/><pic:cNvPicPr/></pic:nvPicPr>' +
+        '<pic:blipFill><a:blip r:embed="rIdSig"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>' +
+        '<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="' + cxEmu + '" cy="' + cyEmu + '"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>' +
+        "</pic:pic>" +
+        "</a:graphicData>" +
+        "</a:graphic>" +
+        "</wp:inline>" +
+        "</w:drawing></w:r></w:p>";
+    }
+    var sigCell =
+      wParagraph([{ text: closingText }], { align: cellAlign, spaceAfter: hasSigImg ? 40 : 520, line: 240, sz: 20 }) +
+      sigDrawing +
+      wParagraph([{ text: "Oktafian Bayu Prakosa, S.T.", bold: true, underline: alignRight, color: "18181B" }], { align: cellAlign, spaceAfter: subTitle ? 15 : 0, line: 240, sz: 20 }) +
+      (subTitle ? wParagraph([{ text: subTitle, font: "Calibri", color: "52525B", sz: 18 }], { align: cellAlign, spaceAfter: 0, line: 240 }) : "");
+
+    var row;
+    if (alignRight) {
+      row =
+        "<w:tr>" +
+        '<w:tc><w:tcPr><w:tcW w:w="6438" w:type="dxa"/></w:tcPr>' + wParagraph([{ text: "" }], { spaceAfter: 0 }) + "</w:tc>" +
+        '<w:tc><w:tcPr><w:tcW w:w="3200" w:type="dxa"/></w:tcPr>' + sigCell + "</w:tc>" +
+        "</w:tr>";
+    } else {
+      row =
+        "<w:tr>" +
+        '<w:tc><w:tcPr><w:tcW w:w="4500" w:type="dxa"/></w:tcPr>' + sigCell + "</w:tc>" +
+        '<w:tc><w:tcPr><w:tcW w:w="5138" w:type="dxa"/></w:tcPr>' + wParagraph([{ text: "" }], { spaceAfter: 0 }) + "</w:tc>" +
+        "</w:tr>";
+    }
+    return "<w:tbl>" + wNoBordersTblPr(9638, 0) + row + "</w:tbl>";
+  }
+
+  function buildZipStore(entries) {
+    var localParts = [];
+    var centralParts = [];
+    var offset = 0;
+
+    for (var i = 0; i < entries.length; i++) {
+      var nameBytes = utf8Bytes(entries[i].name);
+      var dataBytes = entries[i].data;
+      var c = crc32(dataBytes);
+      var sz = dataBytes.length;
+
+      var lh = new Uint8Array(30 + nameBytes.length);
+      var ldv = new DataView(lh.buffer);
+      ldv.setUint32(0, 0x04034b50, true);
+      ldv.setUint16(4, 20, true);
+      ldv.setUint16(6, 0x0800, true);
+      ldv.setUint16(8, 0, true);
+      ldv.setUint16(10, 0x0000, true);
+      ldv.setUint16(12, 0x5421, true);
+      ldv.setUint32(14, c, true);
+      ldv.setUint32(18, sz, true);
+      ldv.setUint32(22, sz, true);
+      ldv.setUint16(26, nameBytes.length, true);
+      ldv.setUint16(28, 0, true);
+      lh.set(nameBytes, 30);
+
+      localParts.push(lh, dataBytes);
+
+      var ch = new Uint8Array(46 + nameBytes.length);
+      var cdv = new DataView(ch.buffer);
+      cdv.setUint32(0, 0x02014b50, true);
+      cdv.setUint16(4, 20, true);
+      cdv.setUint16(6, 20, true);
+      cdv.setUint16(8, 0x0800, true);
+      cdv.setUint16(10, 0, true);
+      cdv.setUint16(12, 0x0000, true);
+      cdv.setUint16(14, 0x5421, true);
+      cdv.setUint32(16, c, true);
+      cdv.setUint32(20, sz, true);
+      cdv.setUint32(24, sz, true);
+      cdv.setUint16(28, nameBytes.length, true);
+      cdv.setUint16(30, 0, true);
+      cdv.setUint16(32, 0, true);
+      cdv.setUint16(34, 0, true);
+      cdv.setUint16(36, 0, true);
+      cdv.setUint32(38, 0, true);
+      cdv.setUint32(42, offset, true);
+      ch.set(nameBytes, 46);
+
+      centralParts.push(ch);
+      offset += lh.length + sz;
+    }
+
+    var centralSize = 0;
+    for (var j = 0; j < centralParts.length; j++) centralSize += centralParts[j].length;
+
+    var eocd = new Uint8Array(22);
+    var edv = new DataView(eocd.buffer);
+    edv.setUint32(0, 0x06054b50, true);
+    edv.setUint16(4, 0, true);
+    edv.setUint16(6, 0, true);
+    edv.setUint16(8, entries.length, true);
+    edv.setUint16(10, entries.length, true);
+    edv.setUint32(12, centralSize, true);
+    edv.setUint32(16, offset, true);
+    edv.setUint16(20, 0, true);
+
+    var totalLen = offset + centralSize + 22;
+    var out = new Uint8Array(totalLen);
+    var pos = 0;
+    for (var a = 0; a < localParts.length; a++) {
+      out.set(localParts[a], pos);
+      pos += localParts[a].length;
+    }
+    for (var b = 0; b < centralParts.length; b++) {
+      out.set(centralParts[b], pos);
+      pos += centralParts[b].length;
+    }
+    out.set(eocd, pos);
+    return out;
+  }
+
+  function generateDocxBytes(spec, options) {
+    var includeSig = Boolean(options && options.includeSignature);
+    var sigBytes = includeSig ? extractPngBytes(options && options.signatureDataUrl) : null;
+    var hasSig = Boolean(sigBytes && sigBytes.length > 0);
+    var cyEmu = 690000;
+    var cxEmu = 432000;
+    if (hasSig) {
+      var dims = getPngDimensions(sigBytes);
+      cxEmu = Math.round(cyEmu * (dims.w / dims.h));
+    }
+
+    var bodyParts = [];
+    if (spec.lang === "EN") {
+      var metaParts = [spec.address];
+      if (spec.phone) metaParts.push(spec.phone);
+      metaParts.push("ooktafian77@gmail.com | linkedin.com/in/oktafianbp | bit.ly/oktafianbp-portfolio");
+      bodyParts.push(
+        wParagraph([{ text: "OKTAFIAN BAYU PRAKOSA, S.T.", bold: true, color: "18181B", font: "Georgia", sz: 28 }], { spaceAfter: 25, line: 240 }),
+        wParagraph([{ text: "Electrical & Industrial Automation Engineer | Power Systems, PLC/SCADA & Enterprise Software", bold: true, color: "9A3412", font: "Calibri", sz: 19 }], { spaceAfter: 25, line: 240 }),
+        wParagraph([{ text: metaParts.join(" | "), color: "52525B", font: "Calibri", sz: 17 }], { spaceAfter: 160, line: 240, bottomBorder: true }),
+        wParagraph([{ text: spec.dateFormatted, color: "18181B", font: "Georgia", sz: 20 }], { spaceAfter: 120 }),
+        wParagraph([{ text: spec.recipient, bold: true, color: "18181B" }], { spaceAfter: 20 }),
+        wParagraph([{ text: spec.company, bold: true, color: "18181B" }], { spaceAfter: 20 }),
+        wParagraph([{ text: spec.location, color: "52525B" }], { spaceAfter: 120 }),
+        wParagraph([{ text: "Subject: Application for " + spec.role, bold: true, color: "18181B" }], { spaceAfter: 110 }),
+        wParagraph([{ text: spec.salutation, color: "18181B" }], { spaceAfter: 100 }),
+        wParagraph([{ text: spec.introPara }], { spaceAfter: 100, line: 264, sz: 19 }),
+        wParagraph([{ text: spec.leadLine }], { spaceAfter: 75, line: 264, sz: 19 })
+      );
+      for (var i = 0; i < spec.bullets.length; i++) {
+        var b = spec.bullets[i];
+        bodyParts.push(
+          wParagraph([{ text: (i + 1) + ". " + b.title, bold: true }, { text: b.text }], { leftIndent: 360, hanging: 220, spaceAfter: 70, line: 256, sz: 19 })
+        );
+      }
+      bodyParts.push(
+        wParagraph([{ text: spec.closingPara }], { spaceBefore: 40, spaceAfter: 140, line: 264, sz: 19 }),
+        wSignatureTable(hasSig, cxEmu, cyEmu, spec.signClosing, false, "B.Eng. in Electrical Engineering")
+      );
+    } else {
+      bodyParts.push(
+        wParagraph([{ text: "OKTAFIAN BAYU PRAKOSA, S.T.", bold: true, color: "18181B", font: "Georgia", sz: 26 }], { spaceAfter: 25, line: 240 }),
+        wParagraph([{ text: "Sarjana Teknik Elektro  |  linkedin.com/in/oktafianbp  |  Portofolio: bit.ly/oktafianbp-portfolio", color: "52525B", font: "Calibri", sz: 18 }], { spaceAfter: 150, line: 240, bottomBorder: true })
+      );
+
+      var metaRows =
+        "<w:tr>" +
+        '<w:tc><w:tcPr><w:tcW w:w="1200" w:type="dxa"/></w:tcPr>' + wParagraph([{ text: "Perihal", color: "52525B" }], { spaceAfter: 20, line: 240, sz: 19 }) + "</w:tc>" +
+        '<w:tc><w:tcPr><w:tcW w:w="220" w:type="dxa"/></w:tcPr>' + wParagraph([{ text: ":", color: "52525B" }], { spaceAfter: 20, line: 240, sz: 19 }) + "</w:tc>" +
+        '<w:tc><w:tcPr><w:tcW w:w="5418" w:type="dxa"/></w:tcPr>' + wParagraph([{ text: "Lamaran Pekerjaan (" + spec.role + ")", bold: true }], { spaceAfter: 20, line: 240, sz: 19 }) + "</w:tc>" +
+        '<w:tc><w:tcPr><w:tcW w:w="2800" w:type="dxa"/></w:tcPr>' + wParagraph([{ text: spec.dateFormatted }], { align: "right", spaceAfter: 20, line: 240, sz: 19 }) + "</w:tc>" +
+        "</w:tr>" +
+        "<w:tr>" +
+        '<w:tc><w:tcPr><w:tcW w:w="1200" w:type="dxa"/></w:tcPr>' + wParagraph([{ text: "Lampiran", color: "52525B" }], { spaceAfter: 20, line: 240, sz: 19 }) + "</w:tc>" +
+        '<w:tc><w:tcPr><w:tcW w:w="220" w:type="dxa"/></w:tcPr>' + wParagraph([{ text: ":", color: "52525B" }], { spaceAfter: 20, line: 240, sz: 19 }) + "</w:tc>" +
+        '<w:tc><w:tcPr><w:tcW w:w="5418" w:type="dxa"/></w:tcPr>' + wParagraph([{ text: "1 (Satu) Berkas" }], { spaceAfter: 20, line: 240, sz: 19 }) + "</w:tc>" +
+        '<w:tc><w:tcPr><w:tcW w:w="2800" w:type="dxa"/></w:tcPr>' + wParagraph([{ text: "" }], { spaceAfter: 20, line: 240, sz: 19 }) + "</w:tc>" +
+        "</w:tr>";
+      bodyParts.push("<w:tbl>" + wNoBordersTblPr(9638, 0) + metaRows + "</w:tbl>");
+
+      bodyParts.push(
+        wParagraph([{ text: "Yth. ", color: "18181B" }, { text: spec.recipient, bold: true, color: "18181B" }], { spaceBefore: 130, spaceAfter: 20, sz: 19 }),
+        wParagraph([{ text: spec.company, bold: true, color: "18181B" }], { spaceAfter: 20, sz: 19 }),
+        wParagraph([{ text: "di " + spec.location, color: "18181B" }], { spaceAfter: 110, sz: 19 }),
+        wParagraph([{ text: spec.salutation }], { spaceAfter: 75, sz: 19 }),
+        wParagraph([{ text: spec.introLead }], { align: "both", spaceAfter: 70, line: 250, sz: 19 })
+      );
+
+      var bioTrs = spec.biodataRows.map(function (r) {
+        return (
+          "<w:tr>" +
+          '<w:tc><w:tcPr><w:tcW w:w="2500" w:type="dxa"/></w:tcPr>' + wParagraph([{ text: r.label, color: "52525B" }], { spaceAfter: 20, line: 240, sz: 19 }) + "</w:tc>" +
+          '<w:tc><w:tcPr><w:tcW w:w="220" w:type="dxa"/></w:tcPr>' + wParagraph([{ text: ":", color: "52525B" }], { spaceAfter: 20, line: 240, sz: 19 }) + "</w:tc>" +
+          '<w:tc><w:tcPr><w:tcW w:w="6638" w:type="dxa"/></w:tcPr>' + wParagraph([{ text: r.value, bold: r.bold, color: r.bold ? "18181B" : "111827" }], { spaceAfter: 20, line: 240, sz: 19 }) + "</w:tc>" +
+          "</w:tr>"
+        );
+      }).join("");
+      bodyParts.push("<w:tbl>" + wNoBordersTblPr(9358, 280) + bioTrs + "</w:tbl>");
+
+      bodyParts.push(
+        wParagraph([{ text: spec.summaryParagraph }], { align: "both", spaceBefore: 80, spaceAfter: 75, line: 250, sz: 19 }),
+        wParagraph([{ text: spec.attachmentsLead }], { align: "both", spaceAfter: 55, line: 246, sz: 19 })
+      );
+      for (var k = 0; k < spec.attachments.length; k++) {
+        bodyParts.push(
+          wParagraph([{ text: (k + 1) + ". " + spec.attachments[k] }], { leftIndent: 360, hanging: 220, spaceAfter: 25, line: 236, sz: 18 })
+        );
+      }
+      bodyParts.push(
+        wParagraph([{ text: spec.closingPara }], { align: "both", spaceBefore: 65, spaceAfter: 110, line: 250, sz: 19 }),
+        wSignatureTable(hasSig, cxEmu, cyEmu, spec.signClosing, true, "")
+      );
+    }
+
+    var sectPr = '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="680" w:right="1020" w:bottom="680" w:left="1020" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr>';
+    var docXml =
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<w:document ' +
+      'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" ' +
+      'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" ' +
+      'xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" ' +
+      'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" ' +
+      'xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
+      "<w:body>" + bodyParts.join("") + sectPr + "</w:body></w:document>";
+
+    var contentTypesXml =
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+      '<Default Extension="xml" ContentType="application/xml"/>' +
+      (hasSig ? '<Default Extension="png" ContentType="image/png"/>' : "") +
+      '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
+      '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>' +
+      "</Types>";
+
+    var rootRelsXml =
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
+      "</Relationships>";
+
+    var docRelsXml =
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      '<Relationship Id="rIdStyles" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
+      (hasSig ? '<Relationship Id="rIdSig" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/signature.png"/>' : "") +
+      "</Relationships>";
+
+    var stylesXml =
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
+      '<w:style w:type="paragraph" w:default="1" w:styleId="Normal">' +
+      '<w:name w:val="Normal"/>' +
+      '<w:rPr><w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Georgia"/><w:sz w:val="20"/><w:color w:val="18181B"/></w:rPr>' +
+      "</w:style>" +
+      "</w:styles>";
+
+    var entries = [
+      { name: "[Content_Types].xml", data: utf8Bytes(contentTypesXml) },
+      { name: "_rels/.rels", data: utf8Bytes(rootRelsXml) },
+      { name: "word/styles.xml", data: utf8Bytes(stylesXml) },
+      { name: "word/document.xml", data: utf8Bytes(docXml) },
+      { name: "word/_rels/document.xml.rels", data: utf8Bytes(docRelsXml) }
+    ];
+    if (hasSig) {
+      entries.push({ name: "word/media/signature.png", data: sigBytes });
+    }
+    return buildZipStore(entries);
+  }
+
+  root.StudioEngine = {
+    getTodayIso: getTodayIso,
+    addDaysIso: addDaysIso,
+    formatLetterDate: formatLetterDate,
+    sanitizeText: sanitizeText,
+    analyzeJobDescription: analyzeJobDescription,
+    getTemplateSpec: getTemplateSpec,
+    estimatePageFit: estimatePageFit,
+    buildGmailWebUrl: buildGmailWebUrl,
+    buildGmailIosUrl: buildGmailIosUrl,
+    buildMailtoUrl: buildMailtoUrl,
+    generateEmlBytes: generateEmlBytes,
+    buildOutreachPack: buildOutreachPack,
+    getQuickCopyItems: getQuickCopyItems,
+    formatTrackerCsv: formatTrackerCsv,
+    parseTrackerCsv: parseTrackerCsv,
+    renderLetterHtml: renderLetterHtml,
+    generateDocxBytes: generateDocxBytes,
+    extractPngBytes: extractPngBytes
+  };
+
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = root.StudioEngine;
+  }
+})(typeof window !== "undefined" ? window : globalThis);
+
+// === STUDIO_CORE_END ===
+
+// === STUDIO_UI ===
+(function () {
+  var E = window.StudioEngine;
+  var LS_SIG = "obp_studio_sig_png_v1";
+  var LS_PREFS = "obp_studio_prefs_v2";
+  var LS_HIST = "obp_studio_history_v1";
+
+  var state = {
+    templateId: "EN_TRACK_A",
+    includeSignature: STUDIO_CONFIG.defaultIncludeSignature,
+    signatureDataUrl: localStorage.getItem(LS_SIG) || STUDIO_CONFIG.embeddedSignatureDataUrl || "",
+    activeTab: "build",
+    trackerFilter: "All",
+    matcherResult: null
+  };
+
+  var prefs = (function () {
+    try { return JSON.parse(localStorage.getItem(LS_PREFS) || localStorage.getItem("obp_studio_prefs_v1") || "{}"); } catch (e) { return {}; }
+  })();
+
+  var els = {
+    jdText: document.getElementById("inpJdText"),
+    matcherResult: document.getElementById("matcherResult"),
+    badgeRecCv: document.getElementById("badgeRecCv"),
+    badgePageFit: document.getElementById("badgePageFit"),
+    previewBarInfo: document.getElementById("previewBarInfo"),
+    company: document.getElementById("inpCompany"),
+    role: document.getElementById("inpRole"),
+    date: document.getElementById("inpDate"),
+    location: document.getElementById("inpLocation"),
+    recipient: document.getElementById("inpRecipient"),
+    source: document.getElementById("inpSource"),
+    hrEmail: document.getElementById("inpHrEmail"),
+    hook: document.getElementById("inpHook"),
+    phone: document.getElementById("inpPhone"),
+    address: document.getElementById("inpAddress"),
+    birth: document.getElementById("inpBirth"),
+    driveUrl: document.getElementById("inpDriveUrl"),
+    chkSig: document.getElementById("chkSignature"),
+    sigStatusText: document.getElementById("sigStatusText"),
+    sigSwitchState: document.getElementById("sigSwitchState"),
+    inpSigFile: document.getElementById("inpSigFile"),
+    sigPadWrap: document.getElementById("sigPadWrap"),
+    sigCanvas: document.getElementById("sigCanvas"),
+    a4Preview: document.getElementById("a4Preview"),
+    toast: document.getElementById("statusToast"),
+    outreachPackMount: document.getElementById("outreachPackMount"),
+    quickCopyMount: document.getElementById("quickCopyMount"),
+    trackerKpis: document.getElementById("trackerKpis"),
+    trackerFilters: document.getElementById("trackerFilters"),
+    historyList: document.getElementById("historyList"),
+    historyEmpty: document.getElementById("historyEmpty"),
+    tabBuild: document.getElementById("tabBuild"),
+    tabPreview: document.getElementById("tabPreview"),
+    tabQuickApply: document.getElementById("tabQuickApply"),
+    tabTracker: document.getElementById("tabTracker"),
+    panelBuild: document.getElementById("panelBuild"),
+    panelPreview: document.getElementById("panelPreview"),
+    panelQuickApply: document.getElementById("panelQuickApply"),
+    panelTracker: document.getElementById("panelTracker")
+  };
+
+  els.date.value = E.getTodayIso();
+  els.phone.value = prefs.phone !== undefined ? prefs.phone : (STUDIO_CONFIG.defaultPhone || "");
+  els.address.value = prefs.address !== undefined ? prefs.address : (STUDIO_CONFIG.defaultAddress || "");
+  els.birth.value = prefs.birth !== undefined ? prefs.birth : (STUDIO_CONFIG.defaultBirth || "");
+  els.driveUrl.value = prefs.driveUrl !== undefined ? prefs.driveUrl : (STUDIO_CONFIG.defaultDriveUrl || "");
+  els.chkSig.checked = Boolean(state.includeSignature && state.signatureDataUrl);
+  state.includeSignature = els.chkSig.checked;
+
+  function showToast(msg) {
+    els.toast.textContent = msg;
+    els.toast.classList.add("visible");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function () { els.toast.classList.remove("visible"); }, 4800);
+  }
+
+  function copyToClipboard(text, label) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        showToast("Copied " + (label || "text") + " to clipboard.");
+      }).catch(function () {
+        fallbackCopy(text, label);
+      });
+    } else {
+      fallbackCopy(text, label);
+    }
+  }
+
+  function fallbackCopy(text, label) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      showToast("Copied " + (label || "text") + " to clipboard.");
+    } catch (e) {
+      showToast("Copy blocked; select text directly from Preview.");
+    }
+    document.body.removeChild(ta);
+  }
+
+  function savePrefs() {
+    try {
+      localStorage.setItem(LS_PREFS, JSON.stringify({
+        phone: els.phone.value,
+        address: els.address.value,
+        birth: els.birth.value,
+        driveUrl: els.driveUrl.value
+      }));
+    } catch (e) {}
+  }
+
+  function currentPrefs() {
+    return {
+      phone: els.phone.value,
+      address: els.address.value,
+      birth: els.birth.value,
+      driveUrl: els.driveUrl.value
+    };
+  }
+
+  function currentSpec() {
+    return E.getTemplateSpec(state.templateId, {
+      company: els.company.value,
+      role: els.role.value,
+      date: els.date.value,
+      location: els.location.value,
+      recipient: els.recipient.value,
+      source: els.source.value,
+      customHook: els.hook.value,
+      phone: els.phone.value,
+      address: els.address.value,
+      birth: els.birth.value
+    });
+  }
+
+  function setTemplate(tplId) {
+    state.templateId = tplId;
+    document.querySelectorAll(".tpl-btn").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-tpl") === tplId));
+    });
+    renderAll();
+  }
+
+  function refreshSignatureStatus() {
+    var hasPng = Boolean(E.extractPngBytes(state.signatureDataUrl));
+    els.sigSwitchState.textContent = state.includeSignature && hasPng ? "ON" : "OFF";
+    if (!hasPng) {
+      els.sigStatusText.textContent = "Optional: upload PNG or draw signature to enable";
+    } else if (state.includeSignature) {
+      els.sigStatusText.textContent = "Signature ON (embedded in PDF, .docx, and .eml)";
+    } else {
+      els.sigStatusText.textContent = "Signature OFF (clean text sign-off only)";
+    }
+  }
+
+  function renderQuickApplyPanel(spec) {
+    var driveUrl = els.driveUrl.value.trim();
+    document.getElementById("driveVaultHint").textContent = driveUrl
+      ? "Saved vault link ready: " + driveUrl
+      : "Paste your private Google Drive folder URL under Build > Optional Details to enable 1-tap opening.";
+
+    var pack = E.buildOutreachPack(spec);
+    var outreachCards = [
+      {
+        id: "li_note",
+        title: "LinkedIn Connect Note (" + pack.linkedinNote.length + "/300 chars) - " + spec.company,
+        text: pack.linkedinNote
+      },
+      {
+        id: "wa_intro",
+        title: "HR WhatsApp / Direct Chat Intro - " + spec.company,
+        text: pack.whatsappIntro
+      },
+      {
+        id: "fu_email",
+        title: "7-Day Polite Follow-Up Email - " + spec.role,
+        text: "Subject: " + pack.followUpSubject + "\n\n" + pack.followUpBody,
+        gmailFollowUp: true
+      }
+    ];
+
+    els.outreachPackMount.innerHTML = "";
+    outreachCards.forEach(function (card) {
+      var div = document.createElement("div");
+      div.className = "qa-card";
+      div.innerHTML = '<div class="qa-head"><span class="qa-title"></span><div style="display:flex;gap:6px;"><button type="button" class="btn-sm btn-cp">Copy</button></div></div><p class="qa-text"></p>';
+      div.querySelector(".qa-title").textContent = card.title;
+      div.querySelector(".qa-text").textContent = card.text;
+      div.querySelector(".btn-cp").addEventListener("click", function () { copyToClipboard(card.text, card.title); });
+      if (card.gmailFollowUp) {
+        var gmBtn = document.createElement("button");
+        gmBtn.type = "button";
+        gmBtn.className = "btn-sm";
+        gmBtn.textContent = "Gmail Follow-Up";
+        gmBtn.addEventListener("click", function () {
+          window.open(E.buildGmailWebUrl(els.hrEmail.value, pack.followUpSubject, pack.followUpBody), "_blank", "noopener");
+        });
+        div.querySelector(".qa-head > div").appendChild(gmBtn);
+      }
+      els.outreachPackMount.appendChild(div);
+    });
+
+    els.quickCopyMount.innerHTML = "";
+    E.getQuickCopyItems(currentPrefs()).forEach(function (item) {
+      var div = document.createElement("div");
+      div.className = "qa-card";
+      div.innerHTML = '<div class="qa-head"><span class="qa-title"></span><button type="button" class="btn-sm">Copy</button></div><p class="qa-text"></p>';
+      div.querySelector(".qa-title").textContent = item.title;
+      div.querySelector(".qa-text").textContent = item.text;
+      div.querySelector("button").addEventListener("click", function () { copyToClipboard(item.text, item.title); });
+      els.quickCopyMount.appendChild(div);
+    });
+  }
+
+  function renderAll() {
+    refreshSignatureStatus();
+    var spec = currentSpec();
+    var cvLabel = ({
+      "EN_TRACK_A": "Track A - Electrical & Automation",
+      "EN_TRACK_B": "Track B - Industrial Software & Systems",
+      "EN_MASTER": "Master Hybrid (Manufacturing / MT)",
+      "ID_BUMN": "Track A / Master (Formal ID)"
+    })[state.templateId] || "Master Hybrid";
+    if (!state.matcherResult) {
+      els.badgeRecCv.textContent = "Active CV Track: " + cvLabel;
+    }
+    var fit = E.estimatePageFit(spec);
+    els.badgePageFit.textContent = "1-Page A4 Fit: " + fit.status + " (" + fit.charCount + " chars)";
+    els.previewBarInfo.textContent = spec.templateId + " | Sig: " + (state.includeSignature ? "ON" : "OFF") + " | " + fit.status;
+
+    els.a4Preview.innerHTML = E.renderLetterHtml(spec, {
+      includeSignature: state.includeSignature,
+      signatureDataUrl: state.signatureDataUrl
+    });
+    renderQuickApplyPanel(spec);
+  }
+
+  function setTab(name) {
+    state.activeTab = name;
+    els.tabBuild.setAttribute("aria-selected", String(name === "build"));
+    els.tabPreview.setAttribute("aria-selected", String(name === "preview"));
+    els.tabQuickApply.setAttribute("aria-selected", String(name === "quick"));
+    els.tabTracker.setAttribute("aria-selected", String(name === "tracker"));
+
+    els.panelBuild.classList.toggle("panel-hidden", name !== "build");
+    els.panelPreview.classList.toggle("panel-hidden", name !== "preview");
+    els.panelQuickApply.classList.toggle("panel-hidden", name !== "quick");
+    els.panelTracker.classList.toggle("panel-hidden", name !== "tracker");
+  }
+
+  els.tabBuild.addEventListener("click", function () { setTab("build"); });
+  els.tabPreview.addEventListener("click", function () { setTab("preview"); renderAll(); });
+  els.tabQuickApply.addEventListener("click", function () { setTab("quick"); renderAll(); });
+  els.tabTracker.addEventListener("click", function () { setTab("tracker"); renderHistory(); });
+
+  document.querySelectorAll(".tpl-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () { setTemplate(btn.getAttribute("data-tpl")); });
+  });
+
+  [els.company, els.role, els.date, els.location, els.recipient, els.source, els.hrEmail, els.hook].forEach(function (el) {
+    el.addEventListener("input", renderAll);
+    el.addEventListener("change", renderAll);
+  });
+  [els.phone, els.address, els.birth, els.driveUrl].forEach(function (el) {
+    el.addEventListener("input", function () { savePrefs(); renderAll(); });
+  });
+
+  /* Smart JD Matcher */
+  document.getElementById("btnAnalyzeJd").addEventListener("click", function () {
+    var res = E.analyzeJobDescription(els.jdText.value, els.role.value);
+    state.matcherResult = res;
+    setTemplate(res.recommendedTemplate);
+    els.badgeRecCv.textContent = "Recommended CV (" + res.score + "/100): " + res.recommendedCvLabel;
+
+    var warnHtml = res.warnings.length
+      ? '<ul class="warning-list">' + res.warnings.map(function (w) { return "<li>" + w.replace(/</g, "&lt;") + "</li>"; }).join("") + "</ul>"
+      : '<div style="color:var(--ok-text);font-weight:700;margin-top:4px;">Eligibility Gate: No red-flag blockers detected.</div>';
+
+    var hookBtnHtml = res.suggestedHook
+      ? '<div style="margin-top:8px;"><button type="button" class="btn-sm" id="btnInsertSuggestedHook">Use Suggested Tailored Sentence</button></div>'
+      : "";
+
+    els.matcherResult.innerHTML =
+      "<div><strong>Match Score: " + res.score + "/100</strong> | <strong>Use: " + res.recommendedCvLabel + "</strong></div>" +
+      '<div style="margin-top:4px;color:var(--graphite);">Matched: ' + (res.matchedSkills.length ? res.matchedSkills.join(", ") : "General engineering profile") + "</div>" +
+      warnHtml +
+      hookBtnHtml;
+    els.matcherResult.classList.add("visible");
+
+    var insertBtn = document.getElementById("btnInsertSuggestedHook");
+    if (insertBtn) {
+      insertBtn.addEventListener("click", function () {
+        els.hook.value = res.suggestedHook;
+        renderAll();
+        showToast("Inserted tailored sentence into Custom Hook.");
+      });
+    }
+    showToast("JD analyzed: " + res.score + "/100 match -> " + res.recommendedCvLabel);
+  });
+
+  document.getElementById("btnClearJd").addEventListener("click", function () {
+    els.jdText.value = "";
+    state.matcherResult = null;
+    els.matcherResult.classList.remove("visible");
+    renderAll();
+  });
+
+  /* Optional Signature Switch + PNG Upload + Touch Canvas */
+  els.chkSig.addEventListener("change", function () {
+    if (els.chkSig.checked && !E.extractPngBytes(state.signatureDataUrl)) {
+      els.chkSig.checked = false;
+      state.includeSignature = false;
+      els.sigPadWrap.classList.remove("panel-hidden");
+      showToast("Draw or upload a signature PNG below to turn Signature ON.");
+    } else {
+      state.includeSignature = els.chkSig.checked;
+    }
+    renderAll();
+  });
+
+  els.inpSigFile.addEventListener("change", function (ev) {
+    var file = ev.target.files && ev.target.files[0];
+    if (!file) return;
+    if (file.type !== "image/png") {
+      showToast("Please select a PNG image file.");
+      return;
+    }
+    var reader = new FileReader();
+    reader.onload = function () {
+      var dataUrl = String(reader.result || "");
+      try { localStorage.setItem(LS_SIG, dataUrl); } catch (e) {}
+      state.signatureDataUrl = dataUrl;
+      state.includeSignature = true;
+      els.chkSig.checked = true;
+      renderAll();
+      showToast("Signature PNG saved locally and turned ON.");
+    };
+    reader.readAsDataURL(file);
+  });
+
+  document.getElementById("btnClearSig").addEventListener("click", function () {
+    localStorage.removeItem(LS_SIG);
+    state.signatureDataUrl = STUDIO_CONFIG.embeddedSignatureDataUrl || "";
+    if (!state.signatureDataUrl) {
+      state.includeSignature = false;
+      els.chkSig.checked = false;
+    }
+    renderAll();
+    showToast("Cleared local custom signature PNG.");
+  });
+
+  document.getElementById("btnTogglePad").addEventListener("click", function () {
+    els.sigPadWrap.classList.toggle("panel-hidden");
+  });
+
+  (function setupSignatureCanvas() {
+    var canvas = els.sigCanvas;
+    var ctx = canvas.getContext("2d");
+    ctx.strokeStyle = "#18181B";
+    ctx.lineWidth = 2.6;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    var drawing = false;
+    var hasStroke = false;
+
+    function pos(ev) {
+      var rect = canvas.getBoundingClientRect();
+      var cx = (ev.touches && ev.touches[0]) ? ev.touches[0].clientX : ev.clientX;
+      var cy = (ev.touches && ev.touches[0]) ? ev.touches[0].clientY : ev.clientY;
+      return {
+        x: (cx - rect.left) * (canvas.width / rect.width),
+        y: (cy - rect.top) * (canvas.height / rect.height)
+      };
+    }
+    function start(ev) {
+      drawing = true;
+      hasStroke = true;
+      var p = pos(ev);
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+      ev.preventDefault();
+    }
+    function move(ev) {
+      if (!drawing) return;
+      var p = pos(ev);
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+      ev.preventDefault();
+    }
+    function end() { drawing = false; }
+
+    canvas.addEventListener("pointerdown", start);
+    canvas.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", end);
+    canvas.addEventListener("touchstart", start, { passive: false });
+    canvas.addEventListener("touchmove", move, { passive: false });
+    canvas.addEventListener("touchend", end);
+
+    document.getElementById("btnClearCanvasSig").addEventListener("click", function () {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      hasStroke = false;
+    });
+    document.getElementById("btnSaveCanvasSig").addEventListener("click", function () {
+      if (!hasStroke) { showToast("Draw your signature first."); return; }
+      var dataUrl = canvas.toDataURL("image/png");
+      try { localStorage.setItem(LS_SIG, dataUrl); } catch (e) {}
+      state.signatureDataUrl = dataUrl;
+      state.includeSignature = true;
+      els.chkSig.checked = true;
+      els.sigPadWrap.classList.add("panel-hidden");
+      renderAll();
+      showToast("Saved drawn signature on this device and turned ON.");
+    });
+  })();
+
+  /* Tracker CRM */
+  function loadHistory() {
+    try { return JSON.parse(localStorage.getItem(LS_HIST) || "[]"); } catch (e) { return []; }
+  }
+  function saveHistory(arr) {
+    try { localStorage.setItem(LS_HIST, JSON.stringify(arr.slice(0, 120))); } catch (e) {}
+  }
+  function logEntry(spec, statusLabel) {
+    var hist = loadHistory();
+    var dt = spec.dateIso || E.getTodayIso();
+    hist.unshift({
+      id: String(Date.now()),
+      date: dt,
+      followUpDate: E.addDaysIso(dt, 7),
+      company: spec.company,
+      role: spec.role,
+      location: spec.location,
+      lang: spec.lang,
+      templateId: spec.templateId,
+      status: statusLabel || "Draft",
+      hrEmail: els.hrEmail.value.trim(),
+      source: els.source.value.trim(),
+      customHook: els.hook.value.trim(),
+      notes: ""
+    });
+    saveHistory(hist);
+    renderHistory();
+  }
+
+  function renderHistory() {
+    var hist = loadHistory();
+    var today = E.getTodayIso();
+    var total = hist.length;
+    var applied = hist.filter(function (x) { return x.status === "Applied"; }).length;
+    var interview = hist.filter(function (x) { return x.status === "Interview"; }).length;
+    var due = hist.filter(function (x) { return x.status === "Applied" && (x.followUpDate || "") <= today; }).length;
+
+    els.trackerKpis.innerHTML =
+      '<div class="kpi-card"><div class="kpi-val">' + total + '</div><div class="kpi-lbl">Total Logged</div></div>' +
+      '<div class="kpi-card"><div class="kpi-val">' + applied + '</div><div class="kpi-lbl">Applied</div></div>' +
+      '<div class="kpi-card"><div class="kpi-val">' + due + '</div><div class="kpi-lbl">Follow-Up Due</div></div>' +
+      '<div class="kpi-card"><div class="kpi-val">' + interview + '</div><div class="kpi-lbl">Interview</div></div>';
+
+    var filters = ["All", "Draft", "Applied", "Interview", "Offer", "Closed"];
+    els.trackerFilters.innerHTML = "";
+    filters.forEach(function (f) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "filter-pill";
+      b.textContent = f;
+      b.setAttribute("aria-pressed", String(state.trackerFilter === f));
+      b.addEventListener("click", function () {
+        state.trackerFilter = f;
+        renderHistory();
+      });
+      els.trackerFilters.appendChild(b);
+    });
+
+    var filtered = state.trackerFilter === "All"
+      ? hist
+      : hist.filter(function (x) { return (x.status || "Draft") === state.trackerFilter; });
+
+    els.historyList.innerHTML = "";
+    els.historyEmpty.style.display = filtered.length ? "none" : "block";
+    filtered.forEach(function (item) {
+      var li = document.createElement("li");
+      li.className = "history-item";
+      li.innerHTML =
+        '<div class="history-top">' +
+        '  <div><div class="history-co"></div><div class="history-sub"></div></div>' +
+        '</div>' +
+        '<div class="history-controls">' +
+        '  <select class="sel-status" aria-label="Application status">' +
+        '    <option value="Draft">Draft</option><option value="Applied">Applied</option><option value="Interview">Interview</option><option value="Offer">Offer</option><option value="Closed">Closed</option>' +
+        "  </select>" +
+        '  <button type="button" class="btn-sm btn-load">Load</button>' +
+        '  <button type="button" class="btn-sm btn-fu">Follow-Up Gmail</button>' +
+        '  <button type="button" class="btn-sm btn-del">Del</button>' +
+        "</div>";
+
+      li.querySelector(".history-co").textContent = item.company + " - " + item.role;
+      li.querySelector(".history-sub").textContent = item.date + " | " + item.templateId + " | Follow-up: " + (item.followUpDate || E.addDaysIso(item.date, 7));
+      var sel = li.querySelector(".sel-status");
+      sel.value = item.status || "Draft";
+      sel.addEventListener("change", function () {
+        var all = loadHistory();
+        all.forEach(function (x) { if (x.id === item.id) x.status = sel.value; });
+        saveHistory(all);
+        renderHistory();
+      });
+      li.querySelector(".btn-load").addEventListener("click", function () {
+        els.company.value = item.company;
+        els.role.value = item.role;
+        els.date.value = item.date;
+        els.location.value = item.location || "";
+        els.hrEmail.value = item.hrEmail || "";
+        els.source.value = item.source || "";
+        els.hook.value = item.customHook || "";
+        setTemplate(item.templateId || "EN_TRACK_A");
+        setTab("build");
+        showToast("Loaded " + item.company);
+      });
+      li.querySelector(".btn-fu").addEventListener("click", function () {
+        var s = E.getTemplateSpec(item.templateId || "EN_TRACK_A", item);
+        var p = E.buildOutreachPack(s);
+        window.open(E.buildGmailWebUrl(item.hrEmail || "", p.followUpSubject, p.followUpBody), "_blank", "noopener");
+      });
+      li.querySelector(".btn-del").addEventListener("click", function () {
+        saveHistory(loadHistory().filter(function (x) { return x.id !== item.id; }));
+        renderHistory();
+      });
+      els.historyList.appendChild(li);
+    });
+  }
+
+  /* Delivery Actions (Gmail, iPhone Share Sheet, EML, PDF, DOCX) */
+  function triggerDownloadBlob(bytes, mime, filename) {
+    var blob = new Blob([bytes], { type: mime });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }, 400);
+  }
+
+  function doPrintPdf() {
+    renderAll();
+    var spec = currentSpec();
+    var oldTitle = document.title;
+    document.title = spec.filenameBase;
+    logEntry(spec, "Draft");
+    window.print();
+    setTimeout(function () { document.title = oldTitle; }, 800);
+    showToast("Print dialog opened. On iPhone: tap Share in Print preview -> Save to Files.");
+  }
+
+  function doDownloadDocx() {
+    renderAll();
+    var spec = currentSpec();
+    var bytes = E.generateDocxBytes(spec, {
+      includeSignature: state.includeSignature,
+      signatureDataUrl: state.signatureDataUrl
+    });
+    triggerDownloadBlob(bytes, "application/vnd.openxmlformats-officedocument.wordprocessingml.document", spec.filenameBase + ".docx");
+    logEntry(spec, "Draft");
+    showToast("Downloaded " + spec.filenameBase + ".docx (Signature: " + (state.includeSignature ? "ON" : "OFF") + ")");
+  }
+
+  function doShareDocx() {
+    renderAll();
+    var spec = currentSpec();
+    var bytes = E.generateDocxBytes(spec, {
+      includeSignature: state.includeSignature,
+      signatureDataUrl: state.signatureDataUrl
+    });
+    var file = new File([bytes], spec.filenameBase + ".docx", {
+      type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    });
+    if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+      navigator.share({
+        title: spec.subject,
+        text: spec.pitchText,
+        files: [file]
+      }).then(function () {
+        logEntry(spec, "Applied");
+        showToast("Shared .docx via iPhone/Device Share Sheet.");
+      }).catch(function () {});
+    } else {
+      triggerDownloadBlob(bytes, file.type, file.name);
+      showToast("Share Sheet unavailable on desktop; downloaded .docx instead.");
+    }
+  }
+
+  function doOpenGmailWeb() {
+    var spec = currentSpec();
+    copyToClipboard(spec.pitchText, "Email Body");
+    logEntry(spec, "Draft");
+    window.open(E.buildGmailWebUrl(els.hrEmail.value, spec.subject, spec.pitchText), "_blank", "noopener");
+    showToast("Opened Gmail Compose (text also copied). Attach PDF/DOCX if needed before Send.");
+  }
+
+  function doOpenGmailIos() {
+    var spec = currentSpec();
+    copyToClipboard(spec.pitchText, "Email Body");
+    logEntry(spec, "Draft");
+    window.location.href = E.buildGmailIosUrl(els.hrEmail.value, spec.subject, spec.pitchText);
+    setTimeout(function () {
+      window.location.href = E.buildMailtoUrl(els.hrEmail.value, spec.subject, spec.pitchText);
+    }, 900);
+  }
+
+  function doDownloadEml() {
+    renderAll();
+    var spec = currentSpec();
+    var docxBytes = E.generateDocxBytes(spec, {
+      includeSignature: state.includeSignature,
+      signatureDataUrl: state.signatureDataUrl
+    });
+    var emlBytes = E.generateEmlBytes(spec, docxBytes, els.hrEmail.value);
+    triggerDownloadBlob(emlBytes, "message/rfc822", spec.filenameBase + ".eml");
+    logEntry(spec, "Draft");
+    showToast("Downloaded .eml email draft with .docx already attached.");
+  }
+
+  function doCopyPitch() {
+    var spec = currentSpec();
+    copyToClipboard(spec.pitchText, "Portal Pitch");
+  }
+
+  document.getElementById("btnGmailWeb").addEventListener("click", doOpenGmailWeb);
+  document.getElementById("prevGmailBtn").addEventListener("click", doOpenGmailWeb);
+  document.getElementById("mobGmail").addEventListener("click", doOpenGmailWeb);
+  document.getElementById("btnGmailIos").addEventListener("click", doOpenGmailIos);
+  document.getElementById("btnShareDocx").addEventListener("click", doShareDocx);
+  document.getElementById("btnDownloadEml").addEventListener("click", doDownloadEml);
+
+  document.getElementById("btnSavePdf").addEventListener("click", doPrintPdf);
+  document.getElementById("prevPdfBtn").addEventListener("click", doPrintPdf);
+  document.getElementById("mobPdf").addEventListener("click", doPrintPdf);
+
+  document.getElementById("btnDownloadDocx").addEventListener("click", doDownloadDocx);
+  document.getElementById("prevDocxBtn").addEventListener("click", doDownloadDocx);
+  document.getElementById("mobDocx").addEventListener("click", doDownloadDocx);
+
+  document.getElementById("btnCopyPitch").addEventListener("click", doCopyPitch);
+  document.getElementById("mobCopy").addEventListener("click", doCopyPitch);
+
+  document.getElementById("btnLogApplied").addEventListener("click", function () {
+    var spec = currentSpec();
+    logEntry(spec, "Applied");
+    showToast("Logged " + spec.company + " as Applied (+7d follow-up set).");
+  });
+
+  document.getElementById("btnOpenDriveVault").addEventListener("click", function () {
+    var u = els.driveUrl.value.trim();
+    if (!u) {
+      showToast("Save your private Google Drive folder URL under Build > Optional Details first.");
+      return;
+    }
+    window.open(u, "_blank", "noopener");
+  });
+
+  document.getElementById("btnExportCsv").addEventListener("click", function () {
+    var hist = loadHistory();
+    if (!hist.length) { showToast("No entries to export."); return; }
+    triggerDownloadBlob(new TextEncoder().encode(E.formatTrackerCsv(hist)), "text/csv;charset=utf-8;", "apply_studio_tracker.csv");
+  });
+
+  document.getElementById("inpImportCsv").addEventListener("change", function (ev) {
+    var f = ev.target.files && ev.target.files[0];
+    if (!f) return;
+    var r = new FileReader();
+    r.onload = function () {
+      var parsed = E.parseTrackerCsv(String(r.result || ""));
+      var existing = loadHistory();
+      saveHistory(parsed.concat(existing));
+      renderHistory();
+      showToast("Imported " + parsed.length + " tracker row(s).");
+    };
+    r.readAsText(f);
+  });
+
+  renderAll();
+  renderHistory();
+  if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("./sw.js").catch(function () {});
+  });
+}
+})();
+  </script>
+</body>
+</html>
