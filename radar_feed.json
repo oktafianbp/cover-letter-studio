@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-03T06:52:23.122021+00:00",
+  "generatedAt": "2026-12-03T06:53:16.546478+00:00",
   "focus": "Electrical Engineering (Power, Smart Grid, Protection, Solar, PLC/SCADA, Instrumentation, Embedded/IoT, Telco, Biomedical + Industrial Software)",
-  "sourcesScanned": 17,
-  "totalMatchedBeforeCap": 125,
+  "sourcesScanned": 14,
+  "totalMatchedBeforeCap": 37,
   "dedupStats": {
-    "new_added": 0,
-    "duplicates_skipped": 125,
+    "new_added": 7,
+    "duplicates_skipped": 30,
     "retained_active": 108
   },
   "jobs": [
@@ -292,6 +292,26 @@
       "isIndonesia": true,
       "tags": [
         "data center"
+      ],
+      "firstSeen": "2026-12-03",
+      "lastSeen": "2026-12-03",
+      "isNew": true
+    },
+    {
+      "id": "linkedin_4487910271",
+      "title": "Calibration Engineer (Batam Manufacturing)",
+      "company": "Philips",
+      "ats": "LinkedIn ID",
+      "location": "Batam, Riau Islands, Indonesia",
+      "salary": "Competitive",
+      "url": "https://id.linkedin.com/jobs/view/calibration-engineer-batam-manufacturing-at-philips-4487910271",
+      "postedAt": "2026-12-03",
+      "matchScore": 95,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "AUTOMATION_PLC",
+      "isIndonesia": true,
+      "tags": [
+        "calibration"
       ],
       "firstSeen": "2026-12-03",
       "lastSeen": "2026-12-03",
@@ -1238,6 +1258,28 @@
       "isNew": true
     },
     {
+      "id": "linkedin_4496989556",
+      "title": "Electrical Maintenance Engineer",
+      "company": "PT. Jiangyi Mold Technology Indonesia",
+      "ats": "LinkedIn ID",
+      "location": "Kecamatan Brebes, Central Java, Indonesia",
+      "salary": "Competitive",
+      "url": "https://id.linkedin.com/jobs/view/electrical-maintenance-engineer-at-pt-jiangyi-mold-technology-indonesia-4496989556",
+      "postedAt": "2026-12-03",
+      "matchScore": 92,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "AUTOMATION_PLC",
+      "isIndonesia": true,
+      "tags": [
+        "electrical",
+        "electrical maintenance",
+        "maintenance engineer"
+      ],
+      "firstSeen": "2026-12-03",
+      "lastSeen": "2026-12-03",
+      "isNew": true
+    },
+    {
       "id": "id_job-5a8ca38a",
       "title": "Junior Technician Automation",
       "company": "PT. HITO GLOBAL SINERGI",
@@ -1882,6 +1924,86 @@
       "isNew": true
     },
     {
+      "id": "linkedin_4496270951",
+      "title": "Electrical Engineer",
+      "company": "PT Indexim Coalindo",
+      "ats": "LinkedIn ID",
+      "location": "East Kutai Regency, East Kalimantan, Indonesia",
+      "salary": "Competitive",
+      "url": "https://id.linkedin.com/jobs/view/electrical-engineer-at-pt-indexim-coalindo-4496270951",
+      "postedAt": "2026-12-03",
+      "matchScore": 89,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "POWER_ENERGY",
+      "isIndonesia": true,
+      "tags": [
+        "electrical"
+      ],
+      "firstSeen": "2026-12-03",
+      "lastSeen": "2026-12-03",
+      "isNew": true
+    },
+    {
+      "id": "linkedin_4497114154",
+      "title": "Electrical Engineer",
+      "company": "PT Sinergi Teknologi Solusindo",
+      "ats": "LinkedIn ID",
+      "location": "Jakarta, Indonesia",
+      "salary": "Competitive",
+      "url": "https://id.linkedin.com/jobs/view/electrical-engineer-at-pt-sinergi-teknologi-solusindo-4497114154",
+      "postedAt": "2026-12-03",
+      "matchScore": 89,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "POWER_ENERGY",
+      "isIndonesia": true,
+      "tags": [
+        "electrical"
+      ],
+      "firstSeen": "2026-12-03",
+      "lastSeen": "2026-12-03",
+      "isNew": true
+    },
+    {
+      "id": "linkedin_4495381815",
+      "title": "QA Automation Playwright (Surabaya)",
+      "company": "PT Sentra Vidya Utama (SEVIMA)",
+      "ats": "LinkedIn ID",
+      "location": "Surabaya, East Java, Indonesia",
+      "salary": "Competitive",
+      "url": "https://id.linkedin.com/jobs/view/qa-automation-playwright-surabaya-at-pt-sentra-vidya-utama-sevima-4495381815",
+      "postedAt": "2026-12-03",
+      "matchScore": 89,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "AUTOMATION_PLC",
+      "isIndonesia": true,
+      "tags": [
+        "automation"
+      ],
+      "firstSeen": "2026-12-03",
+      "lastSeen": "2026-12-03",
+      "isNew": true
+    },
+    {
+      "id": "linkedin_4497827842",
+      "title": "QA Engineer Performance & Automation",
+      "company": "PT. Akhdani Reka Solusi",
+      "ats": "LinkedIn ID",
+      "location": "Jakarta, Jakarta, Indonesia",
+      "salary": "Competitive",
+      "url": "https://id.linkedin.com/jobs/view/qa-engineer-performance-automation-at-pt-akhdani-reka-solusi-4497827842",
+      "postedAt": "2026-12-03",
+      "matchScore": 89,
+      "recommendedTrack": "TRACK_B",
+      "pillar": "AUTOMATION_PLC",
+      "isIndonesia": true,
+      "tags": [
+        "automation"
+      ],
+      "firstSeen": "2026-12-03",
+      "lastSeen": "2026-12-03",
+      "isNew": true
+    },
+    {
       "id": "linkedin_4476647613",
       "title": "Application Engineer",
       "company": "Johnson Controls",
@@ -1901,6 +2023,26 @@
       "lastSeen": "2026-12-03",
       "isNew": true,
       "altUrls": "https://id.linkedin.com/jobs/view/application-engineer-at-johnson-controls-4441076717"
+    },
+    {
+      "id": "linkedin_4496684921",
+      "title": "Test Engineer",
+      "company": "Flex",
+      "ats": "LinkedIn ID",
+      "location": "Batam, Riau Islands, Indonesia",
+      "salary": "Competitive",
+      "url": "https://id.linkedin.com/jobs/view/test-engineer-at-flex-4496684921",
+      "postedAt": "2026-12-03",
+      "matchScore": 80,
+      "recommendedTrack": "MASTER",
+      "pillar": "HYBRID_GRADUATE",
+      "isIndonesia": true,
+      "tags": [
+        "test engineer"
+      ],
+      "firstSeen": "2026-12-03",
+      "lastSeen": "2026-12-03",
+      "isNew": true
     },
     {
       "id": "gh_canonical_8379825",
