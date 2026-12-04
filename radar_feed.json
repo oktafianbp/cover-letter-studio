@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-04T06:41:46.451756+00:00",
+  "generatedAt": "2026-12-04T20:38:31.733826+00:00",
   "focus": "Global Electrical, Power, PLC/SCADA & IIoT Engineering (Indonesia Priority #1 + APAC/GCC/EU/AU/Remote + English/TOEFL 590)",
   "sourcesScanned": 17,
-  "totalMatchedBeforeCap": 68,
+  "totalMatchedBeforeCap": 31,
   "dedupStats": {
-    "new_added": 13,
-    "duplicates_skipped": 55,
+    "new_added": 9,
+    "duplicates_skipped": 22,
     "retained_active": 120
   },
   "jobs": [
@@ -2020,7 +2020,7 @@
         "it-ot"
       ],
       "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-03",
+      "lastSeen": "2026-12-04",
       "isNew": false
     },
     {
@@ -2206,6 +2206,195 @@
       "isNew": true
     },
     {
+      "id": "gh_canonical_8002334",
+      "title": "Alliances & Channels Leader",
+      "company": "Canonical",
+      "ats": "Greenhouse",
+      "location": "Home Based - Americas; Home based - EMEA; Home based - Worldwide",
+      "salary": "Competitive",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/8002334",
+      "postedAt": "2026-08-05",
+      "matchScore": 72,
+      "recommendedTrack": "TRACK_B",
+      "pillar": "HYBRID_EE_SOFTWARE",
+      "isIndonesia": false,
+      "tags": [
+        "hybrid_ee_software",
+        "canonical"
+      ],
+      "firstSeen": "2026-12-04",
+      "lastSeen": "2026-12-04",
+      "isNew": true
+    },
+    {
+      "id": "gh_canonical_5660661",
+      "title": "Open Source Networking Software Engineer - ToR Switch / SmartNIC / DPU",
+      "company": "Canonical",
+      "ats": "Greenhouse",
+      "location": "Home Based - Americas; Home Based - APAC; Office Based - Beijing, China; Office Based - Taipei, Taiwan",
+      "salary": "Competitive",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/5660661",
+      "postedAt": "2026-08-05",
+      "matchScore": 72,
+      "recommendedTrack": "TRACK_B",
+      "pillar": "HYBRID_EE_SOFTWARE",
+      "isIndonesia": false,
+      "tags": [
+        "hybrid_ee_software",
+        "canonical"
+      ],
+      "firstSeen": "2026-12-04",
+      "lastSeen": "2026-12-04",
+      "isNew": true
+    },
+    {
+      "id": "gh_canonical_6222476",
+      "title": "Software Engineer - Python - Container Images",
+      "company": "Canonical",
+      "ats": "Greenhouse",
+      "location": "Home Based - Americas; Home Based - APAC; Home based - EMEA",
+      "salary": "Competitive",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/6222476",
+      "postedAt": "2026-08-25",
+      "matchScore": 72,
+      "recommendedTrack": "TRACK_B",
+      "pillar": "HYBRID_EE_SOFTWARE",
+      "isIndonesia": false,
+      "tags": [
+        "hybrid_ee_software",
+        "canonical"
+      ],
+      "firstSeen": "2026-12-04",
+      "lastSeen": "2026-12-04",
+      "isNew": true
+    },
+    {
+      "id": "gh_canonical_8130859",
+      "title": "Software Engineer - Secure Container Images",
+      "company": "Canonical",
+      "ats": "Greenhouse",
+      "location": "Home Based - Americas; Home Based - APAC; Home based - EMEA",
+      "salary": "Competitive",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/8130859",
+      "postedAt": "2026-08-25",
+      "matchScore": 72,
+      "recommendedTrack": "TRACK_B",
+      "pillar": "HYBRID_EE_SOFTWARE",
+      "isIndonesia": false,
+      "tags": [
+        "hybrid_ee_software",
+        "canonical"
+      ],
+      "firstSeen": "2026-12-04",
+      "lastSeen": "2026-12-04",
+      "isNew": true
+    },
+    {
+      "id": "gh_canonical_3290946",
+      "title": "Software Engineer - Solutions Engineering",
+      "company": "Canonical",
+      "ats": "Greenhouse",
+      "location": "Home based - Worldwide",
+      "salary": "Competitive",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/3290946",
+      "postedAt": "2026-11-11",
+      "matchScore": 72,
+      "recommendedTrack": "TRACK_B",
+      "pillar": "HYBRID_EE_SOFTWARE",
+      "isIndonesia": false,
+      "tags": [
+        "hybrid_ee_software",
+        "canonical"
+      ],
+      "firstSeen": "2026-12-04",
+      "lastSeen": "2026-12-04",
+      "isNew": true
+    },
+    {
+      "id": "gh_canonical_3326693",
+      "title": "Software Engineer, Sustaining Engineering",
+      "company": "Canonical",
+      "ats": "Greenhouse",
+      "location": "Home based - Worldwide",
+      "salary": "Competitive",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/3326693",
+      "postedAt": "2026-08-05",
+      "matchScore": 72,
+      "recommendedTrack": "TRACK_B",
+      "pillar": "HYBRID_EE_SOFTWARE",
+      "isIndonesia": false,
+      "tags": [
+        "hybrid_ee_software",
+        "canonical"
+      ],
+      "firstSeen": "2026-12-04",
+      "lastSeen": "2026-12-04",
+      "isNew": true
+    },
+    {
+      "id": "gh_canonical_6707824",
+      "title": "Ubuntu Software Engineer",
+      "company": "Canonical",
+      "ats": "Greenhouse",
+      "location": "Home based - Worldwide",
+      "salary": "Competitive",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/6707824",
+      "postedAt": "2026-08-05",
+      "matchScore": 72,
+      "recommendedTrack": "TRACK_B",
+      "pillar": "HYBRID_EE_SOFTWARE",
+      "isIndonesia": false,
+      "tags": [
+        "hybrid_ee_software",
+        "canonical"
+      ],
+      "firstSeen": "2026-12-04",
+      "lastSeen": "2026-12-04",
+      "isNew": true
+    },
+    {
+      "id": "rem_2091165",
+      "title": "Full-Stack Developer",
+      "company": "Fluence International, Inc.",
+      "ats": "Remotive",
+      "location": "Worldwide",
+      "salary": "$3.5k–$5k/month",
+      "url": "https://remotive.com/remote-jobs/software-development/full-stack-developer-2091165",
+      "postedAt": "2026-11-29",
+      "matchScore": 72,
+      "recommendedTrack": "TRACK_B",
+      "pillar": "HYBRID_EE_SOFTWARE",
+      "isIndonesia": false,
+      "tags": [
+        "hybrid_ee_software",
+        "automation"
+      ],
+      "firstSeen": "2026-12-04",
+      "lastSeen": "2026-12-04",
+      "isNew": true
+    },
+    {
+      "id": "gh_gitlab_8688078002",
+      "title": "Intermediate Software Engineer, Security Factory: Vulnerability Management",
+      "company": "GitLab",
+      "ats": "Greenhouse",
+      "location": "Remote, Israel; Remote, United Kingdom",
+      "salary": "Competitive",
+      "url": "https://job-boards.greenhouse.io/gitlab/jobs/8688078002",
+      "postedAt": "2026-12-01",
+      "matchScore": 68,
+      "recommendedTrack": "TRACK_B",
+      "pillar": "HYBRID_EE_SOFTWARE",
+      "isIndonesia": false,
+      "tags": [
+        "hybrid_ee_software",
+        "factory"
+      ],
+      "firstSeen": "2026-12-04",
+      "lastSeen": "2026-12-04",
+      "isNew": true
+    },
+    {
       "id": "gh_canonical_3748266",
       "title": "Telco Cloud Field Engineer",
       "company": "Canonical",
@@ -2341,195 +2530,6 @@
       "isIndonesia": false,
       "tags": [
         "maintenance engineer"
-      ],
-      "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-04",
-      "isNew": false
-    },
-    {
-      "id": "linkedin_4495802643",
-      "title": "Engineer in Training (EIT) – Industrial Automation",
-      "company": "Rockwell Automation",
-      "ats": "LinkedIn APAC (Singapore)",
-      "location": "Singapore, Singapore",
-      "salary": "Competitive",
-      "url": "https://sg.linkedin.com/jobs/view/engineer-in-training-eit-%E2%80%93-industrial-automation-at-rockwell-automation-4495802643",
-      "postedAt": "2026-12-03",
-      "matchScore": 76,
-      "recommendedTrack": "TRACK_A",
-      "pillar": "AUTOMATION_PLC",
-      "isIndonesia": false,
-      "tags": [
-        "automation"
-      ],
-      "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-03",
-      "isNew": false
-    },
-    {
-      "id": "gh_canonical_8379825",
-      "title": "Graduate Software Engineer, Open Source and Linux, Canonical Ubuntu",
-      "company": "Canonical",
-      "ats": "Greenhouse",
-      "location": "Home based - Worldwide",
-      "salary": "Competitive",
-      "url": "https://job-boards.greenhouse.io/canonical/jobs/8379825",
-      "postedAt": "2026-11-16",
-      "matchScore": 75,
-      "recommendedTrack": "TRACK_B",
-      "pillar": "HYBRID_EE_SOFTWARE",
-      "isIndonesia": false,
-      "tags": [
-        "hybrid_ee_software",
-        "linux",
-        "canonical"
-      ],
-      "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-04",
-      "isNew": false
-    },
-    {
-      "id": "gh_canonical_6707669",
-      "title": "Junior Ubuntu Software Engineer",
-      "company": "Canonical",
-      "ats": "Greenhouse",
-      "location": "Home based - Worldwide",
-      "salary": "Competitive",
-      "url": "https://job-boards.greenhouse.io/canonical/jobs/6707669",
-      "postedAt": "2026-08-05",
-      "matchScore": 75,
-      "recommendedTrack": "TRACK_B",
-      "pillar": "HYBRID_EE_SOFTWARE",
-      "isIndonesia": false,
-      "tags": [
-        "hybrid_ee_software",
-        "canonical"
-      ],
-      "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-04",
-      "isNew": false
-    },
-    {
-      "id": "gh_canonical_5146709",
-      "title": "Golang Engineer",
-      "company": "Canonical",
-      "ats": "Greenhouse",
-      "location": "Home based - Worldwide",
-      "salary": "Competitive",
-      "url": "https://job-boards.greenhouse.io/canonical/jobs/5146709",
-      "postedAt": "2026-08-05",
-      "matchScore": 72,
-      "recommendedTrack": "TRACK_B",
-      "pillar": "HYBRID_EE_SOFTWARE",
-      "isIndonesia": false,
-      "tags": [
-        "hybrid_ee_software",
-        "canonical"
-      ],
-      "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-04",
-      "isNew": false
-    },
-    {
-      "id": "gh_canonical_5703396",
-      "title": "Python and Kubernetes Software Engineer - Data, Workflows, AI/ML & Analytics",
-      "company": "Canonical",
-      "ats": "Greenhouse",
-      "location": "Home based - Worldwide",
-      "salary": "Competitive",
-      "url": "https://job-boards.greenhouse.io/canonical/jobs/5703396",
-      "postedAt": "2026-08-05",
-      "matchScore": 72,
-      "recommendedTrack": "TRACK_B",
-      "pillar": "HYBRID_EE_SOFTWARE",
-      "isIndonesia": false,
-      "tags": [
-        "hybrid_ee_software",
-        "canonical"
-      ],
-      "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-04",
-      "isNew": false
-    },
-    {
-      "id": "gh_canonical_5146620",
-      "title": "Security Software Engineer",
-      "company": "Canonical",
-      "ats": "Greenhouse",
-      "location": "Home based - Worldwide",
-      "salary": "Competitive",
-      "url": "https://job-boards.greenhouse.io/canonical/jobs/5146620",
-      "postedAt": "2026-08-05",
-      "matchScore": 72,
-      "recommendedTrack": "TRACK_B",
-      "pillar": "HYBRID_EE_SOFTWARE",
-      "isIndonesia": false,
-      "tags": [
-        "hybrid_ee_software",
-        "canonical"
-      ],
-      "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-04",
-      "isNew": false
-    },
-    {
-      "id": "gh_canonical_3062022",
-      "title": "Software Engineer, Cloud - Sustaining Engineering",
-      "company": "Canonical",
-      "ats": "Greenhouse",
-      "location": "Home based - Worldwide",
-      "salary": "Competitive",
-      "url": "https://job-boards.greenhouse.io/canonical/jobs/3062022",
-      "postedAt": "2026-08-05",
-      "matchScore": 72,
-      "recommendedTrack": "TRACK_B",
-      "pillar": "HYBRID_EE_SOFTWARE",
-      "isIndonesia": false,
-      "tags": [
-        "hybrid_ee_software",
-        "canonical"
-      ],
-      "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-04",
-      "isNew": false
-    },
-    {
-      "id": "gh_canonical_6635671",
-      "title": "Software Engineer - L3 Support",
-      "company": "Canonical",
-      "ats": "Greenhouse",
-      "location": "Home based - Worldwide",
-      "salary": "Competitive",
-      "url": "https://job-boards.greenhouse.io/canonical/jobs/6635671",
-      "postedAt": "2026-08-05",
-      "matchScore": 72,
-      "recommendedTrack": "TRACK_B",
-      "pillar": "HYBRID_EE_SOFTWARE",
-      "isIndonesia": false,
-      "tags": [
-        "hybrid_ee_software",
-        "canonical"
-      ],
-      "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-04",
-      "isNew": false
-    },
-    {
-      "id": "gh_canonical_3752633",
-      "title": "Software Engineer - Python and K8s",
-      "company": "Canonical",
-      "ats": "Greenhouse",
-      "location": "Home based - Worldwide",
-      "salary": "Competitive",
-      "url": "https://job-boards.greenhouse.io/canonical/jobs/3752633",
-      "postedAt": "2026-08-05",
-      "matchScore": 72,
-      "recommendedTrack": "TRACK_B",
-      "pillar": "HYBRID_EE_SOFTWARE",
-      "isIndonesia": false,
-      "tags": [
-        "hybrid_ee_software",
-        "canonical"
       ],
       "firstSeen": "2026-12-03",
       "lastSeen": "2026-12-04",
