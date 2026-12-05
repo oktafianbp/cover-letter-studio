@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-05T07:13:50.754710+00:00",
+  "generatedAt": "2026-12-05T20:15:28.079760+00:00",
   "focus": "Global Electrical, Power, PLC/SCADA & IIoT Engineering (Indonesia Priority #1 + APAC/GCC/EU/AU/Remote + English/TOEFL 590)",
   "sourcesScanned": 17,
-  "totalMatchedBeforeCap": 74,
+  "totalMatchedBeforeCap": 41,
   "dedupStats": {
-    "new_added": 32,
-    "duplicates_skipped": 42,
+    "new_added": 23,
+    "duplicates_skipped": 18,
     "retained_active": 120
   },
   "jobs": [
@@ -73,6 +73,26 @@
       "isNew": true
     },
     {
+      "id": "linkedin_4498512804",
+      "title": "PLC Technician",
+      "company": "BYD Indonesia",
+      "ats": "LinkedIn ID",
+      "location": "Desa Subang, West Java, Indonesia",
+      "salary": "Competitive",
+      "url": "https://id.linkedin.com/jobs/view/plc-technician-at-byd-indonesia-4498512804",
+      "postedAt": "2026-12-05",
+      "matchScore": 89,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "AUTOMATION_PLC",
+      "isIndonesia": true,
+      "tags": [
+        "plc"
+      ],
+      "firstSeen": "2026-12-05",
+      "lastSeen": "2026-12-05",
+      "isNew": true
+    },
+    {
       "id": "linkedin_4480060809",
       "title": "Project Engineer",
       "company": "PepsiCo",
@@ -87,6 +107,26 @@
       "isIndonesia": true,
       "tags": [
         "project engineer"
+      ],
+      "firstSeen": "2026-12-05",
+      "lastSeen": "2026-12-05",
+      "isNew": true
+    },
+    {
+      "id": "linkedin_4497716849",
+      "title": "Onsite Engineer",
+      "company": "PT CORRA SISTEM INTEGRASI",
+      "ats": "LinkedIn ID",
+      "location": "Denpasar, Bali, Indonesia",
+      "salary": "Competitive",
+      "url": "https://id.linkedin.com/jobs/view/onsite-engineer-at-pt-corra-sistem-integrasi-4497716849",
+      "postedAt": "2026-12-05",
+      "matchScore": 80,
+      "recommendedTrack": "MASTER",
+      "pillar": "HYBRID_GRADUATE",
+      "isIndonesia": true,
+      "tags": [
+        "site engineer"
       ],
       "firstSeen": "2026-12-05",
       "lastSeen": "2026-12-05",
@@ -638,7 +678,7 @@
         "devsecops"
       ],
       "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-04",
+      "lastSeen": "2026-12-05",
       "isNew": false
     },
     {
@@ -2163,7 +2203,7 @@
         "field engineer"
       ],
       "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-04",
+      "lastSeen": "2026-12-05",
       "isNew": false
     },
     {
@@ -2289,6 +2329,27 @@
       "isNew": true
     },
     {
+      "id": "gh_canonical_3748266",
+      "title": "Telco Cloud Field Engineer",
+      "company": "Canonical",
+      "ats": "Greenhouse",
+      "location": "Home Based - Americas; Home Based - APAC; Home based - EMEA",
+      "salary": "Competitive",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/3748266",
+      "postedAt": "2026-11-11",
+      "matchScore": 78,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "AUTOMATION_PLC",
+      "isIndonesia": false,
+      "tags": [
+        "field engineer",
+        "telco"
+      ],
+      "firstSeen": "2026-12-05",
+      "lastSeen": "2026-12-05",
+      "isNew": true
+    },
+    {
       "id": "linkedin_4471848724",
       "title": "Field Service Engr II",
       "company": "Honeywell Technologies",
@@ -2329,6 +2390,126 @@
       "isNew": true
     },
     {
+      "id": "gh_canonical_3433732",
+      "title": "Alliances Field Engineer",
+      "company": "Canonical",
+      "ats": "Greenhouse",
+      "location": "Home based - Worldwide",
+      "salary": "Competitive",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/3433732",
+      "postedAt": "2026-08-05",
+      "matchScore": 76,
+      "recommendedTrack": "TRACK_B",
+      "pillar": "AUTOMATION_PLC",
+      "isIndonesia": false,
+      "tags": [
+        "field engineer"
+      ],
+      "firstSeen": "2026-12-05",
+      "lastSeen": "2026-12-05",
+      "isNew": true
+    },
+    {
+      "id": "gh_canonical_6132532",
+      "title": "Cloud Field Engineer",
+      "company": "Canonical",
+      "ats": "Greenhouse",
+      "location": "Home based - Worldwide",
+      "salary": "Competitive",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/6132532",
+      "postedAt": "2026-08-05",
+      "matchScore": 76,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "AUTOMATION_PLC",
+      "isIndonesia": false,
+      "tags": [
+        "field engineer"
+      ],
+      "firstSeen": "2026-12-05",
+      "lastSeen": "2026-12-05",
+      "isNew": true
+    },
+    {
+      "id": "gh_canonical_5823852",
+      "title": "Embedded Devices Software Solution Sales - All Roles",
+      "company": "Canonical",
+      "ats": "Greenhouse",
+      "location": "Home based - Worldwide",
+      "salary": "Competitive",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/5823852",
+      "postedAt": "2026-08-05",
+      "matchScore": 76,
+      "recommendedTrack": "TRACK_B",
+      "pillar": "EMBEDDED_TELCO_BIO",
+      "isIndonesia": false,
+      "tags": [
+        "embedded"
+      ],
+      "firstSeen": "2026-12-05",
+      "lastSeen": "2026-12-05",
+      "isNew": true
+    },
+    {
+      "id": "gh_canonical_6783943",
+      "title": "MLOps Field Engineer",
+      "company": "Canonical",
+      "ats": "Greenhouse",
+      "location": "Home based - Worldwide",
+      "salary": "Competitive",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/6783943",
+      "postedAt": "2026-08-05",
+      "matchScore": 76,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "AUTOMATION_PLC",
+      "isIndonesia": false,
+      "tags": [
+        "field engineer"
+      ],
+      "firstSeen": "2026-12-05",
+      "lastSeen": "2026-12-05",
+      "isNew": true
+    },
+    {
+      "id": "gh_canonical_4468036",
+      "title": "Site Reliability Engineer",
+      "company": "Canonical",
+      "ats": "Greenhouse",
+      "location": "Home based - Worldwide",
+      "salary": "Competitive",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/4468036",
+      "postedAt": "2026-08-05",
+      "matchScore": 76,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "AUTOMATION_PLC",
+      "isIndonesia": false,
+      "tags": [
+        "reliability engineer"
+      ],
+      "firstSeen": "2026-12-05",
+      "lastSeen": "2026-12-05",
+      "isNew": true
+    },
+    {
+      "id": "gh_canonical_6635681",
+      "title": "Software Maintenance Engineer",
+      "company": "Canonical",
+      "ats": "Greenhouse",
+      "location": "Home based - Worldwide",
+      "salary": "Competitive",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/6635681",
+      "postedAt": "2026-08-05",
+      "matchScore": 76,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "AUTOMATION_PLC",
+      "isIndonesia": false,
+      "tags": [
+        "maintenance engineer"
+      ],
+      "firstSeen": "2026-12-05",
+      "lastSeen": "2026-12-05",
+      "isNew": true
+    },
+    {
       "id": "gh_canonical_8379825",
       "title": "Graduate Software Engineer, Open Source and Linux, Canonical Ubuntu",
       "company": "Canonical",
@@ -2344,197 +2525,6 @@
       "tags": [
         "hybrid_ee_software",
         "linux",
-        "canonical"
-      ],
-      "firstSeen": "2026-12-05",
-      "lastSeen": "2026-12-05",
-      "isNew": true
-    },
-    {
-      "id": "gh_canonical_6707669",
-      "title": "Junior Ubuntu Software Engineer",
-      "company": "Canonical",
-      "ats": "Greenhouse",
-      "location": "Home based - Worldwide",
-      "salary": "Competitive",
-      "url": "https://job-boards.greenhouse.io/canonical/jobs/6707669",
-      "postedAt": "2026-08-05",
-      "matchScore": 75,
-      "recommendedTrack": "TRACK_B",
-      "pillar": "HYBRID_EE_SOFTWARE",
-      "isIndonesia": false,
-      "tags": [
-        "hybrid_ee_software",
-        "canonical"
-      ],
-      "firstSeen": "2026-12-05",
-      "lastSeen": "2026-12-05",
-      "isNew": true
-    },
-    {
-      "id": "linkedin_4498153762",
-      "title": "Substation Automation Engineer - Electromechanical",
-      "company": "Whizz HR",
-      "ats": "LinkedIn Global (UAE/GCC)",
-      "location": "Dubai, Dubai, United Arab Emirates",
-      "salary": "Competitive",
-      "url": "https://ae.linkedin.com/jobs/view/substation-automation-engineer-electromechanical-at-whizz-hr-4498153762",
-      "postedAt": "2026-12-05",
-      "matchScore": 74,
-      "recommendedTrack": "TRACK_A",
-      "pillar": "AUTOMATION_PLC",
-      "isIndonesia": false,
-      "tags": [
-        "substation",
-        "automation",
-        "electromechanical"
-      ],
-      "firstSeen": "2026-12-05",
-      "lastSeen": "2026-12-05",
-      "isNew": true
-    },
-    {
-      "id": "linkedin_4495152056",
-      "title": "Project Engineer, PLC/SCADA Systems (SCDS/EN)",
-      "company": "ST Engineering",
-      "ats": "LinkedIn APAC (Singapore)",
-      "location": "Singapore, Singapore",
-      "salary": "Competitive",
-      "url": "https://sg.linkedin.com/jobs/view/project-engineer-plc-scada-systems-scds-en-at-st-engineering-4495152056",
-      "postedAt": "2026-12-05",
-      "matchScore": 72,
-      "recommendedTrack": "TRACK_A",
-      "pillar": "AUTOMATION_PLC",
-      "isIndonesia": false,
-      "tags": [
-        "plc",
-        "scada",
-        "project engineer"
-      ],
-      "firstSeen": "2026-12-05",
-      "lastSeen": "2026-12-05",
-      "isNew": true
-    },
-    {
-      "id": "linkedin_4495900546",
-      "title": "LCS/SCADA Engineer - 1 year contract(renewable)",
-      "company": "Sekuro Asia - An Insight Company",
-      "ats": "LinkedIn APAC (Singapore)",
-      "location": "Singapore, Singapore",
-      "salary": "Competitive",
-      "url": "https://sg.linkedin.com/jobs/view/lcs-scada-engineer-1-year-contract-renewable-at-sekuro-asia-an-insight-company-4495900546",
-      "postedAt": "2026-12-05",
-      "matchScore": 72,
-      "recommendedTrack": "TRACK_A",
-      "pillar": "POWER_ENERGY",
-      "isIndonesia": false,
-      "tags": [
-        "renewable",
-        "scada"
-      ],
-      "firstSeen": "2026-12-05",
-      "lastSeen": "2026-12-05",
-      "isNew": true
-    },
-    {
-      "id": "linkedin_4495132368",
-      "title": "Electrical and Control Engineer",
-      "company": "SPIE Power Services",
-      "ats": "LinkedIn Global (Australia)",
-      "location": "Collie, Western Australia, Australia",
-      "salary": "Competitive",
-      "url": "https://au.linkedin.com/jobs/view/electrical-and-control-engineer-at-spie-power-services-4495132368",
-      "postedAt": "2026-12-05",
-      "matchScore": 72,
-      "recommendedTrack": "TRACK_A",
-      "pillar": "POWER_ENERGY",
-      "isIndonesia": false,
-      "tags": [
-        "electrical",
-        "control engineer"
-      ],
-      "firstSeen": "2026-12-05",
-      "lastSeen": "2026-12-05",
-      "isNew": true
-    },
-    {
-      "id": "linkedin_4495687018",
-      "title": "Electrical Control Systems Technician - Flexible VIC location",
-      "company": "GrainCorp",
-      "ats": "LinkedIn Global (Australia)",
-      "location": "West Footscray, Victoria, Australia",
-      "salary": "Competitive",
-      "url": "https://au.linkedin.com/jobs/view/electrical-control-systems-technician-flexible-vic-location-at-graincorp-4495687018",
-      "postedAt": "2026-12-05",
-      "matchScore": 72,
-      "recommendedTrack": "TRACK_A",
-      "pillar": "POWER_ENERGY",
-      "isIndonesia": false,
-      "tags": [
-        "electrical",
-        "control system"
-      ],
-      "firstSeen": "2026-12-05",
-      "lastSeen": "2026-12-05",
-      "isNew": true
-    },
-    {
-      "id": "gh_canonical_5146709",
-      "title": "Golang Engineer",
-      "company": "Canonical",
-      "ats": "Greenhouse",
-      "location": "Home based - Worldwide",
-      "salary": "Competitive",
-      "url": "https://job-boards.greenhouse.io/canonical/jobs/5146709",
-      "postedAt": "2026-08-05",
-      "matchScore": 72,
-      "recommendedTrack": "TRACK_B",
-      "pillar": "HYBRID_EE_SOFTWARE",
-      "isIndonesia": false,
-      "tags": [
-        "hybrid_ee_software",
-        "canonical"
-      ],
-      "firstSeen": "2026-12-05",
-      "lastSeen": "2026-12-05",
-      "isNew": true
-    },
-    {
-      "id": "gh_canonical_5703396",
-      "title": "Python and Kubernetes Software Engineer - Data, Workflows, AI/ML & Analytics",
-      "company": "Canonical",
-      "ats": "Greenhouse",
-      "location": "Home based - Worldwide",
-      "salary": "Competitive",
-      "url": "https://job-boards.greenhouse.io/canonical/jobs/5703396",
-      "postedAt": "2026-08-05",
-      "matchScore": 72,
-      "recommendedTrack": "TRACK_B",
-      "pillar": "HYBRID_EE_SOFTWARE",
-      "isIndonesia": false,
-      "tags": [
-        "hybrid_ee_software",
-        "canonical"
-      ],
-      "firstSeen": "2026-12-05",
-      "lastSeen": "2026-12-05",
-      "isNew": true
-    },
-    {
-      "id": "gh_canonical_5146620",
-      "title": "Security Software Engineer",
-      "company": "Canonical",
-      "ats": "Greenhouse",
-      "location": "Home based - Worldwide",
-      "salary": "Competitive",
-      "url": "https://job-boards.greenhouse.io/canonical/jobs/5146620",
-      "postedAt": "2026-08-05",
-      "matchScore": 72,
-      "recommendedTrack": "TRACK_B",
-      "pillar": "HYBRID_EE_SOFTWARE",
-      "isIndonesia": false,
-      "tags": [
-        "hybrid_ee_software",
         "canonical"
       ],
       "firstSeen": "2026-12-05",
