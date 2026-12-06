@@ -1449,6 +1449,10 @@ details > summary {
               <div class="btn-row">
                 <button type="button" id="analyzeJdBtn" class="btn btn-primary" style="flex:1">Analyze &amp; Auto-Tailor</button>
                 <button type="button" id="pasteClipboardJdBtn" class="btn btn-soft">Tempel Clipboard</button>
+                <label class="btn btn-soft btn-sm" style="cursor:pointer" title="Import keyword_gaps.json dari Colab NB #8">
+                  Import keyword_gaps.json
+                  <input type="file" id="importKeywordGapsInput" accept="application/json,.json" style="display:none" />
+                </label>
               </div>
               <div id="jdAnalysisResult" class="alert alert-ok hidden" style="margin-top:10px"></div>
               <div id="kwGapMount" class="kw-gap-box hidden"></div>
@@ -1734,6 +1738,22 @@ details > summary {
             <h2 class="card-title">Interview Brief &amp; Design-Defense STAR (EN + ID)</h2>
           </div>
           <div id="starPrepMount"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">7 Reproducible Google Colab Verification Labs</h2>
+          </div>
+          <p class="card-desc">Bukti komputasi terverifikasi untuk lampiran lamaran Power Grid, Motor SCADA, Edge ML, Risk Monte Carlo, Forest Fire, PLC, &amp; DTCG APCA:</p>
+          <div class="btn-row" style="flex-wrap:wrap">
+            <a class="btn btn-soft btn-sm" href="https://colab.research.google.com/github/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/blob/main/notebooks/01_ieee1366_pdkb_and_pvlib_solar_lcoe.ipynb" target="_blank" rel="noopener noreferrer">01: 20 kV PDKB &amp; Solar LCOE</a>
+            <a class="btn btn-soft btn-sm" href="https://colab.research.google.com/github/oktafianbp/industrial-3phase-motor-protection-scada/blob/main/notebooks/02_iec60947_motor_inrush_and_ct_coordination.ipynb" target="_blank" rel="noopener noreferrer">02: Motor CT &amp; PT100</a>
+            <a class="btn btn-soft btn-sm" href="https://colab.research.google.com/github/oktafianbp/solar-iot-paddy-field-telemetry/blob/main/notebooks/03_edge_ml_naive_bayes_vs_emlearn_tinyml.ipynb" target="_blank" rel="noopener noreferrer">03: TinyML Edge Bayes</a>
+            <a class="btn btn-soft btn-sm" href="https://colab.research.google.com/github/oktafianbp/enterprise-manufacturing-cost-governance/blob/main/notebooks/04_big4_cost_risk_montecarlo_and_sha256_audit.ipynb" target="_blank" rel="noopener noreferrer">04: Cost VaR &amp; SHA-256</a>
+            <a class="btn btn-soft btn-sm" href="https://colab.research.google.com/github/oktafianbp/esp32-forest-fire-early-warning/blob/main/notebooks/05_multisensor_fire_fusion_roc_optimizer.ipynb" target="_blank" rel="noopener noreferrer">05: Fire Fusion ROC</a>
+            <a class="btn btn-soft btn-sm" href="https://colab.research.google.com/github/oktafianbp/siemens-s7-1200-plc-automation-suite/blob/main/notebooks/06_iec61131_plc_scan_cycle_and_safety_interlocks.ipynb" target="_blank" rel="noopener noreferrer">06: S7-1200 Scan Cycle</a>
+            <a class="btn btn-soft btn-sm" href="https://colab.research.google.com/github/oktafianbp/cover-letter-studio/blob/main/notebooks/07_oklch_apca_tokens_and_security_lab.ipynb" target="_blank" rel="noopener noreferrer">07: OKLCH &amp; APCA Security</a>
+          </div>
         </div>
       </section>
 
@@ -6144,6 +6164,29 @@ window.STUDIO_CONFIG = {"mode": "pwa", "embeddedSignatureDataUrl": "", "embedded
           saveAndRefresh();
           showToast('Backup JSON dipulihkan');
         }).catch(function () { showToast('File Backup JSON tidak valid'); });
+      });
+    }
+    if ($('importKeywordGapsInput')) {
+      $('importKeywordGapsInput').addEventListener('change', function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        file.text().then(function (txt) {
+          var payload = JSON.parse(txt);
+          var items = Array.isArray(payload) ? payload : (payload.missing_keywords || payload.gaps || payload.keywords || []);
+          var words = items.map(function (x) {
+            return typeof x === 'string' ? x : (x && (x.keyword || x.term || x.name) ? String(x.keyword || x.term || x.name) : '');
+          }).filter(Boolean);
+          if (!words.length) {
+            showToast('keyword_gaps.json tidak berisi daftar keyword valid');
+            return;
+          }
+          if ($('jdPasteInput')) {
+            var curJd = ($('jdPasteInput').value || '').trim();
+            $('jdPasteInput').value = (curJd ? curJd + '\n' : '') + 'Colab Keyword Gaps: ' + words.join(', ');
+          }
+          runKeywordGapUi();
+          showToast('Imported ' + words.length + ' Colab keyword gaps ke Analyzer');
+        }).catch(function () { showToast('File keyword_gaps.json tidak valid'); });
       });
     }
 

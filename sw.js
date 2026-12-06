@@ -1,4 +1,4 @@
-const CACHE_NAME = "obp-apply-studio-v7";
+const CACHE_NAME = "obp-apply-studio-v7-0-0";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./icon.svg", "./icon-180.png", "./icon-192.png", "./icon-512.png", "./vendor/pdf-lib.min.js"];
 
 self.addEventListener("install", (event) => {
@@ -20,14 +20,26 @@ self.addEventListener("fetch", (event) => {
   if (event.request.url.indexOf("radar_feed.json") !== -1) {
     event.respondWith(
       fetch(event.request).then((resp) => {
-        const clone = resp.clone();
-        caches.open(CACHE_NAME).then((c) => c.put(event.request, clone));
+        if (resp && resp.ok) {
+          const clone = resp.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(event.request, clone));
+        }
         return resp;
       }).catch(() => caches.match(event.request))
     );
     return;
   }
   event.respondWith(
-    caches.match(event.request).then((cached) => cached || fetch(event.request))
+    caches.open(CACHE_NAME).then((cache) =>
+      cache.match(event.request).then((cached) => {
+        const netFetch = fetch(event.request).then((resp) => {
+          if (resp && resp.ok && resp.type === "basic") {
+            cache.put(event.request, resp.clone());
+          }
+          return resp;
+        }).catch(() => cached);
+        return cached || netFetch;
+      })
+    )
   );
 });

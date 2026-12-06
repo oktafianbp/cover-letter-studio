@@ -15,3 +15,10 @@ Offline-first iPhone PWA & Desktop suite built with zero AI token usage, zero cu
 - **ATS Keyword Gap & Hard Blocker Analyzer:** Highlights matched credentials (ETS TOEFL ITP 590 CEFR B2 / Listening C1, BAN-PT Unggul & IABEE Washington Accord), clickable missing-keyword bullets, and experience/relocation dealbreakers.
 - **PDF Merger & Target-Size Compressor (`pdf-lib` + Adaptive Compression):** Merge Cover Letter + Drive files + local scans and compress to fit `1 / 2 / 3 / 5 / 10 MB` upload caps.
 - **Command Palette (`Ctrl+K`) & Light/Dark Telemetry Mode:** Accessible W3C DTCG Emerald-Teal tokens (`tokens.css`) across desktop and iOS Safari.
+
+## C4 Architecture & 7 Reproducible Colab Labs
+
+![Apply Studio C4 Architecture](docs/c4_architecture.svg)
+
+- [Colab 07: OKLCH & APCA Security Lab](https://colab.research.google.com/github/oktafianbp/cover-letter-studio/blob/main/notebooks/07_oklch_apca_tokens_and_security_lab.ipynb)
+- Full 7-notebook engineering suite indexed at [oktafianbp.github.io](https://oktafianbp.github.io/)

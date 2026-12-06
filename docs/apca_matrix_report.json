@@ -1,0 +1,103 @@
+{
+  "pairs_passed": 11,
+  "total_pairs": 12,
+  "lockout_blocked_requests": 20,
+  "pairs": [
+    {
+      "Pair": "Light Ink on Canvas",
+      "FG": "#0F172A",
+      "BG": "#F2F7F5",
+      "WCAG": 16.49,
+      "Abs_APCA_Lc": 99.1,
+      "PASS": true
+    },
+    {
+      "Pair": "Light Muted on Canvas",
+      "FG": "#475569",
+      "BG": "#F2F7F5",
+      "WCAG": 7.0,
+      "Abs_APCA_Lc": 80.8,
+      "PASS": true
+    },
+    {
+      "Pair": "Emerald Dark on Surface",
+      "FG": "#065F46",
+      "BG": "#FFFFFF",
+      "WCAG": 7.68,
+      "Abs_APCA_Lc": 86.2,
+      "PASS": true
+    },
+    {
+      "Pair": "Cobalt on Surface",
+      "FG": "#1D4ED8",
+      "BG": "#FFFFFF",
+      "WCAG": 6.7,
+      "Abs_APCA_Lc": 82.2,
+      "PASS": true
+    },
+    {
+      "Pair": "Amber on Surface",
+      "FG": "#B45309",
+      "BG": "#FFFFFF",
+      "WCAG": 5.02,
+      "Abs_APCA_Lc": 74.0,
+      "PASS": true
+    },
+    {
+      "Pair": "Rose on Surface",
+      "FG": "#BE123C",
+      "BG": "#FFFFFF",
+      "WCAG": 6.29,
+      "Abs_APCA_Lc": 79.2,
+      "PASS": true
+    },
+    {
+      "Pair": "Light Ink on Dock",
+      "FG": "#F8FAFC",
+      "BG": "#0A2420",
+      "WCAG": 15.61,
+      "Abs_APCA_Lc": 102.2,
+      "PASS": true
+    },
+    {
+      "Pair": "Mint on Dock",
+      "FG": "#34D399",
+      "BG": "#0A2420",
+      "WCAG": 8.49,
+      "Abs_APCA_Lc": 64.0,
+      "PASS": true
+    },
+    {
+      "Pair": "Dark Ink on Dark Canvas",
+      "FG": "#F8FAFC",
+      "BG": "#081216",
+      "WCAG": 18.11,
+      "Abs_APCA_Lc": 103.9,
+      "PASS": true
+    },
+    {
+      "Pair": "Dark Muted on Dark Surface",
+      "FG": "#CBD5E1",
+      "BG": "#0F1D22",
+      "WCAG": 11.6,
+      "Abs_APCA_Lc": 78.9,
+      "PASS": true
+    },
+    {
+      "Pair": "Dark Emerald on Surface",
+      "FG": "#34D399",
+      "BG": "#0F1D22",
+      "WCAG": 8.96,
+      "Abs_APCA_Lc": 64.7,
+      "PASS": true
+    },
+    {
+      "Pair": "Dark Sky on Surface",
+      "FG": "#38BDF8",
+      "BG": "#0F1D22",
+      "WCAG": 8.04,
+      "Abs_APCA_Lc": 59.1,
+      "PASS": false
+    }
+  ]
+}
