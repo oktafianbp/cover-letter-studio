@@ -1,10 +1,11 @@
-# Apply Studio v4.0 (Zero-Quota Jobseeker Command Center)
+# Apply Studio v5.1 (Zero-Quota Jobseeker Command Center)
 
 Offline-first iPhone PWA & Desktop suite built with zero AI token usage, zero custom domains, and zero paid servers.
 
 ## Key Modules
-- **Direct 21+ ATS JSON Radar (`ats_radar.py` + GitHub Actions):** Updates `radar_feed.json` every 6 hours with curated Indonesia/APAC/Remote-Worldwide roles.
+- **Dual-Track Portfolio Integration (`?track=power` & `?track=systems`):** Auto-selects the matching Oktafian portfolio track URL from JD keyword analysis.
+- **Direct 21+ ATS JSON Radar (`ats_radar.py` + GitHub Actions):** Updates `radar_feed.json` every 6 hours with curated Indonesia, APAC, and Remote roles.
 - **1:1 Canonical Cover Letters + Native Vector PDF 1.4:** Exact fidelity to `cover_letter_en.html` and `sl_formal.html`, plus `.docx` & `.eml`.
-- **ATS Keyword Gap & Hard Blocker Analyzer:** Highlights matched credentials, clickable missing-keyword bullets, and experience/relocation dealbreakers.
-- **PDF Merger & Target-Size Compressor (`pdf-lib` + Adaptive Compression):** Merge Cover Letter + Drive files + local scans and compress to fit `1 / 2 / 3 / 5 / 10 MB` company upload limits while keeping CV vector text sharp.
-- **iOS Safari 1-Tap Autofill Bookmarklet + Apple Shortcuts Deep-Link + 2-Way Google Sheets CRM.**
+- **ATS Keyword Gap & Hard Blocker Analyzer:** Highlights matched credentials (ETS TOEFL ITP 590 CEFR B2 / Listening C1, BAN-PT Unggul & IABEE Washington Accord), clickable missing-keyword bullets, and experience/relocation dealbreakers.
+- **PDF Merger & Target-Size Compressor (`pdf-lib` + Adaptive Compression):** Merge Cover Letter + Drive files + local scans and compress to fit `1 / 2 / 3 / 5 / 10 MB` upload caps.
+- **Command Palette (`Ctrl+K`) & Light/Dark Telemetry Mode:** Accessible W3C DTCG Emerald-Teal tokens (`tokens.css`) across desktop and iOS Safari.

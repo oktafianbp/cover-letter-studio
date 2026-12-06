@@ -1,137 +1,14 @@
 {
-  "generatedAt": "2026-12-05T20:15:28.079760+00:00",
+  "generatedAt": "2026-12-03T09:20:17.613313+00:00",
   "focus": "Global Electrical, Power, PLC/SCADA & IIoT Engineering (Indonesia Priority #1 + APAC/GCC/EU/AU/Remote + English/TOEFL 590)",
-  "sourcesScanned": 17,
-  "totalMatchedBeforeCap": 41,
+  "sourcesScanned": 20,
+  "totalMatchedBeforeCap": 138,
   "dedupStats": {
-    "new_added": 23,
-    "duplicates_skipped": 18,
+    "new_added": 6,
+    "duplicates_skipped": 132,
     "retained_active": 120
   },
   "jobs": [
-    {
-      "id": "linkedin_4473089073",
-      "title": "Field Service Engineer Electrical & Instrumentation",
-      "company": "FLSmidth",
-      "ats": "LinkedIn ID",
-      "location": "Jakarta, Jakarta, Indonesia",
-      "salary": "Competitive",
-      "url": "https://id.linkedin.com/jobs/view/field-service-engineer-electrical-instrumentation-at-flsmidth-4473089073",
-      "postedAt": "2026-12-05",
-      "matchScore": 92,
-      "recommendedTrack": "TRACK_A",
-      "pillar": "AUTOMATION_PLC",
-      "isIndonesia": true,
-      "tags": [
-        "electrical",
-        "instrumentation",
-        "instrument",
-        "field service"
-      ],
-      "firstSeen": "2026-12-05",
-      "lastSeen": "2026-12-05",
-      "isNew": true
-    },
-    {
-      "id": "linkedin_4497519968",
-      "title": "Associate Electrical Engineer",
-      "company": "PT Twink Indonesia",
-      "ats": "LinkedIn ID",
-      "location": "Jakarta, Indonesia",
-      "salary": "Competitive",
-      "url": "https://id.linkedin.com/jobs/view/associate-electrical-engineer-at-pt-twink-indonesia-4497519968",
-      "postedAt": "2026-12-05",
-      "matchScore": 91,
-      "recommendedTrack": "TRACK_A",
-      "pillar": "POWER_ENERGY",
-      "isIndonesia": true,
-      "tags": [
-        "electrical"
-      ],
-      "firstSeen": "2026-12-05",
-      "lastSeen": "2026-12-05",
-      "isNew": true
-    },
-    {
-      "id": "linkedin_4496135805",
-      "title": "System Engineer - EV Battery",
-      "company": "ALVA",
-      "ats": "LinkedIn ID",
-      "location": "Bekasi, West Java, Indonesia",
-      "salary": "Competitive",
-      "url": "https://id.linkedin.com/jobs/view/system-engineer-ev-battery-at-alva-4496135805",
-      "postedAt": "2026-12-05",
-      "matchScore": 89,
-      "recommendedTrack": "TRACK_A",
-      "pillar": "POWER_ENERGY",
-      "isIndonesia": true,
-      "tags": [
-        "battery"
-      ],
-      "firstSeen": "2026-12-05",
-      "lastSeen": "2026-12-05",
-      "isNew": true
-    },
-    {
-      "id": "linkedin_4498512804",
-      "title": "PLC Technician",
-      "company": "BYD Indonesia",
-      "ats": "LinkedIn ID",
-      "location": "Desa Subang, West Java, Indonesia",
-      "salary": "Competitive",
-      "url": "https://id.linkedin.com/jobs/view/plc-technician-at-byd-indonesia-4498512804",
-      "postedAt": "2026-12-05",
-      "matchScore": 89,
-      "recommendedTrack": "TRACK_A",
-      "pillar": "AUTOMATION_PLC",
-      "isIndonesia": true,
-      "tags": [
-        "plc"
-      ],
-      "firstSeen": "2026-12-05",
-      "lastSeen": "2026-12-05",
-      "isNew": true
-    },
-    {
-      "id": "linkedin_4480060809",
-      "title": "Project Engineer",
-      "company": "PepsiCo",
-      "ats": "LinkedIn ID",
-      "location": "Central Cikarang, West Java, Indonesia",
-      "salary": "Competitive",
-      "url": "https://id.linkedin.com/jobs/view/project-engineer-at-pepsico-4480060809",
-      "postedAt": "2026-12-05",
-      "matchScore": 80,
-      "recommendedTrack": "MASTER",
-      "pillar": "HYBRID_GRADUATE",
-      "isIndonesia": true,
-      "tags": [
-        "project engineer"
-      ],
-      "firstSeen": "2026-12-05",
-      "lastSeen": "2026-12-05",
-      "isNew": true
-    },
-    {
-      "id": "linkedin_4497716849",
-      "title": "Onsite Engineer",
-      "company": "PT CORRA SISTEM INTEGRASI",
-      "ats": "LinkedIn ID",
-      "location": "Denpasar, Bali, Indonesia",
-      "salary": "Competitive",
-      "url": "https://id.linkedin.com/jobs/view/onsite-engineer-at-pt-corra-sistem-integrasi-4497716849",
-      "postedAt": "2026-12-05",
-      "matchScore": 80,
-      "recommendedTrack": "MASTER",
-      "pillar": "HYBRID_GRADUATE",
-      "isIndonesia": true,
-      "tags": [
-        "site engineer"
-      ],
-      "firstSeen": "2026-12-05",
-      "lastSeen": "2026-12-05",
-      "isNew": true
-    },
     {
       "id": "id_job-cc829711",
       "title": "Regional FSE-Automation",
@@ -150,8 +27,8 @@
         "fse"
       ],
       "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-05",
-      "isNew": false
+      "lastSeen": "2026-12-03",
+      "isNew": true
     },
     {
       "id": "id_job-26d82081",
@@ -171,8 +48,8 @@
         "electroautomation"
       ],
       "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-05",
-      "isNew": false
+      "lastSeen": "2026-12-03",
+      "isNew": true
     },
     {
       "id": "id_job-75586b17",
@@ -193,7 +70,7 @@
       ],
       "firstSeen": "2026-12-03",
       "lastSeen": "2026-12-03",
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-908737cc",
@@ -213,8 +90,8 @@
         "field service"
       ],
       "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-05",
-      "isNew": false
+      "lastSeen": "2026-12-03",
+      "isNew": true
     },
     {
       "id": "id_job-2cb135d9",
@@ -236,7 +113,7 @@
         "instrument",
         "calibration"
       ],
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-7e8b8d8f",
@@ -258,27 +135,7 @@
       ],
       "firstSeen": "2026-12-03",
       "lastSeen": "2026-12-03",
-      "isNew": false
-    },
-    {
-      "id": "linkedin_4487910271",
-      "title": "Calibration Engineer (Batam Manufacturing)",
-      "company": "Philips",
-      "ats": "LinkedIn ID",
-      "location": "Batam, Riau Islands, Indonesia",
-      "salary": "Competitive",
-      "url": "https://id.linkedin.com/jobs/view/calibration-engineer-batam-manufacturing-at-philips-4487910271",
-      "postedAt": "2026-12-04",
-      "matchScore": 95,
-      "recommendedTrack": "TRACK_A",
-      "pillar": "AUTOMATION_PLC",
-      "isIndonesia": true,
-      "tags": [
-        "calibration"
-      ],
-      "firstSeen": "2026-12-04",
-      "lastSeen": "2026-12-05",
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-091a248d",
@@ -299,7 +156,7 @@
       ],
       "firstSeen": "2026-12-03",
       "lastSeen": "2026-12-03",
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-4e41ace8",
@@ -318,8 +175,8 @@
         "data center"
       ],
       "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-05",
-      "isNew": false
+      "lastSeen": "2026-12-03",
+      "isNew": true
     },
     {
       "id": "id_job-dc3a9ef3",
@@ -340,7 +197,7 @@
       ],
       "firstSeen": "2026-12-03",
       "lastSeen": "2026-12-03",
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-f3ad8a2d",
@@ -360,7 +217,7 @@
       ],
       "firstSeen": "2026-12-03",
       "lastSeen": "2026-12-03",
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-5b928ae6",
@@ -379,8 +236,8 @@
         "automation"
       ],
       "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-05",
-      "isNew": false
+      "lastSeen": "2026-12-03",
+      "isNew": true
     },
     {
       "id": "id_job-b57c5196",
@@ -400,7 +257,7 @@
       ],
       "firstSeen": "2026-12-03",
       "lastSeen": "2026-12-03",
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-f2538f63",
@@ -420,7 +277,7 @@
       ],
       "firstSeen": "2026-12-03",
       "lastSeen": "2026-12-03",
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-3a90df08",
@@ -440,7 +297,7 @@
       ],
       "firstSeen": "2026-12-03",
       "lastSeen": "2026-12-03",
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-80e1b8f1",
@@ -460,7 +317,7 @@
       ],
       "firstSeen": "2026-12-03",
       "lastSeen": "2026-12-03",
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-24ccda44",
@@ -481,7 +338,7 @@
       "tags": [
         "electrical"
       ],
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-71ff42f1",
@@ -503,28 +360,7 @@
         "solar",
         "pv"
       ],
-      "isNew": false
-    },
-    {
-      "id": "linkedin_4497118696",
-      "title": "Solar PV Asset Management",
-      "company": "Greenvolt Power",
-      "ats": "LinkedIn ID",
-      "location": "Denpasar, Bali, Indonesia",
-      "salary": "Competitive",
-      "url": "https://id.linkedin.com/jobs/view/solar-pv-asset-management-at-greenvolt-power-4497118696",
-      "postedAt": "2026-12-04",
-      "matchScore": 92,
-      "recommendedTrack": "TRACK_A",
-      "pillar": "POWER_ENERGY",
-      "isIndonesia": true,
-      "tags": [
-        "solar",
-        "pv"
-      ],
-      "firstSeen": "2026-12-04",
-      "lastSeen": "2026-12-04",
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-a7327eda",
@@ -546,7 +382,7 @@
       ],
       "firstSeen": "2026-12-03",
       "lastSeen": "2026-12-03",
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-14fb6881",
@@ -568,7 +404,7 @@
       ],
       "firstSeen": "2026-12-03",
       "lastSeen": "2026-12-03",
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-a667db37",
@@ -590,7 +426,7 @@
       ],
       "firstSeen": "2026-12-03",
       "lastSeen": "2026-12-03",
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-23b0066d",
@@ -613,7 +449,7 @@
       ],
       "firstSeen": "2026-12-03",
       "lastSeen": "2026-12-03",
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-e036e176",
@@ -635,7 +471,7 @@
       ],
       "firstSeen": "2026-12-03",
       "lastSeen": "2026-12-03",
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-c1b732ec",
@@ -657,7 +493,7 @@
       ],
       "firstSeen": "2026-12-03",
       "lastSeen": "2026-12-03",
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-c58518c9",
@@ -678,8 +514,8 @@
         "devsecops"
       ],
       "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-05",
-      "isNew": false
+      "lastSeen": "2026-12-03",
+      "isNew": true
     },
     {
       "id": "id_job-b9c009b7",
@@ -700,7 +536,7 @@
       ],
       "firstSeen": "2026-12-03",
       "lastSeen": "2026-12-03",
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-79874dfd",
@@ -721,7 +557,7 @@
       ],
       "firstSeen": "2026-12-03",
       "lastSeen": "2026-12-03",
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-b817027c",
@@ -742,7 +578,7 @@
       ],
       "firstSeen": "2026-12-03",
       "lastSeen": "2026-12-03",
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-d130897c",
@@ -763,7 +599,7 @@
       ],
       "firstSeen": "2026-12-03",
       "lastSeen": "2026-12-03",
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-ebf6b51c",
@@ -784,7 +620,7 @@
       ],
       "firstSeen": "2026-12-03",
       "lastSeen": "2026-12-03",
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-a640f81c",
@@ -804,8 +640,8 @@
         "plc"
       ],
       "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-05",
-      "isNew": false
+      "lastSeen": "2026-12-03",
+      "isNew": true
     },
     {
       "id": "id_job-9cb5c830",
@@ -826,7 +662,7 @@
       ],
       "firstSeen": "2026-12-03",
       "lastSeen": "2026-12-03",
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-b24526d3",
@@ -848,7 +684,7 @@
         "electrical",
         "automation"
       ],
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-64dd6b91",
@@ -870,7 +706,7 @@
         "instrumentation",
         "instrument"
       ],
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-6b6efbdd",
@@ -892,7 +728,7 @@
         "instrumentation",
         "instrument"
       ],
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-8dee9911",
@@ -914,7 +750,7 @@
         "instrumentation",
         "instrument"
       ],
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-9d64cb9d",
@@ -936,7 +772,7 @@
         "instrumentation",
         "instrument"
       ],
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-f1701447",
@@ -958,7 +794,7 @@
         "instrumentation",
         "instrument"
       ],
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-77953be9",
@@ -980,7 +816,7 @@
         "instrumentation",
         "instrument"
       ],
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-20b00ec7",
@@ -1002,7 +838,7 @@
         "solar",
         "pv"
       ],
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-f588a2e6",
@@ -1024,7 +860,7 @@
         "electrical",
         "plts"
       ],
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-3bb8f295",
@@ -1046,7 +882,7 @@
         "hardware engineer",
         "iot"
       ],
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-a4591250",
@@ -1059,7 +895,7 @@
       "altUrls": "",
       "postedAt": "2026-12-03",
       "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-04",
+      "lastSeen": "2026-12-03",
       "matchScore": 92,
       "recommendedTrack": "TRACK_A",
       "pillar": "POWER_ENERGY",
@@ -1068,7 +904,7 @@
         "solar",
         "pv"
       ],
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-d5c489e4",
@@ -1090,7 +926,7 @@
         "solar",
         "pv"
       ],
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-c8626c04",
@@ -1112,7 +948,7 @@
         "electrical",
         "plc"
       ],
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-b9060b4e",
@@ -1134,7 +970,7 @@
         "automation",
         "plc"
       ],
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-e84da6f8",
@@ -1156,7 +992,7 @@
         "electrical",
         "mep"
       ],
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-6ec5af39",
@@ -1178,7 +1014,7 @@
         "listrik",
         "teknisi listrik"
       ],
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-69e5d4ce",
@@ -1200,7 +1036,7 @@
         "electrical",
         "mep"
       ],
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-a95375a2",
@@ -1222,7 +1058,7 @@
         "electrical",
         "automation"
       ],
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-84c74da7",
@@ -1244,7 +1080,7 @@
         "mep",
         "data center"
       ],
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-157e9497",
@@ -1266,7 +1102,7 @@
         "elektro",
         "listrik"
       ],
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-17e46280",
@@ -1288,7 +1124,7 @@
         "listrik",
         "teknisi listrik"
       ],
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-b5174516",
@@ -1310,7 +1146,7 @@
         "field service",
         "maintenance engineer"
       ],
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-66995463",
@@ -1332,7 +1168,7 @@
         "electrical",
         "automation"
       ],
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-ca41905e",
@@ -1354,7 +1190,7 @@
         "plts",
         "genset"
       ],
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-5284f988",
@@ -1376,7 +1212,7 @@
         "solar",
         "pv"
       ],
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-f1eb1fe0",
@@ -1398,7 +1234,7 @@
         "automation",
         "bms"
       ],
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-081f7657",
@@ -1420,7 +1256,28 @@
         "automation",
         "iot"
       ],
-      "isNew": false
+      "isNew": true
+    },
+    {
+      "id": "linkedin_4497118696",
+      "title": "Solar PV Asset Management",
+      "company": "Greenvolt Power",
+      "ats": "LinkedIn ID",
+      "location": "Denpasar, Bali, Indonesia",
+      "salary": "Competitive",
+      "url": "https://id.linkedin.com/jobs/view/solar-pv-asset-management-at-greenvolt-power-4497118696",
+      "postedAt": "2026-12-03",
+      "matchScore": 92,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "POWER_ENERGY",
+      "isIndonesia": true,
+      "tags": [
+        "solar",
+        "pv"
+      ],
+      "firstSeen": "2026-12-03",
+      "lastSeen": "2026-12-03",
+      "isNew": true
     },
     {
       "id": "id_job-5a8ca38a",
@@ -1441,167 +1298,7 @@
       "tags": [
         "automation"
       ],
-      "isNew": false
-    },
-    {
-      "id": "linkedin_4495381815",
-      "title": "QA Automation Playwright (Surabaya)",
-      "company": "PT Sentra Vidya Utama (SEVIMA)",
-      "ats": "LinkedIn ID",
-      "location": "Surabaya, East Java, Indonesia",
-      "salary": "Competitive",
-      "url": "https://id.linkedin.com/jobs/view/qa-automation-playwright-surabaya-at-pt-sentra-vidya-utama-sevima-4495381815",
-      "postedAt": "2026-12-04",
-      "matchScore": 89,
-      "recommendedTrack": "TRACK_A",
-      "pillar": "AUTOMATION_PLC",
-      "isIndonesia": true,
-      "tags": [
-        "automation"
-      ],
-      "firstSeen": "2026-12-04",
-      "lastSeen": "2026-12-04",
-      "isNew": false
-    },
-    {
-      "id": "linkedin_4497827842",
-      "title": "QA Engineer Performance & Automation",
-      "company": "PT. Akhdani Reka Solusi",
-      "ats": "LinkedIn ID",
-      "location": "Jakarta, Jakarta, Indonesia",
-      "salary": "Competitive",
-      "url": "https://id.linkedin.com/jobs/view/qa-engineer-performance-automation-at-pt-akhdani-reka-solusi-4497827842",
-      "postedAt": "2026-12-04",
-      "matchScore": 89,
-      "recommendedTrack": "TRACK_B",
-      "pillar": "AUTOMATION_PLC",
-      "isIndonesia": true,
-      "tags": [
-        "automation"
-      ],
-      "firstSeen": "2026-12-04",
-      "lastSeen": "2026-12-05",
-      "isNew": false
-    },
-    {
-      "id": "linkedin_4498134185",
-      "title": "Control Room Operator (SCADA)",
-      "company": "Arkad",
-      "ats": "LinkedIn ID",
-      "location": "West Java, Indonesia",
-      "salary": "Competitive",
-      "url": "https://id.linkedin.com/jobs/view/control-room-operator-scada-at-arkad-4498134185",
-      "postedAt": "2026-12-04",
-      "matchScore": 89,
-      "recommendedTrack": "TRACK_A",
-      "pillar": "AUTOMATION_PLC",
-      "isIndonesia": true,
-      "tags": [
-        "scada"
-      ],
-      "firstSeen": "2026-12-04",
-      "lastSeen": "2026-12-05",
-      "isNew": false
-    },
-    {
-      "id": "linkedin_4497143029",
-      "title": "Field Service Engineer",
-      "company": "Omterra",
-      "ats": "LinkedIn ID",
-      "location": "Jakarta Metropolitan Area",
-      "salary": "Competitive",
-      "url": "https://id.linkedin.com/jobs/view/field-service-engineer-at-omterra-4497143029",
-      "postedAt": "2026-12-04",
-      "matchScore": 89,
-      "recommendedTrack": "TRACK_A",
-      "pillar": "AUTOMATION_PLC",
-      "isIndonesia": true,
-      "tags": [
-        "field service"
-      ],
-      "firstSeen": "2026-12-04",
-      "lastSeen": "2026-12-05",
-      "isNew": false
-    },
-    {
-      "id": "linkedin_4472165079",
-      "title": "Field Service Engineer",
-      "company": "Supermicro",
-      "ats": "LinkedIn ID",
-      "location": "Batam, Riau Islands, Indonesia",
-      "salary": "Competitive",
-      "url": "https://id.linkedin.com/jobs/view/field-service-engineer-at-supermicro-4472165079",
-      "postedAt": "2026-12-04",
-      "matchScore": 89,
-      "recommendedTrack": "TRACK_A",
-      "pillar": "AUTOMATION_PLC",
-      "isIndonesia": true,
-      "tags": [
-        "field service"
-      ],
-      "firstSeen": "2026-12-04",
-      "lastSeen": "2026-12-05",
-      "isNew": false
-    },
-    {
-      "id": "linkedin_4494851068",
-      "title": "Instrument Technician",
-      "company": "Apical",
-      "ats": "LinkedIn ID",
-      "location": "Padang, West Sumatra, Indonesia",
-      "salary": "Competitive",
-      "url": "https://id.linkedin.com/jobs/view/instrument-technician-at-apical-4494851068",
-      "postedAt": "2026-12-04",
-      "matchScore": 89,
-      "recommendedTrack": "TRACK_A",
-      "pillar": "AUTOMATION_PLC",
-      "isIndonesia": true,
-      "tags": [
-        "instrument"
-      ],
-      "firstSeen": "2026-12-04",
-      "lastSeen": "2026-12-04",
-      "isNew": false
-    },
-    {
-      "id": "linkedin_4495143567",
-      "title": "Electrical Engineer / Surveyor",
-      "company": "McLarens",
-      "ats": "LinkedIn ID",
-      "location": "Jakarta, Jakarta, Indonesia",
-      "salary": "Competitive",
-      "url": "https://id.linkedin.com/jobs/view/electrical-engineer-surveyor-at-mclarens-4495143567",
-      "postedAt": "2026-12-04",
-      "matchScore": 89,
-      "recommendedTrack": "TRACK_A",
-      "pillar": "POWER_ENERGY",
-      "isIndonesia": true,
-      "tags": [
-        "electrical"
-      ],
-      "firstSeen": "2026-12-04",
-      "lastSeen": "2026-12-04",
-      "isNew": false
-    },
-    {
-      "id": "linkedin_4497106032",
-      "title": "Network Engineer",
-      "company": "Lintasarta",
-      "ats": "LinkedIn ID",
-      "location": "Jakarta Metropolitan Area",
-      "salary": "Competitive",
-      "url": "https://id.linkedin.com/jobs/view/network-engineer-at-lintasarta-4497106032",
-      "postedAt": "2026-12-04",
-      "matchScore": 89,
-      "recommendedTrack": "TRACK_A",
-      "pillar": "EMBEDDED_TELCO_BIO",
-      "isIndonesia": true,
-      "tags": [
-        "network engineer"
-      ],
-      "firstSeen": "2026-12-04",
-      "lastSeen": "2026-12-04",
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-6caeb84d",
@@ -1622,7 +1319,7 @@
       "tags": [
         "embedded"
       ],
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-ccae70ee",
@@ -1643,7 +1340,7 @@
       "tags": [
         "data center"
       ],
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-a87551c3",
@@ -1664,7 +1361,7 @@
       "tags": [
         "electronics"
       ],
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-9546a8cd",
@@ -1677,7 +1374,7 @@
       "altUrls": "https://id.linkedin.com/jobs/view/field-services-engineer-at-siddhivinayak-agri-processing-pvt-ltd-sv-agri-4496693825",
       "postedAt": "2026-12-03",
       "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-05",
+      "lastSeen": "2026-12-03",
       "matchScore": 89,
       "recommendedTrack": "TRACK_A",
       "pillar": "AUTOMATION_PLC",
@@ -1685,7 +1382,7 @@
       "tags": [
         "field service"
       ],
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-9ebe2611",
@@ -1706,7 +1403,7 @@
       "tags": [
         "facility engineer"
       ],
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-b6910aed",
@@ -1727,7 +1424,7 @@
       "tags": [
         "telecommunication"
       ],
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-174f167f",
@@ -1748,7 +1445,7 @@
       "tags": [
         "automation"
       ],
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-e56856f4",
@@ -1758,10 +1455,10 @@
       "location": "Tangerang",
       "salary": "Not Disclosed",
       "url": "https://www.linkedin.com/comm/jobs/view/4495127633/",
-      "altUrls": "https://id.linkedin.com/jobs/view/automation-engineer-at-lancesoft-indonesia-4497386491",
+      "altUrls": "",
       "postedAt": "2026-12-03",
       "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-05",
+      "lastSeen": "2026-12-03",
       "matchScore": 89,
       "recommendedTrack": "TRACK_A",
       "pillar": "AUTOMATION_PLC",
@@ -1769,7 +1466,7 @@
       "tags": [
         "automation"
       ],
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-edd95cf9",
@@ -1790,7 +1487,7 @@
       "tags": [
         "automation"
       ],
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-c4a8c4dc",
@@ -1811,7 +1508,7 @@
       "tags": [
         "electrical"
       ],
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-06e63bdc",
@@ -1832,7 +1529,7 @@
       "tags": [
         "electrical"
       ],
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-0b21ec06",
@@ -1853,7 +1550,7 @@
       "tags": [
         "automation"
       ],
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-8afb6e49",
@@ -1874,7 +1571,7 @@
       "tags": [
         "electrical"
       ],
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-3bc7ec7d",
@@ -1895,7 +1592,7 @@
       "tags": [
         "automation"
       ],
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-e6eb88e9",
@@ -1916,7 +1613,7 @@
       "tags": [
         "electrical"
       ],
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-af341f8e",
@@ -1937,7 +1634,7 @@
       "tags": [
         "plc"
       ],
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-185a2008",
@@ -1958,7 +1655,7 @@
       "tags": [
         "electrical"
       ],
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-ab98dab3",
@@ -1980,7 +1677,7 @@
         "automation",
         "project engineer"
       ],
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-42a3688f",
@@ -2001,7 +1698,7 @@
       "tags": [
         "plc"
       ],
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-30643453",
@@ -2022,7 +1719,7 @@
       "tags": [
         "electrician"
       ],
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-70a23e30",
@@ -2043,7 +1740,7 @@
       "tags": [
         "plc"
       ],
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "id_job-83c89ea5",
@@ -2056,7 +1753,7 @@
       "altUrls": "",
       "postedAt": "2026-12-03",
       "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-04",
+      "lastSeen": "2026-12-03",
       "matchScore": 89,
       "recommendedTrack": "TRACK_A",
       "pillar": "POWER_ENERGY",
@@ -2064,7 +1761,7 @@
       "tags": [
         "electrical"
       ],
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "linkedin_4480209880",
@@ -2083,8 +1780,8 @@
         "automation"
       ],
       "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-05",
-      "isNew": false
+      "lastSeen": "2026-12-03",
+      "isNew": true
     },
     {
       "id": "linkedin_4498103588",
@@ -2103,8 +1800,8 @@
         "it-ot"
       ],
       "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-05",
-      "isNew": false
+      "lastSeen": "2026-12-03",
+      "isNew": true
     },
     {
       "id": "linkedin_4472003192",
@@ -2123,8 +1820,8 @@
         "field service"
       ],
       "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-05",
-      "isNew": false
+      "lastSeen": "2026-12-03",
+      "isNew": true
     },
     {
       "id": "linkedin_4495444851",
@@ -2143,8 +1840,8 @@
         "field service"
       ],
       "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-04",
-      "isNew": false
+      "lastSeen": "2026-12-03",
+      "isNew": true
     },
     {
       "id": "linkedin_4496915095",
@@ -2163,8 +1860,8 @@
         "field service"
       ],
       "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-04",
-      "isNew": false
+      "lastSeen": "2026-12-03",
+      "isNew": true
     },
     {
       "id": "linkedin_4414936086",
@@ -2184,7 +1881,7 @@
       ],
       "firstSeen": "2026-12-03",
       "lastSeen": "2026-12-03",
-      "isNew": false
+      "isNew": true
     },
     {
       "id": "linkedin_4473266421",
@@ -2203,8 +1900,8 @@
         "field engineer"
       ],
       "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-05",
-      "isNew": false
+      "lastSeen": "2026-12-03",
+      "isNew": true
     },
     {
       "id": "linkedin_4497282713",
@@ -2223,8 +1920,8 @@
         "electronics"
       ],
       "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-05",
-      "isNew": false
+      "lastSeen": "2026-12-03",
+      "isNew": true
     },
     {
       "id": "linkedin_4496270951",
@@ -2243,48 +1940,8 @@
         "electrical"
       ],
       "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-04",
-      "isNew": false
-    },
-    {
-      "id": "linkedin_4496684921",
-      "title": "Test Engineer",
-      "company": "Flex",
-      "ats": "LinkedIn ID",
-      "location": "Batam, Riau Islands, Indonesia",
-      "salary": "Competitive",
-      "url": "https://id.linkedin.com/jobs/view/test-engineer-at-flex-4496684921",
-      "postedAt": "2026-12-04",
-      "matchScore": 80,
-      "recommendedTrack": "MASTER",
-      "pillar": "HYBRID_GRADUATE",
-      "isIndonesia": true,
-      "tags": [
-        "test engineer"
-      ],
-      "firstSeen": "2026-12-04",
-      "lastSeen": "2026-12-05",
-      "isNew": false
-    },
-    {
-      "id": "linkedin_4453201424",
-      "title": "Production Engineer",
-      "company": "PT PHC Indonesia",
-      "ats": "LinkedIn ID",
-      "location": "Bekasi, West Java, Indonesia",
-      "salary": "Competitive",
-      "url": "https://id.linkedin.com/jobs/view/production-engineer-at-pt-phc-indonesia-4453201424",
-      "postedAt": "2026-12-04",
-      "matchScore": 80,
-      "recommendedTrack": "MASTER",
-      "pillar": "HYBRID_GRADUATE",
-      "isIndonesia": true,
-      "tags": [
-        "production engineer"
-      ],
-      "firstSeen": "2026-12-04",
-      "lastSeen": "2026-12-04",
-      "isNew": false
+      "lastSeen": "2026-12-03",
+      "isNew": true
     },
     {
       "id": "linkedin_4476647613",
@@ -2303,30 +1960,9 @@
         "application engineer"
       ],
       "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-05",
-      "isNew": false,
+      "lastSeen": "2026-12-03",
+      "isNew": true,
       "altUrls": "https://id.linkedin.com/jobs/view/application-engineer-at-johnson-controls-4441076717"
-    },
-    {
-      "id": "linkedin_4494533121",
-      "title": "Data Center Electrical Systems Engineer",
-      "company": "Eaton",
-      "ats": "LinkedIn Global (UAE/GCC)",
-      "location": "Dubai, Dubai, United Arab Emirates",
-      "salary": "Competitive",
-      "url": "https://ae.linkedin.com/jobs/view/data-center-electrical-systems-engineer-at-eaton-4494533121",
-      "postedAt": "2026-12-05",
-      "matchScore": 78,
-      "recommendedTrack": "TRACK_A",
-      "pillar": "POWER_ENERGY",
-      "isIndonesia": false,
-      "tags": [
-        "electrical",
-        "data center"
-      ],
-      "firstSeen": "2026-12-05",
-      "lastSeen": "2026-12-05",
-      "isNew": true
     },
     {
       "id": "gh_canonical_3748266",
@@ -2345,48 +1981,8 @@
         "field engineer",
         "telco"
       ],
-      "firstSeen": "2026-12-05",
-      "lastSeen": "2026-12-05",
-      "isNew": true
-    },
-    {
-      "id": "linkedin_4471848724",
-      "title": "Field Service Engr II",
-      "company": "Honeywell Technologies",
-      "ats": "LinkedIn APAC (Singapore)",
-      "location": "Singapore, Singapore",
-      "salary": "Competitive",
-      "url": "https://sg.linkedin.com/jobs/view/field-service-engr-ii-at-honeywell-technologies-4471848724",
-      "postedAt": "2026-12-05",
-      "matchScore": 76,
-      "recommendedTrack": "TRACK_A",
-      "pillar": "AUTOMATION_PLC",
-      "isIndonesia": false,
-      "tags": [
-        "field service"
-      ],
-      "firstSeen": "2026-12-05",
-      "lastSeen": "2026-12-05",
-      "isNew": true
-    },
-    {
-      "id": "linkedin_4495178869",
-      "title": "Control System Engineer - Alarm Rationalisation",
-      "company": "Brunel",
-      "ats": "LinkedIn Global (Australia)",
-      "location": "Perth, Western Australia, Australia",
-      "salary": "Competitive",
-      "url": "https://au.linkedin.com/jobs/view/control-system-engineer-alarm-rationalisation-at-brunel-4495178869",
-      "postedAt": "2026-12-05",
-      "matchScore": 76,
-      "recommendedTrack": "TRACK_A",
-      "pillar": "AUTOMATION_PLC",
-      "isIndonesia": false,
-      "tags": [
-        "control system"
-      ],
-      "firstSeen": "2026-12-05",
-      "lastSeen": "2026-12-05",
+      "firstSeen": "2026-12-03",
+      "lastSeen": "2026-12-03",
       "isNew": true
     },
     {
@@ -2405,8 +2001,8 @@
       "tags": [
         "field engineer"
       ],
-      "firstSeen": "2026-12-05",
-      "lastSeen": "2026-12-05",
+      "firstSeen": "2026-12-03",
+      "lastSeen": "2026-12-03",
       "isNew": true
     },
     {
@@ -2425,8 +2021,8 @@
       "tags": [
         "field engineer"
       ],
-      "firstSeen": "2026-12-05",
-      "lastSeen": "2026-12-05",
+      "firstSeen": "2026-12-03",
+      "lastSeen": "2026-12-03",
       "isNew": true
     },
     {
@@ -2445,8 +2041,8 @@
       "tags": [
         "embedded"
       ],
-      "firstSeen": "2026-12-05",
-      "lastSeen": "2026-12-05",
+      "firstSeen": "2026-12-03",
+      "lastSeen": "2026-12-03",
       "isNew": true
     },
     {
@@ -2465,8 +2061,8 @@
       "tags": [
         "field engineer"
       ],
-      "firstSeen": "2026-12-05",
-      "lastSeen": "2026-12-05",
+      "firstSeen": "2026-12-03",
+      "lastSeen": "2026-12-03",
       "isNew": true
     },
     {
@@ -2485,8 +2081,8 @@
       "tags": [
         "reliability engineer"
       ],
-      "firstSeen": "2026-12-05",
-      "lastSeen": "2026-12-05",
+      "firstSeen": "2026-12-03",
+      "lastSeen": "2026-12-03",
       "isNew": true
     },
     {
@@ -2505,8 +2101,48 @@
       "tags": [
         "maintenance engineer"
       ],
-      "firstSeen": "2026-12-05",
-      "lastSeen": "2026-12-05",
+      "firstSeen": "2026-12-03",
+      "lastSeen": "2026-12-03",
+      "isNew": true
+    },
+    {
+      "id": "linkedin_4495802643",
+      "title": "Engineer in Training (EIT) – Industrial Automation",
+      "company": "Rockwell Automation",
+      "ats": "LinkedIn APAC (Singapore)",
+      "location": "Singapore, Singapore",
+      "salary": "Competitive",
+      "url": "https://sg.linkedin.com/jobs/view/engineer-in-training-eit-%E2%80%93-industrial-automation-at-rockwell-automation-4495802643",
+      "postedAt": "2026-12-03",
+      "matchScore": 76,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "AUTOMATION_PLC",
+      "isIndonesia": false,
+      "tags": [
+        "automation"
+      ],
+      "firstSeen": "2026-12-03",
+      "lastSeen": "2026-12-03",
+      "isNew": true
+    },
+    {
+      "id": "linkedin_4488192030",
+      "title": "Service Engineer - MCP/Excitation Commissioning",
+      "company": "ABB",
+      "ats": "LinkedIn Global (UAE/GCC)",
+      "location": "Abu Dhabi, Abu Dhabi Emirate, United Arab Emirates",
+      "salary": "Competitive",
+      "url": "https://ae.linkedin.com/jobs/view/service-engineer-mcp-excitation-commissioning-at-abb-4488192030",
+      "postedAt": "2026-12-03",
+      "matchScore": 76,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "AUTOMATION_PLC",
+      "isIndonesia": false,
+      "tags": [
+        "commissioning"
+      ],
+      "firstSeen": "2026-12-03",
+      "lastSeen": "2026-12-03",
       "isNew": true
     },
     {
@@ -2527,8 +2163,387 @@
         "linux",
         "canonical"
       ],
-      "firstSeen": "2026-12-05",
-      "lastSeen": "2026-12-05",
+      "firstSeen": "2026-12-03",
+      "lastSeen": "2026-12-03",
+      "isNew": true
+    },
+    {
+      "id": "gh_canonical_6707669",
+      "title": "Junior Ubuntu Software Engineer",
+      "company": "Canonical",
+      "ats": "Greenhouse",
+      "location": "Home based - Worldwide",
+      "salary": "Competitive",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/6707669",
+      "postedAt": "2026-08-05",
+      "matchScore": 75,
+      "recommendedTrack": "TRACK_B",
+      "pillar": "HYBRID_EE_SOFTWARE",
+      "isIndonesia": false,
+      "tags": [
+        "hybrid_ee_software",
+        "canonical"
+      ],
+      "firstSeen": "2026-12-03",
+      "lastSeen": "2026-12-03",
+      "isNew": true
+    },
+    {
+      "id": "gh_canonical_5146709",
+      "title": "Golang Engineer",
+      "company": "Canonical",
+      "ats": "Greenhouse",
+      "location": "Home based - Worldwide",
+      "salary": "Competitive",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/5146709",
+      "postedAt": "2026-08-05",
+      "matchScore": 72,
+      "recommendedTrack": "TRACK_B",
+      "pillar": "HYBRID_EE_SOFTWARE",
+      "isIndonesia": false,
+      "tags": [
+        "hybrid_ee_software",
+        "canonical"
+      ],
+      "firstSeen": "2026-12-03",
+      "lastSeen": "2026-12-03",
+      "isNew": true
+    },
+    {
+      "id": "gh_canonical_5703396",
+      "title": "Python and Kubernetes Software Engineer - Data, Workflows, AI/ML & Analytics",
+      "company": "Canonical",
+      "ats": "Greenhouse",
+      "location": "Home based - Worldwide",
+      "salary": "Competitive",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/5703396",
+      "postedAt": "2026-08-05",
+      "matchScore": 72,
+      "recommendedTrack": "TRACK_B",
+      "pillar": "HYBRID_EE_SOFTWARE",
+      "isIndonesia": false,
+      "tags": [
+        "hybrid_ee_software",
+        "canonical"
+      ],
+      "firstSeen": "2026-12-03",
+      "lastSeen": "2026-12-03",
+      "isNew": true
+    },
+    {
+      "id": "gh_canonical_5146620",
+      "title": "Security Software Engineer",
+      "company": "Canonical",
+      "ats": "Greenhouse",
+      "location": "Home based - Worldwide",
+      "salary": "Competitive",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/5146620",
+      "postedAt": "2026-08-05",
+      "matchScore": 72,
+      "recommendedTrack": "TRACK_B",
+      "pillar": "HYBRID_EE_SOFTWARE",
+      "isIndonesia": false,
+      "tags": [
+        "hybrid_ee_software",
+        "canonical"
+      ],
+      "firstSeen": "2026-12-03",
+      "lastSeen": "2026-12-03",
+      "isNew": true
+    },
+    {
+      "id": "gh_canonical_3062022",
+      "title": "Software Engineer, Cloud - Sustaining Engineering",
+      "company": "Canonical",
+      "ats": "Greenhouse",
+      "location": "Home based - Worldwide",
+      "salary": "Competitive",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/3062022",
+      "postedAt": "2026-08-05",
+      "matchScore": 72,
+      "recommendedTrack": "TRACK_B",
+      "pillar": "HYBRID_EE_SOFTWARE",
+      "isIndonesia": false,
+      "tags": [
+        "hybrid_ee_software",
+        "canonical"
+      ],
+      "firstSeen": "2026-12-03",
+      "lastSeen": "2026-12-03",
+      "isNew": true
+    },
+    {
+      "id": "gh_canonical_6635671",
+      "title": "Software Engineer - L3 Support",
+      "company": "Canonical",
+      "ats": "Greenhouse",
+      "location": "Home based - Worldwide",
+      "salary": "Competitive",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/6635671",
+      "postedAt": "2026-08-05",
+      "matchScore": 72,
+      "recommendedTrack": "TRACK_B",
+      "pillar": "HYBRID_EE_SOFTWARE",
+      "isIndonesia": false,
+      "tags": [
+        "hybrid_ee_software",
+        "canonical"
+      ],
+      "firstSeen": "2026-12-03",
+      "lastSeen": "2026-12-03",
+      "isNew": true
+    },
+    {
+      "id": "gh_canonical_3752633",
+      "title": "Software Engineer - Python and K8s",
+      "company": "Canonical",
+      "ats": "Greenhouse",
+      "location": "Home based - Worldwide",
+      "salary": "Competitive",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/3752633",
+      "postedAt": "2026-08-05",
+      "matchScore": 72,
+      "recommendedTrack": "TRACK_B",
+      "pillar": "HYBRID_EE_SOFTWARE",
+      "isIndonesia": false,
+      "tags": [
+        "hybrid_ee_software",
+        "canonical"
+      ],
+      "firstSeen": "2026-12-03",
+      "lastSeen": "2026-12-03",
+      "isNew": true
+    },
+    {
+      "id": "gh_canonical_3290946",
+      "title": "Software Engineer - Solutions Engineering",
+      "company": "Canonical",
+      "ats": "Greenhouse",
+      "location": "Home based - Worldwide",
+      "salary": "Competitive",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/3290946",
+      "postedAt": "2026-11-11",
+      "matchScore": 72,
+      "recommendedTrack": "TRACK_B",
+      "pillar": "HYBRID_EE_SOFTWARE",
+      "isIndonesia": false,
+      "tags": [
+        "hybrid_ee_software",
+        "canonical"
+      ],
+      "firstSeen": "2026-12-03",
+      "lastSeen": "2026-12-03",
+      "isNew": true
+    },
+    {
+      "id": "gh_canonical_3326693",
+      "title": "Software Engineer, Sustaining Engineering",
+      "company": "Canonical",
+      "ats": "Greenhouse",
+      "location": "Home based - Worldwide",
+      "salary": "Competitive",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/3326693",
+      "postedAt": "2026-08-05",
+      "matchScore": 72,
+      "recommendedTrack": "TRACK_B",
+      "pillar": "HYBRID_EE_SOFTWARE",
+      "isIndonesia": false,
+      "tags": [
+        "hybrid_ee_software",
+        "canonical"
+      ],
+      "firstSeen": "2026-12-03",
+      "lastSeen": "2026-12-03",
+      "isNew": true
+    },
+    {
+      "id": "gh_canonical_6707824",
+      "title": "Ubuntu Software Engineer",
+      "company": "Canonical",
+      "ats": "Greenhouse",
+      "location": "Home based - Worldwide",
+      "salary": "Competitive",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/6707824",
+      "postedAt": "2026-08-05",
+      "matchScore": 72,
+      "recommendedTrack": "TRACK_B",
+      "pillar": "HYBRID_EE_SOFTWARE",
+      "isIndonesia": false,
+      "tags": [
+        "hybrid_ee_software",
+        "canonical"
+      ],
+      "firstSeen": "2026-12-03",
+      "lastSeen": "2026-12-03",
+      "isNew": true
+    },
+    {
+      "id": "rem_2091165",
+      "title": "Full-Stack Developer",
+      "company": "Fluence International, Inc.",
+      "ats": "Remotive",
+      "location": "Worldwide",
+      "salary": "$3.5k–$5k/month",
+      "url": "https://remotive.com/remote-jobs/software-development/full-stack-developer-2091165",
+      "postedAt": "2026-11-29",
+      "matchScore": 72,
+      "recommendedTrack": "TRACK_B",
+      "pillar": "HYBRID_EE_SOFTWARE",
+      "isIndonesia": false,
+      "tags": [
+        "hybrid_ee_software",
+        "automation"
+      ],
+      "firstSeen": "2026-12-03",
+      "lastSeen": "2026-12-03",
+      "isNew": true
+    },
+    {
+      "id": "linkedin_4495152056",
+      "title": "Project Engineer, PLC/SCADA Systems (SCDS/EN)",
+      "company": "ST Engineering",
+      "ats": "LinkedIn APAC (Singapore)",
+      "location": "Singapore, Singapore",
+      "salary": "Competitive",
+      "url": "https://sg.linkedin.com/jobs/view/project-engineer-plc-scada-systems-scds-en-at-st-engineering-4495152056",
+      "postedAt": "2026-12-03",
+      "matchScore": 72,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "AUTOMATION_PLC",
+      "isIndonesia": false,
+      "tags": [
+        "plc",
+        "scada",
+        "project engineer"
+      ],
+      "firstSeen": "2026-12-03",
+      "lastSeen": "2026-12-03",
+      "isNew": true
+    },
+    {
+      "id": "linkedin_4495305248",
+      "title": "IoT & Industrial Automation Solution Specialist",
+      "company": "PwC Singapore",
+      "ats": "LinkedIn APAC (Singapore)",
+      "location": "Singapore, Singapore",
+      "salary": "Competitive",
+      "url": "https://sg.linkedin.com/jobs/view/iot-industrial-automation-solution-specialist-at-pwc-singapore-4495305248",
+      "postedAt": "2026-12-03",
+      "matchScore": 72,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "AUTOMATION_PLC",
+      "isIndonesia": false,
+      "tags": [
+        "automation",
+        "iot"
+      ],
+      "firstSeen": "2026-12-03",
+      "lastSeen": "2026-12-03",
+      "isNew": true
+    },
+    {
+      "id": "linkedin_4495900546",
+      "title": "LCS/SCADA Engineer - 1 year contract(renewable)",
+      "company": "Sekuro Asia - An Insight Company",
+      "ats": "LinkedIn APAC (Singapore)",
+      "location": "Singapore, Singapore",
+      "salary": "Competitive",
+      "url": "https://sg.linkedin.com/jobs/view/lcs-scada-engineer-1-year-contract-renewable-at-sekuro-asia-an-insight-company-4495900546",
+      "postedAt": "2026-12-03",
+      "matchScore": 72,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "POWER_ENERGY",
+      "isIndonesia": false,
+      "tags": [
+        "renewable",
+        "scada"
+      ],
+      "firstSeen": "2026-12-03",
+      "lastSeen": "2026-12-03",
+      "isNew": true
+    },
+    {
+      "id": "gh_canonical_8002334",
+      "title": "Alliances & Channels Leader",
+      "company": "Canonical",
+      "ats": "Greenhouse",
+      "location": "Home Based - Americas; Home based - EMEA; Home based - Worldwide",
+      "salary": "Competitive",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/8002334",
+      "postedAt": "2026-08-05",
+      "matchScore": 72,
+      "recommendedTrack": "TRACK_B",
+      "pillar": "HYBRID_EE_SOFTWARE",
+      "isIndonesia": false,
+      "tags": [
+        "hybrid_ee_software",
+        "canonical"
+      ],
+      "firstSeen": "2026-12-03",
+      "lastSeen": "2026-12-03",
+      "isNew": true
+    },
+    {
+      "id": "gh_canonical_5660661",
+      "title": "Open Source Networking Software Engineer - ToR Switch / SmartNIC / DPU",
+      "company": "Canonical",
+      "ats": "Greenhouse",
+      "location": "Home Based - Americas; Home Based - APAC; Office Based - Beijing, China; Office Based - Taipei, Taiwan",
+      "salary": "Competitive",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/5660661",
+      "postedAt": "2026-08-05",
+      "matchScore": 72,
+      "recommendedTrack": "TRACK_B",
+      "pillar": "HYBRID_EE_SOFTWARE",
+      "isIndonesia": false,
+      "tags": [
+        "hybrid_ee_software",
+        "canonical"
+      ],
+      "firstSeen": "2026-12-03",
+      "lastSeen": "2026-12-03",
+      "isNew": true
+    },
+    {
+      "id": "gh_canonical_6222476",
+      "title": "Software Engineer - Python - Container Images",
+      "company": "Canonical",
+      "ats": "Greenhouse",
+      "location": "Home Based - Americas; Home Based - APAC; Home based - EMEA",
+      "salary": "Competitive",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/6222476",
+      "postedAt": "2026-08-25",
+      "matchScore": 72,
+      "recommendedTrack": "TRACK_B",
+      "pillar": "HYBRID_EE_SOFTWARE",
+      "isIndonesia": false,
+      "tags": [
+        "hybrid_ee_software",
+        "canonical"
+      ],
+      "firstSeen": "2026-12-03",
+      "lastSeen": "2026-12-03",
+      "isNew": true
+    },
+    {
+      "id": "gh_canonical_8130859",
+      "title": "Software Engineer - Secure Container Images",
+      "company": "Canonical",
+      "ats": "Greenhouse",
+      "location": "Home Based - Americas; Home Based - APAC; Home based - EMEA",
+      "salary": "Competitive",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/8130859",
+      "postedAt": "2026-08-25",
+      "matchScore": 72,
+      "recommendedTrack": "TRACK_B",
+      "pillar": "HYBRID_EE_SOFTWARE",
+      "isIndonesia": false,
+      "tags": [
+        "hybrid_ee_software",
+        "canonical"
+      ],
+      "firstSeen": "2026-12-03",
+      "lastSeen": "2026-12-03",
       "isNew": true
     }
   ]

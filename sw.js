@@ -1,5 +1,5 @@
-const CACHE_NAME = "obp-apply-studio-v6";
-const ASSETS = ["./", "./index.html", "./manifest.json", "./icon.svg", "./icon-180.png", "./vendor/pdf-lib.min.js"];
+const CACHE_NAME = "obp-apply-studio-v7";
+const ASSETS = ["./", "./index.html", "./manifest.json", "./icon.svg", "./icon-180.png", "./icon-192.png", "./icon-512.png", "./vendor/pdf-lib.min.js"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
