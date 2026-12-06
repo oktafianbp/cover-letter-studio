@@ -178,7 +178,11 @@
 }
 
 html {
-  scrollbar-gutter: stable;
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
 }
 
 html, body {
@@ -1476,6 +1480,7 @@ details > summary {
               <select id="trackSelect">
                 <option value="power">Track A: Power, PLC &amp; SCADA (?track=power)</option>
                 <option value="systems">Track B: Industrial Software &amp; IIoT (?track=systems)</option>
+                <option value="advisory">Track C: Big 4 Advisory, Tech Risk &amp; ESG (?track=advisory)</option>
               </select>
             </div>
             <div class="field">
@@ -2089,14 +2094,20 @@ window.STUDIO_CONFIG = {"mode": "pwa", "embeddedSignatureDataUrl": "", "embedded
   }
 
   function sanitizeText(value) {
-    return String(value == null ? '' : value)
+    var raw = String(value == null ? '' : value)
       .replace(/\u2014/g, '-')
       .replace(/\u2013/g, '-')
       .replace(/[\u2018\u2019]/g, "'")
       .replace(/[\u201C\u201D]/g, '"')
-      .replace(/\u2026/g, '...')
-      .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, '')
-      .trim();
+      .replace(/\u2026/g, '...');
+    var out = '';
+    for (var i = 0; i < raw.length; i++) {
+      var code = raw.charCodeAt(i);
+      if (code === 9 || code === 10 || code === 13 || (code >= 32 && code !== 127)) {
+        out += raw.charAt(i);
+      }
+    }
+    return out.trim();
   }
 
   function escHtml(value) {
@@ -2244,6 +2255,11 @@ window.STUDIO_CONFIG = {"mode": "pwa", "embeddedSignatureDataUrl": "", "embedded
       'rest api', 'openapi', 'iiot', 'iot', 'embedded', 'esp32', 'freertos', 'mqtt',
       'it/ot', 'it-ot', 'qa', 'testing', 'developer', 'microservices', 'cloud'
     ];
+    var trackCKeywords = [
+      'big 4', 'deloitte', 'pwc', 'ey', 'kpmg', 'advisory', 'tech risk', 'technology risk',
+      'iso 37001', 'forensic', 'esg', 'assurance', 'compliance', 'internal audit',
+      'operational risk', 'energy transition', 'monte carlo', 'governance', 'itgc', 'consulting'
+    ];
     var idHintWords = [
       'lamaran', 'lowongan', 'kualifikasi', 'persyaratan', 'bertanggung jawab',
       'menguasai', 'pengalaman', 'penempatan', 'kirimkan', 'lulusan', 'teknik elektro',
@@ -2257,6 +2273,7 @@ window.STUDIO_CONFIG = {"mode": "pwa", "embeddedSignatureDataUrl": "", "embedded
 
     var scoreA = 0;
     var scoreB = 0;
+    var scoreC = 0;
     var matchedKeywords = [];
     for (var i = 0; i < trackAKeywords.length; i++) {
       if (hay.indexOf(trackAKeywords[i]) !== -1) {
@@ -2272,6 +2289,14 @@ window.STUDIO_CONFIG = {"mode": "pwa", "embeddedSignatureDataUrl": "", "embedded
         }
       }
     }
+    for (var k = 0; k < trackCKeywords.length; k++) {
+      if (hay.indexOf(trackCKeywords[k]) !== -1) {
+        scoreC += 2;
+        if (matchedKeywords.length < 12 && matchedKeywords.indexOf(trackCKeywords[k]) === -1) {
+          matchedKeywords.push(trackCKeywords[k]);
+        }
+      }
+    }
 
     var idCount = 0;
     for (var m = 0; m < idHintWords.length; m++) {
@@ -2282,7 +2307,9 @@ window.STUDIO_CONFIG = {"mode": "pwa", "embeddedSignatureDataUrl": "", "embedded
       if (hay.indexOf(formalHints[f]) !== -1) formalCount++;
     }
 
-    var recommendedTrack = scoreB > scoreA ? 'B' : 'A';
+    var recommendedTrack = (scoreC >= 4 && scoreC >= scoreA && scoreC >= scoreB)
+      ? 'C'
+      : (scoreB > scoreA ? 'B' : 'A');
     var recommendedTemplate = 'en_mnc';
     if (formalCount >= 1) recommendedTemplate = 'id_formal';
     else if (idCount >= 2) recommendedTemplate = 'id_pro';
@@ -2293,16 +2320,16 @@ window.STUDIO_CONFIG = {"mode": "pwa", "embeddedSignatureDataUrl": "", "embedded
       if (ranked[r].score > 0) topIds.push(ranked[r].id);
     }
     if (topIds.length < 3) {
-      var fallbacks = recommendedTrack === 'B'
-        ? ['cost_devsecops', 'motor_scada', 'network_cert']
-        : ['motor_scada', 'pln_grid', 'plc_control'];
+      var fallbacks = recommendedTrack === 'C'
+        ? ['cost_devsecops', 'motor_scada', 'pln_grid']
+        : (recommendedTrack === 'B' ? ['cost_devsecops', 'motor_scada', 'network_cert'] : ['motor_scada', 'pln_grid', 'plc_control']);
       for (var fb = 0; fb < fallbacks.length && topIds.length < 3; fb++) {
         if (topIds.indexOf(fallbacks[fb]) === -1) topIds.push(fallbacks[fb]);
       }
     }
 
     var recommendedDocIds = [
-      recommendedTrack === 'B' ? 'cv_track_b' : 'cv_track_a',
+      recommendedTrack === 'C' ? 'cv_master' : (recommendedTrack === 'B' ? 'cv_track_b' : 'cv_track_a'),
       'portfolio'
     ];
     var recommendedPreset = 'core3';
@@ -2365,9 +2392,11 @@ window.STUDIO_CONFIG = {"mode": "pwa", "embeddedSignatureDataUrl": "", "embedded
       blockers: blockers,
       fitScore: fitScore,
       fitLabel: fitLabel,
-      trackLabel: recommendedTrack === 'B'
-        ? 'Track B (Industrial Software, IIoT & DevSecOps)'
-        : 'Track A (Electrical, Power & Industrial Automation)'
+      trackLabel: recommendedTrack === 'C'
+        ? 'Track C (Big 4 Advisory, Tech Risk & Energy ESG)'
+        : (recommendedTrack === 'B'
+          ? 'Track B (Industrial Software, IIoT & DevSecOps)'
+          : 'Track A (Electrical, Power & Industrial Automation)')
     };
   }
 
@@ -2566,7 +2595,9 @@ window.STUDIO_CONFIG = {"mode": "pwa", "embeddedSignatureDataUrl": "", "embedded
     var birth = sanitizeText(st.birth != null ? st.birth : cfg.defaultBirth);
     var defaultPortfolio = st.portfolioTrack === 'power'
       ? 'https://oktafianbp.github.io/?track=power'
-      : (st.portfolioTrack === 'systems' ? 'https://oktafianbp.github.io/?track=systems' : 'https://oktafianbp.github.io/');
+      : (st.portfolioTrack === 'systems'
+        ? 'https://oktafianbp.github.io/?track=systems'
+        : (st.portfolioTrack === 'advisory' ? 'https://oktafianbp.github.io/?track=advisory' : 'https://oktafianbp.github.io/'));
     var portfolioUrl = sanitizeText(st.portfolioUrl) || defaultPortfolio;
     var linkedinUrl = sanitizeText(st.linkedinUrl) || 'https://www.linkedin.com/in/oktafianbp';
     var githubUrl = sanitizeText(st.githubUrl) || 'https://github.com/oktafianbp';
@@ -2588,7 +2619,9 @@ window.STUDIO_CONFIG = {"mode": "pwa", "embeddedSignatureDataUrl": "", "embedded
 
     var portfolioDisplay = portfolioUrl.indexOf('?track=power') !== -1
       ? 'oktafianbp.github.io/?track=power'
-      : (portfolioUrl.indexOf('?track=systems') !== -1 ? 'oktafianbp.github.io/?track=systems' : 'oktafianbp.github.io');
+      : (portfolioUrl.indexOf('?track=systems') !== -1
+        ? 'oktafianbp.github.io/?track=systems'
+        : (portfolioUrl.indexOf('?track=advisory') !== -1 ? 'oktafianbp.github.io/?track=advisory' : 'oktafianbp.github.io'));
     var contactLinks = [
       { label: 'LinkedIn', display: 'linkedin.com/in/oktafianbp', url: linkedinUrl },
       { label: 'GitHub', display: 'github.com/oktafianbp', url: githubUrl },
@@ -2960,6 +2993,7 @@ window.STUDIO_CONFIG = {"mode": "pwa", "embeddedSignatureDataUrl": "", "embedded
       { id: 'portfolio', label: 'Technical Portfolio URL (Master)', value: 'https://oktafianbp.github.io/' },
       { id: 'portfolio_power', label: 'Portfolio URL (Track A: Power & PLC)', value: 'https://oktafianbp.github.io/?track=power' },
       { id: 'portfolio_systems', label: 'Portfolio URL (Track B: IIoT & Fullstack)', value: 'https://oktafianbp.github.io/?track=systems' },
+      { id: 'portfolio_advisory', label: 'Portfolio URL (Track C: Big 4 Advisory & Risk)', value: 'https://oktafianbp.github.io/?track=advisory' },
       { id: 'edu', label: 'Pendidikan, Akreditasi & TOEFL ITP', value: 'S1 Teknik Elektro, Universitas Islam Indonesia (BAN-PT Unggul & IABEE, Full Signatory of the Washington Accord, IPK 3,20/4,00) | ETS TOEFL ITP 590 Silver (Overall CEFR B2, Listening 63/68 C1, Cert. No. 1507638)' },
       {
         id: 'jobstreet_summary',
@@ -2993,35 +3027,35 @@ window.STUDIO_CONFIG = {"mode": "pwa", "embeddedSignatureDataUrl": "", "embedded
     var rl = sanitizeText(role) || 'this engineering position';
     return [
       {
-        id: 'intro_60s',
+        key: 'intro_60s',
         tag: '60-Second Executive Intro',
         question: 'Tell me about yourself / Ceritakan tentang diri Anda',
         en: 'I am Oktafian Bayu Prakosa, an IABEE-accredited Electrical Engineering graduate from Universitas Islam Indonesia with a 590 TOEFL ITP score. My background sits right at the intersection of industrial power and automation hardware and high-reliability enterprise software. During my internship at PT Industri Kereta Api\'s Engineering Development Center, I designed and bench-validated an IEC 60947 3-phase 15 kW compressor protection panel running Dual-Core FreeRTOS Web SCADA with sub-10 millisecond local latency, and co-architected a 6-division rolling stock cost-estimation and approval platform backed by Zero-Trust IAM and 394 automated tests. Prior to that, at PT PLN UP3 Surakarta, I supported zero-incident live 20 kV switchgear operations and quantified 347 live-line maintenance jobs across over 908,000 customers. I am immediately available and ready to contribute.',
         id: 'Perkenalkan, saya Oktafian Bayu Prakosa, lulusan S1 Teknik Elektro Universitas Islam Indonesia berakreditasi Unggul dan internasional IABEE dengan skor TOEFL ITP 590. Selama magang di Engineering Development Center PT INKA (Persero) (Agustus 2026 - Sekarang), saya merancang dan menguji panel proteksi motor kompresor industri 3-fasa 15 kW berarsitektur Dual-Core Web SCADA (<10 ms), sekaligus turut merancang platform estimasi biaya manufaktur lintas 6 divisi dengan kontrol OWASP Top 10 dan lulus 394 pengujian otomatis. Sebelumnya di PT PLN (Persero) ULP Kartasura, saya mendampingi pemeliharaan jaringan aktif 20 kV tanpa insiden K3 dan menganalisis 347 titik pekerjaan PDKB pada 908.834 pelanggan. Saya siap bekerja penuh waktu segera, terbiasa disiplin K3, dan siap ditempatkan di mana saja.'
       },
       {
-        id: 'p01_motor',
+        key: 'p01_motor',
         tag: 'Project 01 Defense',
         question: '15 kW Motor Protection (25.64 A): Why 300/5A CT & Dual-Core ESP32?',
         en: 'DOL induction motor startup draws 6x to 7x nominal current (150-180 A); a small 50/5A CT would magnetically saturate during startup. Sizing METSECT5MA030 at 300/5A (Class 0.5) keeps the core linear across the inrush envelope while pairing with Fuji SC-N2 (+35% AC-3 margin). Pinning the 500 ms RS485 Modbus + MAX31865 PT100 protection loop on Core 1 (>= 29.49 A trip after 7.0 s debounce, NVS latch) isolates safety from Core 0 <10 ms Web SCADA & MQTT.',
         id: 'Arus start motor induksi DOL mencapai 6x-7x arus nominal 25,64 A (150-180 A) sehingga CT kecil akan jenuh. Memakai CT 300/5A Class 0.5 menjaga pembacaan linear selama lonjakan arus start, dipasangkan kontaktor Fuji SC-N2 (+35% margin AC-3). Pemisahan Core 1 khusus loop proteksi 500 ms (trip >= 29,49 A setelah debounce 7,0 dtk + latch NVS) menjamin proteksi tidak terganggu oleh tugas Wi-Fi/MQTT di Core 0.'
       },
       {
-        id: 'p02_cost',
+        key: 'p02_cost',
         tag: 'Project 02 Defense (NDA Safe)',
         question: 'Enterprise Cost Governance (394 Tests, Concurrency & Confidentiality)',
         en: 'Out of strict respect for corporate NDA, I never disclose internal pricing formulas or commercial figures; I discuss engineering architecture and security controls only. We guaranteed zero arithmetic drift with server-side fixed-precision Incoterms 2020 logic (up to 2,000 railcars), HTTP 409 optimistic concurrency + 300 s anti-replay nonces, HTTP 422 executive locks, SHA-256 hash-chained audit logs, HTTP 304 ETag (-85% payload), and 394 PHPUnit tests (>6,255 assertions, 100% pass).',
         id: 'Dengan menjunjung NDA perusahaan, saya hanya membahas arsitektur rekayasa tanpa membuka formula maupun angka komersial internal. Sistem menjamin akurasi lewat aritmetika presisi tetap di server untuk hingga 2.000 kereta, HTTP 409 optimistic locking, SHA-256 hash-chained audit log, caching HTTP 304 ETag (-85% payload), dan lolos 394 tes otomatis (>6.255 assertions).'
       },
       {
-        id: 'p03_04_05',
+        key: 'p03_04_05',
         tag: 'Projects 03, 04 & 05',
         question: 'PT PLN 20 kV PDKB Impact, Solar 4G LTE Edge ML & Off-Grid PV',
         en: 'At PT PLN ULP Kartasura, live 20 kV work quantified 347 PDKB interventions preserving 18,143.197 kWh and cutting monthly SAIDI >55% and SAIFI 68% with zero K3 incidents. Thesis: SIM7000E 4G LTE/NB-IoT + XL4015 buck running on-device Gaussian Naive Bayes reached 93.34% field accuracy (n=50). Off-grid 600W solar street lighting (6 poles) cut capital cost 87.6% (DOI: 10.66031/jupamu.v1i3.297).',
         id: 'Di PT PLN ULP Kartasura, analisis 347 pekerjaan PDKB 20 kV menyelamatkan 18.143,197 kWh dan menurunkan SAIDI >55% serta SAIFI 68% tanpa insiden K3. Skripsi SIM7000E 4G LTE + Gaussian Naive Bayes on-device meraih akurasi 93,34% (n=50), serta proyek PLTS off-grid 600W (6 tiang) menghemat biaya 87,6% (DOI: 10.66031/jupamu.v1i3.297).'
       },
       {
-        id: 'why_company',
+        key: 'why_company',
         tag: 'Company Alignment',
         question: 'Why ' + co + ' and why ' + rl + '?',
         en: 'I want to contribute my dual foundation in industrial power/PLC-SCADA hardware and verified full-stack software to ' + co + '. The ' + rl + ' role directly fits my track record in IEC protection engineering, 20 kV utility discipline, and automated operational platforms.',
@@ -5254,7 +5288,9 @@ window.STUDIO_CONFIG = {"mode": "pwa", "embeddedSignatureDataUrl": "", "embedded
         if (analysis && Array.isArray(analysis.recommendedEvidenceIds) && analysis.recommendedEvidenceIds.length) {
           state.selectedEvidenceIds = analysis.recommendedEvidenceIds.slice(0, 4);
         }
-        state.portfolioTrack = (job.recommendedTrack === 'TRACK_B' || (analysis && analysis.recommendedTrack === 'TRACK_B')) ? 'systems' : 'power';
+        state.portfolioTrack = (job.recommendedTrack === 'TRACK_C' || (analysis && analysis.recommendedTrack === 'C'))
+          ? 'advisory'
+          : ((job.recommendedTrack === 'TRACK_B' || (analysis && analysis.recommendedTrack === 'B')) ? 'systems' : 'power');
         if ($('trackSelect')) $('trackSelect').value = state.portfolioTrack;
         syncInputsFromState();
         renderEvidenceChecklist();
@@ -5679,7 +5715,9 @@ window.STUDIO_CONFIG = {"mode": "pwa", "embeddedSignatureDataUrl": "", "embedded
     currentAnalysis = analysis;
     state.template = analysis.recommendedTemplate;
     state.selectedEvidenceIds = analysis.recommendedEvidenceIds.slice();
-    state.portfolioTrack = analysis.recommendedTrack === 'TRACK_B' ? 'systems' : 'power';
+    state.portfolioTrack = analysis.recommendedTrack === 'C'
+      ? 'advisory'
+      : (analysis.recommendedTrack === 'B' ? 'systems' : 'power');
     if ($('trackSelect')) $('trackSelect').value = state.portfolioTrack;
     for (var i = 0; i < docCatalog.length; i++) {
       docCatalog[i].checked = analysis.recommendedDocIds.indexOf(docCatalog[i].id) !== -1;
@@ -6194,6 +6232,12 @@ window.STUDIO_CONFIG = {"mode": "pwa", "embeddedSignatureDataUrl": "", "embedded
         if ($('trackSelect')) $('trackSelect').value = 'systems';
         saveAndRefresh();
         showToast('Track Portofolio -> Track B (?track=systems)');
+      } },
+      { id: 'track-advisory', label: 'Pilih Portofolio Track C (?track=advisory)', hint: 'Big 4 / Risk ESG', run: function () {
+        state.portfolioTrack = 'advisory';
+        if ($('trackSelect')) $('trackSelect').value = 'advisory';
+        saveAndRefresh();
+        showToast('Track Portofolio -> Track C (?track=advisory)');
       } },
       { id: 'toggle-theme', label: 'Ubah Tema Terang / Gelap', hint: 'Theme', run: function () {
         applyStudioTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
