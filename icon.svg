@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="22" fill="#F2F7F5" stroke="#0A2420" stroke-width="6"/>
+  <rect x="20" y="22" width="88" height="12" fill="#0A2420"/>
+  <rect x="20" y="42" width="48" height="8" fill="#047857"/>
+  <rect x="20" y="60" width="88" height="5" fill="#334155"/>
+  <rect x="20" y="73" width="88" height="5" fill="#334155"/>
+  <rect x="20" y="86" width="64" height="5" fill="#334155"/>
+  <text x="20" y="112" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#047857">OBP</text>
+</svg>
