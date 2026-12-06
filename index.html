@@ -777,7 +777,7 @@ input:focus, select:focus, textarea:focus, button:focus-visible, a:focus-visible
   touch-action: none;
 }
 
-/* A4 Live Preview Sheet (1:1 Parity with D:\CV\src\cover_letter_en.html & sl_formal.html) */
+/* A4 Live Preview Sheet (1:1 Parity with cover_letter_en.html & sl_formal.html) */
 .preview-toolbar {
   display: flex;
   align-items: center;
@@ -1836,8 +1836,8 @@ window.STUDIO_CONFIG = {"mode": "pwa", "embeddedSignatureDataUrl": "", "embedded
     'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
   ];
 
-  // Canonical Evidence Modules strictly aligned with D:\CV\src\cover_letter_en.html,
-  // D:\CV\src\sl_formal.html, D:\CV\INTERVIEW_BRIEF_SHEET.md & candidate_profile.json
+  // Canonical Evidence Modules aligned with cover_letter_en.html,
+  // sl_formal.html, INTERVIEW_BRIEF_SHEET & candidate_profile.json
   var EVIDENCE_MODULES = [
     {
       id: 'motor_scada',
@@ -2703,7 +2703,7 @@ window.STUDIO_CONFIG = {"mode": "pwa", "embeddedSignatureDataUrl": "", "embedded
         ('Bersama lamaran ini saya sertakan Curriculum Vitae serta Portofolio Teknik 8 halaman. Saya siap langsung bergabung, terbiasa dengan disiplin keselamatan kerja K3, dan bersedia ditempatkan sesuai kebutuhan proyek ' + company + '. Atas perhatian Bapak/Ibu, saya ucapkan terima kasih.')
       );
     } else {
-      // 1:1 Parity with D:\CV\src\sl_formal.html
+      // 1:1 Parity with sl_formal.html
       bioRows = [
         { label: 'Nama', value: 'Oktafian Bayu Prakosa, S.T.' },
         { label: 'Tempat, Tanggal Lahir', value: birth || '(Lengkapi TTL di tab Kit -> Pengaturan Perangkat)' },
@@ -2871,7 +2871,7 @@ window.STUDIO_CONFIG = {"mode": "pwa", "embeddedSignatureDataUrl": "", "embedded
       );
     }
 
-    // 1:1 Parity with D:\CV\src\cover_letter_en.html (en_mnc / id_pro / en_fast)
+    // 1:1 Parity with cover_letter_en.html (en_mnc / id_pro / en_fast)
     return (
       '<article class="a4-sheet modern-sheet" data-template="' + escHtml(spec.template) + '">' +
         '<header class="modern-header">' +
@@ -3021,7 +3021,7 @@ window.STUDIO_CONFIG = {"mode": "pwa", "embeddedSignatureDataUrl": "", "embedded
     return items;
   }
 
-  // Verbatim alignment with D:\CV\INTERVIEW_BRIEF_SHEET.md
+  // Verbatim alignment with INTERVIEW_BRIEF_SHEET
   function getInterviewPrepDeck(company, role) {
     var co = sanitizeText(company) || 'your organization';
     var rl = sanitizeText(role) || 'this engineering position';
@@ -3064,7 +3064,7 @@ window.STUDIO_CONFIG = {"mode": "pwa", "embeddedSignatureDataUrl": "", "embedded
     ];
   }
 
-  // Aligned with D:\CV\JOBSEEKER_PLATFORMS_MASTER_KIT.md (Portals + Direct MNC ATS)
+  // Aligned with JOBSEEKER_PLATFORMS_MASTER_KIT (Portals + Direct MNC ATS)
   function getDiscoveryLaunchpad(roleQuery, locationQuery) {
     var role = sanitizeText(roleQuery) || 'Electrical Automation Engineer';
     var loc = sanitizeText(locationQuery) || 'Indonesia';
@@ -3346,7 +3346,7 @@ window.STUDIO_CONFIG = {"mode": "pwa", "embeddedSignatureDataUrl": "", "embedded
     var cmds = [];
     var annots = [];
     var isFormal = spec.template === 'id_formal';
-    // Match D:\CV\src\cover_letter_en.html & sl_formal.html: Georgia/Times-Roman serif body
+    // Match cover_letter_en.html & sl_formal.html: Georgia/Times-Roman serif body
     var baseFont = '/F4';
     var boldFont = '/F5';
     var sansFont = '/F1';
@@ -3404,7 +3404,7 @@ window.STUDIO_CONFIG = {"mode": "pwa", "embeddedSignatureDataUrl": "", "embedded
     }
 
     if (isFormal) {
-      // 1:1 Parity with D:\CV\src\sl_formal.html
+      // 1:1 Parity with sl_formal.html
       drawText(boldFont, 13.5, MARGIN_L, y, '0.094 0.094 0.106', spec.candidateName);
       y -= 13;
       var formalLinks = [
@@ -3497,7 +3497,7 @@ window.STUDIO_CONFIG = {"mode": "pwa", "embeddedSignatureDataUrl": "", "embedded
       drawText(boldFont, fs, sigBlockX, y, '0.094 0.094 0.106', spec.candidateName);
       drawRule(sigBlockX, y - 1.8, sigBlockX + nameW, 0.8, '0.094 0.094 0.106');
     } else {
-      // 1:1 Parity with D:\CV\src\cover_letter_en.html
+      // 1:1 Parity with cover_letter_en.html
       drawText(boldFont, Math.min(15, fs + 4.8), MARGIN_L, y, '0.094 0.094 0.106', spec.candidateName);
       y -= 14;
       drawText(sansBoldFont, 8.8, MARGIN_L, y, '0.024 0.373 0.275', spec.candidateTitle);
