@@ -2026,7 +2026,7 @@ window.STUDIO_CONFIG = {"mode": "pwa", "embeddedSignatureDataUrl": "", "embedded
     { rx: /(?:fluent|native|wajib)\s*(?:mandarin|chinese|japanese|korean|german)|(?:mandarin|japanese)\s*(?:required|wajib)/i, msg: 'Membutuhkan kefasihan bahasa asing khusus (Mandarin/Jepang/Korea/Jerman)' },
     { rx: /(?:us citizen|green card|security clearance|u\.s\. work authorization|must reside in the us|usa only|eu work permit)/i, msg: 'Membutuhkan izin kerja / kewarganegaraan AS atau Eropa' },
     { rx: /(?:phd required|doctorate required|gelar s3)/i, msg: 'Membutuhkan gelar S3 / PhD' },
-    { rx: /(?:gaji|salary)\s*(?:rp|idr)?\s*[1-4](?:[\.,]\d{3})?(?:[\.,]000)?\s*(?:juta|jt)?/i, msg: 'Kisaran gaji berpotensi di bawah standar minimum (Rp 6,5 jt/bulan)' }
+    { rx: /(?:gaji|salary)\s*(?:rp|idr)?\s*[1-4](?:[.,]\d{3})?(?:[.,]000)?\s*(?:juta|jt)?/i, msg: 'Kisaran gaji berpotensi di bawah standar minimum (Rp 6,5 jt/bulan)' }
   ];
 
   var DOC_TITLE_MAP_FORMAL = {
@@ -2174,7 +2174,7 @@ window.STUDIO_CONFIG = {"mode": "pwa", "embeddedSignatureDataUrl": "", "embedded
     var year = Number(parts[0]);
     var monthIdx = Number(parts[1]) - 1;
     var day = Number(parts[2]);
-    if (isNaN(year) || isNaN(day) || monthIdx < 0 || monthIdx > 11) {
+    if (Number.isNaN(year) || Number.isNaN(day) || monthIdx < 0 || monthIdx > 11) {
       return sanitizeText(isoDate);
     }
     if (lang === 'id') {
@@ -4596,7 +4596,7 @@ window.STUDIO_CONFIG = {"mode": "pwa", "embeddedSignatureDataUrl": "", "embedded
       var raw = localStorage.getItem(key);
       if (!raw) return fallback;
       return JSON.parse(raw);
-    } catch (e) {
+    } catch (_e) {
       return fallback;
     }
   }
@@ -4604,7 +4604,7 @@ window.STUDIO_CONFIG = {"mode": "pwa", "embeddedSignatureDataUrl": "", "embedded
   function saveJson(key, value) {
     try {
       localStorage.setItem(key, JSON.stringify(value));
-    } catch (e) {}
+    } catch (_e) {}
   }
 
   var state = loadJson(KEYS.DRAFT, null) || {
@@ -4698,7 +4698,7 @@ window.STUDIO_CONFIG = {"mode": "pwa", "embeddedSignatureDataUrl": "", "embedded
     try {
       document.execCommand('copy');
       showToast((label || 'Teks') + ' berhasil disalin');
-    } catch (e) {
+    } catch (_e) {
       showToast('Gagal menyalin otomatis, silakan copy manual');
     }
     document.body.removeChild(ta);
@@ -5217,7 +5217,7 @@ window.STUDIO_CONFIG = {"mode": "pwa", "embeddedSignatureDataUrl": "", "embedded
       else if (currentRadarChip === 'JobStreet' && srcHay.indexOf('jobstreet') === -1) return false;
       else if (currentRadarChip === 'LinkedIn' && srcHay.indexOf('linkedin') === -1) return false;
       else if (currentRadarChip === 'Indeed' && srcHay.indexOf('indeed') === -1) return false;
-      else if (currentRadarChip === 'Remote' && !!j.isIndonesia) return false;
+      else if (currentRadarChip === 'Remote' && j.isIndonesia) return false;
       else if ((currentRadarChip === 'TRACK_A' || currentRadarChip === 'TRACK_B') && (j.recommendedTrack || 'TRACK_A') !== currentRadarChip) return false;
 
       if (locQ && (j.location || '').toLowerCase().indexOf(locQ) === -1) return false;
@@ -5545,7 +5545,7 @@ window.STUDIO_CONFIG = {"mode": "pwa", "embeddedSignatureDataUrl": "", "embedded
       return resp.text().then(function (txt) {
         var json;
         try { json = JSON.parse(txt); }
-        catch (e) { throw new Error('Respon Apps Script tidak valid (cek deployment "Anyone")'); }
+        catch (_e) { throw new Error('Respon Apps Script tidak valid (cek deployment "Anyone")'); }
         if (!json || json.ok === false) throw new Error((json && json.error) || 'Request Apps Script ditolak');
         return json;
       });
@@ -6238,7 +6238,7 @@ window.STUDIO_CONFIG = {"mode": "pwa", "embeddedSignatureDataUrl": "", "embedded
 
   function getResolvedTheme() {
     var saved = '';
-    try { saved = localStorage.getItem(KEYS.THEME) || ''; } catch (e) {}
+    try { saved = localStorage.getItem(KEYS.THEME) || ''; } catch (_e) {}
     if (saved === 'dark' || saved === 'light') return saved;
     if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) return 'dark';
     return 'light';
@@ -6248,7 +6248,7 @@ window.STUDIO_CONFIG = {"mode": "pwa", "embeddedSignatureDataUrl": "", "embedded
     var next = theme === 'dark' ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', next);
     if (persist) {
-      try { localStorage.setItem(KEYS.THEME, next); } catch (e) {}
+      try { localStorage.setItem(KEYS.THEME, next); } catch (_e) {}
     }
     var btn = $('themeToggleBtn');
     if (btn) {
