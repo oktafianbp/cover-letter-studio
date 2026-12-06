@@ -1,34 +1,42 @@
 {
-  "pairs_passed": 11,
+  "pairs_passed": 10,
   "total_pairs": 12,
   "lockout_blocked_requests": 20,
   "pairs": [
     {
-      "Pair": "Light Ink on Canvas",
-      "FG": "#0F172A",
-      "BG": "#F2F7F5",
-      "WCAG": 16.49,
-      "Abs_APCA_Lc": 99.1,
+      "Pair": "Light Primary Ink on Warm Paper",
+      "FG": "#111315",
+      "BG": "#F7F7F4",
+      "WCAG": 17.35,
+      "Abs_APCA_Lc": 100.3,
       "PASS": true
     },
     {
-      "Pair": "Light Muted on Canvas",
-      "FG": "#475569",
-      "BG": "#F2F7F5",
-      "WCAG": 7.0,
-      "Abs_APCA_Lc": 80.8,
+      "Pair": "Light Muted Ink on Warm Paper",
+      "FG": "#4A525A",
+      "BG": "#F7F7F4",
+      "WCAG": 7.4,
+      "Abs_APCA_Lc": 82.6,
       "PASS": true
     },
     {
-      "Pair": "Emerald Dark on Surface",
-      "FG": "#065F46",
+      "Pair": "Precision Pine on White",
+      "FG": "#0B5D4E",
       "BG": "#FFFFFF",
-      "WCAG": 7.68,
-      "Abs_APCA_Lc": 86.2,
+      "WCAG": 7.81,
+      "Abs_APCA_Lc": 86.7,
       "PASS": true
     },
     {
-      "Pair": "Cobalt on Surface",
+      "Pair": "White Ink on Pine CTA",
+      "FG": "#FFFFFF",
+      "BG": "#0B5D4E",
+      "WCAG": 7.81,
+      "Abs_APCA_Lc": 91.5,
+      "PASS": true
+    },
+    {
+      "Pair": "Electrical Cobalt on White",
       "FG": "#1D4ED8",
       "BG": "#FFFFFF",
       "WCAG": 6.7,
@@ -36,68 +44,60 @@
       "PASS": true
     },
     {
-      "Pair": "Amber on Surface",
-      "FG": "#B45309",
+      "Pair": "Signal Amber Dark on White",
+      "FG": "#853D06",
       "BG": "#FFFFFF",
-      "WCAG": 5.02,
-      "Abs_APCA_Lc": 74.0,
+      "WCAG": 7.87,
+      "Abs_APCA_Lc": 86.7,
       "PASS": true
     },
     {
-      "Pair": "Rose on Surface",
-      "FG": "#BE123C",
+      "Pair": "Trip Crimson on White",
+      "FG": "#B91C1C",
       "BG": "#FFFFFF",
-      "WCAG": 6.29,
-      "Abs_APCA_Lc": 79.2,
+      "WCAG": 6.47,
+      "Abs_APCA_Lc": 80.2,
       "PASS": true
     },
     {
-      "Pair": "Light Ink on Dock",
-      "FG": "#F8FAFC",
-      "BG": "#0A2420",
-      "WCAG": 15.61,
-      "Abs_APCA_Lc": 102.2,
+      "Pair": "Dark Primary Ink on Graphite",
+      "FG": "#F3F5F7",
+      "BG": "#0E1114",
+      "WCAG": 17.33,
+      "Abs_APCA_Lc": 100.6,
       "PASS": true
     },
     {
-      "Pair": "Mint on Dock",
-      "FG": "#34D399",
-      "BG": "#0A2420",
-      "WCAG": 8.49,
-      "Abs_APCA_Lc": 64.0,
-      "PASS": true
-    },
-    {
-      "Pair": "Dark Ink on Dark Canvas",
-      "FG": "#F8FAFC",
-      "BG": "#081216",
-      "WCAG": 18.11,
-      "Abs_APCA_Lc": 103.9,
-      "PASS": true
-    },
-    {
-      "Pair": "Dark Muted on Dark Surface",
-      "FG": "#CBD5E1",
-      "BG": "#0F1D22",
-      "WCAG": 11.6,
-      "Abs_APCA_Lc": 78.9,
-      "PASS": true
-    },
-    {
-      "Pair": "Dark Emerald on Surface",
-      "FG": "#34D399",
-      "BG": "#0F1D22",
-      "WCAG": 8.96,
-      "Abs_APCA_Lc": 64.7,
-      "PASS": true
-    },
-    {
-      "Pair": "Dark Sky on Surface",
-      "FG": "#38BDF8",
-      "BG": "#0F1D22",
-      "WCAG": 8.04,
-      "Abs_APCA_Lc": 59.1,
+      "Pair": "Dark Muted Ink on Slate",
+      "FG": "#A6B1BC",
+      "BG": "#161B20",
+      "WCAG": 7.95,
+      "Abs_APCA_Lc": 57.9,
       "PASS": false
+    },
+    {
+      "Pair": "Dark Emerald on Slate",
+      "FG": "#34D399",
+      "BG": "#161B20",
+      "WCAG": 9.01,
+      "Abs_APCA_Lc": 64.8,
+      "PASS": true
+    },
+    {
+      "Pair": "Dark Cobalt on Slate",
+      "FG": "#60A5FA",
+      "BG": "#161B20",
+      "WCAG": 6.82,
+      "Abs_APCA_Lc": 51.0,
+      "PASS": false
+    },
+    {
+      "Pair": "Tektronix Scope Trace",
+      "FG": "#34D399",
+      "BG": "#11161C",
+      "WCAG": 9.45,
+      "Abs_APCA_Lc": 65.3,
+      "PASS": true
     }
   ]
 }
