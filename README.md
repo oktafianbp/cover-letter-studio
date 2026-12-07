@@ -4,7 +4,9 @@
   <img alt="Apply Studio PWA" src="assets/header-light.svg" width="880">
 </picture>
 
-# Apply Studio (Zero-Quota Jobseeker Command Center)
+# Apply Studio (Personal Jobseeker Command Center PWA)
+
+> **Scope Separation:** This repository hosts Oktafian's **personal job-search & cover-letter automation PWA** (`oktafianbp.github.io/cover-letter-studio/`). For **Recruiters & Hiring Managers** evaluating Oktafian's engineering portfolio, case studies, and 9 Colab labs, visit the dedicated public portfolio at **[https://oktafianbp.github.io/](https://oktafianbp.github.io/)**.
 
 Offline-first iPhone PWA & Desktop suite built with zero AI token usage, zero custom domains, and zero paid servers.
 
