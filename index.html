@@ -4999,8 +4999,30 @@ window.STUDIO_CONFIG = {"mode": "pwa", "embeddedSignatureDataUrl": "", "embedded
         '</div></div>'
       : '<div class="alert alert-ok">Semua keyword teknis utama JD sudah terwakili di Cover Letter aktif.</div>';
 
-    mount.innerHTML = blockerHtml + okHtml + gapHtml;
+    var totalReq = gap.matchedVerified.length + gap.missingInjectables.length;
+    var covPct = totalReq > 0 ? Math.round((gap.matchedVerified.length / totalReq) * 100) : 100;
+    var compParam = encodeURIComponent((state.company || 'Engineering Team').trim());
+    var roleParam = encodeURIComponent((state.role || 'OT-IT Systems Engineer').trim());
+    var trackKey = /power|elec|pln|scada|plc/i.test((state.role || '') + ' ' + jdText) ? 'power' : 'systems';
+    var customPortalUrl = 'https://oktafianbp.github.io/?company=' + compParam + '&role=' + roleParam + '&track=' + trackKey;
+    var covHtml = '<div class="alert alert-ok" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">' +
+      '<span><strong>ATS Keyword Coverage: ' + covPct + '%</strong> (' + gap.matchedVerified.length + '/' + totalReq + ' bukti terwakili)</span>' +
+      '<button type="button" class="btn btn-sm" id="copyPersonalizedPortalBtn">Copy Personal Portfolio Link</button>' +
+      '</div>';
+
+    mount.innerHTML = covHtml + blockerHtml + okHtml + gapHtml;
     mount.classList.remove('hidden');
+
+    var cpBtn = $('copyPersonalizedPortalBtn');
+    if (cpBtn) {
+      cpBtn.addEventListener('click', function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(customPortalUrl).then(function () {
+            showToast('Personalized link disalin: ' + customPortalUrl);
+          }).catch(function () { showToast(customPortalUrl); });
+        }
+      });
+    }
 
     mount.querySelectorAll('button[data-inject-idx]').forEach(function (btn) {
       btn.addEventListener('click', function () {
