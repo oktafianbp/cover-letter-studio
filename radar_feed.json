@@ -1,52 +1,14 @@
 {
-  "generatedAt": "2026-12-08T01:44:40.535708+00:00",
+  "generatedAt": "2026-12-08T00:53:50.461747+00:00",
   "focus": "Global Electrical, Power, PLC/SCADA & IIoT Engineering (Indonesia Priority #1 + APAC/GCC/EU/AU/Remote + English/TOEFL 590)",
-  "sourcesScanned": 17,
-  "totalMatchedBeforeCap": 43,
+  "sourcesScanned": 24,
+  "totalMatchedBeforeCap": 244,
   "dedupStats": {
-    "new_added": 33,
-    "duplicates_skipped": 10,
+    "new_added": 1,
+    "duplicates_skipped": 40,
     "retained_active": 120
   },
   "jobs": [
-    {
-      "id": "id_job-d3c44196",
-      "title": "IP/Datacomm Network Engineer",
-      "company": "Lintas Teknologi Indonesia",
-      "ats": "ATS (LinkedIn ID)",
-      "location": "Jakarta, Indonesia",
-      "salary": "Not Disclosed",
-      "url": "https://id.linkedin.com/jobs/view/ip-datacomm-network-engineer-at-lintas-teknologi-indonesia-4499213582",
-      "postedAt": "2026-12-08",
-      "matchScore": 89,
-      "recommendedTrack": "TRACK_A",
-      "pillar": "AUTOMATION_PLC",
-      "isIndonesia": true,
-      "tags": [],
-      "firstSeen": "2026-12-08",
-      "lastSeen": "2026-12-08",
-      "isNew": true
-    },
-    {
-      "id": "linkedin_4496915095",
-      "title": "Field Service Engineer",
-      "company": "Metso",
-      "ats": "LinkedIn ID",
-      "location": "Timuka, Papua, Indonesia",
-      "salary": "Competitive",
-      "url": "https://id.linkedin.com/jobs/view/field-service-engineer-at-metso-4496915095",
-      "postedAt": "2026-12-08",
-      "matchScore": 89,
-      "recommendedTrack": "TRACK_A",
-      "pillar": "AUTOMATION_PLC",
-      "isIndonesia": true,
-      "tags": [
-        "field service"
-      ],
-      "firstSeen": "2026-12-08",
-      "lastSeen": "2026-12-08",
-      "isNew": true
-    },
     {
       "id": "id_job-cc829711",
       "title": "Regional FSE-Automation",
@@ -141,24 +103,6 @@
       "tags": [
         "instrument"
       ],
-      "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-03",
-      "isNew": false
-    },
-    {
-      "id": "id_job-7e8b8d8f",
-      "title": "Instrumentation & Controls Engineer",
-      "company": "Beca",
-      "ats": "Indeed ID (Instrumentation Control)",
-      "location": "Gresik, East Java",
-      "salary": "Not Disclosed",
-      "url": "https://id.indeed.com/viewjob?jk=a0d98522c615c009",
-      "postedAt": "2026-12-03",
-      "matchScore": 98,
-      "recommendedTrack": "TRACK_A",
-      "pillar": "AUTOMATION_PLC",
-      "isIndonesia": true,
-      "tags": [],
       "firstSeen": "2026-12-03",
       "lastSeen": "2026-12-03",
       "isNew": false
@@ -307,7 +251,7 @@
       "matchScore": 95,
       "recommendedTrack": "TRACK_A",
       "pillar": "AUTOMATION_PLC",
-      "isIndonesia": true,
+      "isIndonesia": false,
       "tags": [
         "automation"
       ],
@@ -347,26 +291,6 @@
       "pillar": "AUTOMATION_PLC",
       "isIndonesia": true,
       "tags": [],
-      "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-03",
-      "isNew": false
-    },
-    {
-      "id": "id_job-24ccda44",
-      "title": "Electrical Engineer",
-      "company": "PT Arup Indonesia",
-      "ats": "JobStreet ID (Electrical Engineer)",
-      "location": "Jakarta, Indonesia",
-      "salary": "Not Disclosed",
-      "url": "https://id.jobstreet.com/id/job/95928728",
-      "postedAt": "2026-12-03",
-      "matchScore": 95,
-      "recommendedTrack": "TRACK_A",
-      "pillar": "POWER_ENERGY",
-      "isIndonesia": true,
-      "tags": [
-        "electrical"
-      ],
       "firstSeen": "2026-12-03",
       "lastSeen": "2026-12-03",
       "isNew": false
@@ -424,7 +348,7 @@
       "matchScore": 92,
       "recommendedTrack": "TRACK_A",
       "pillar": "AUTOMATION_PLC",
-      "isIndonesia": true,
+      "isIndonesia": false,
       "tags": [
         "automation",
         "plc"
@@ -494,6 +418,24 @@
       "isNew": false
     },
     {
+      "id": "id_job-7e8b8d8f",
+      "title": "Instrumentation & Controls Engineer",
+      "company": "Beca",
+      "ats": "Indeed ID (Instrumentation Control)",
+      "location": "Gresik, East Java",
+      "salary": "Not Disclosed",
+      "url": "https://id.indeed.com/viewjob?jk=a0d98522c615c009",
+      "postedAt": "2026-12-03",
+      "matchScore": 92,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "AUTOMATION_PLC",
+      "isIndonesia": false,
+      "tags": [],
+      "firstSeen": "2026-12-03",
+      "lastSeen": "2026-12-03",
+      "isNew": false
+    },
+    {
       "id": "id_job-a667db37",
       "title": "Engineer, Instrumentation & Control Engineering",
       "company": "Mubadala Energy Indonesia",
@@ -546,7 +488,7 @@
       "matchScore": 92,
       "recommendedTrack": "TRACK_A",
       "pillar": "AUTOMATION_PLC",
-      "isIndonesia": true,
+      "isIndonesia": false,
       "tags": [],
       "firstSeen": "2026-12-03",
       "lastSeen": "2026-12-03",
@@ -627,7 +569,7 @@
       "matchScore": 92,
       "recommendedTrack": "TRACK_A",
       "pillar": "AUTOMATION_PLC",
-      "isIndonesia": true,
+      "isIndonesia": false,
       "tags": [
         "iot",
         "scada"
@@ -669,7 +611,7 @@
       "matchScore": 92,
       "recommendedTrack": "TRACK_A",
       "pillar": "AUTOMATION_PLC",
-      "isIndonesia": true,
+      "isIndonesia": false,
       "tags": [
         "automation",
         "electrical"
@@ -690,7 +632,7 @@
       "matchScore": 92,
       "recommendedTrack": "TRACK_A",
       "pillar": "AUTOMATION_PLC",
-      "isIndonesia": true,
+      "isIndonesia": false,
       "tags": [],
       "firstSeen": "2026-12-03",
       "lastSeen": "2026-12-03",
@@ -708,7 +650,7 @@
       "matchScore": 92,
       "recommendedTrack": "TRACK_A",
       "pillar": "AUTOMATION_PLC",
-      "isIndonesia": true,
+      "isIndonesia": false,
       "tags": [],
       "firstSeen": "2026-12-03",
       "lastSeen": "2026-12-03",
@@ -744,7 +686,7 @@
       "matchScore": 92,
       "recommendedTrack": "TRACK_A",
       "pillar": "AUTOMATION_PLC",
-      "isIndonesia": true,
+      "isIndonesia": false,
       "tags": [],
       "firstSeen": "2026-12-03",
       "lastSeen": "2026-12-03",
@@ -762,7 +704,7 @@
       "matchScore": 92,
       "recommendedTrack": "TRACK_A",
       "pillar": "AUTOMATION_PLC",
-      "isIndonesia": true,
+      "isIndonesia": false,
       "tags": [],
       "firstSeen": "2026-12-03",
       "lastSeen": "2026-12-03",
@@ -780,7 +722,7 @@
       "matchScore": 92,
       "recommendedTrack": "TRACK_A",
       "pillar": "AUTOMATION_PLC",
-      "isIndonesia": true,
+      "isIndonesia": false,
       "tags": [],
       "firstSeen": "2026-12-03",
       "lastSeen": "2026-12-03",
@@ -798,7 +740,7 @@
       "matchScore": 92,
       "recommendedTrack": "TRACK_A",
       "pillar": "POWER_ENERGY",
-      "isIndonesia": true,
+      "isIndonesia": false,
       "tags": [
         "solar"
       ],
@@ -920,7 +862,7 @@
       "matchScore": 92,
       "recommendedTrack": "TRACK_A",
       "pillar": "POWER_ENERGY",
-      "isIndonesia": true,
+      "isIndonesia": false,
       "tags": [],
       "firstSeen": "2026-12-03",
       "lastSeen": "2026-12-03",
@@ -997,7 +939,7 @@
       "matchScore": 92,
       "recommendedTrack": "TRACK_A",
       "pillar": "POWER_ENERGY",
-      "isIndonesia": true,
+      "isIndonesia": false,
       "tags": [],
       "firstSeen": "2026-12-03",
       "lastSeen": "2026-12-03",
@@ -1015,7 +957,7 @@
       "matchScore": 92,
       "recommendedTrack": "TRACK_A",
       "pillar": "POWER_ENERGY",
-      "isIndonesia": true,
+      "isIndonesia": false,
       "tags": [],
       "firstSeen": "2026-12-03",
       "lastSeen": "2026-12-03",
@@ -1151,7 +1093,7 @@
       "matchScore": 91,
       "recommendedTrack": "TRACK_A",
       "pillar": "AUTOMATION_PLC",
-      "isIndonesia": true,
+      "isIndonesia": false,
       "tags": [
         "automation"
       ],
@@ -1175,8 +1117,7 @@
       "tags": [],
       "firstSeen": "2026-12-03",
       "lastSeen": "2026-12-08",
-      "isNew": false,
-      "altUrls": "https://id.linkedin.com/jobs/view/field-services-engineer-at-siddhivinayak-agri-processing-pvt-ltd-sv-agri-4496693825"
+      "isNew": false
     },
     {
       "id": "id_job-13879602",
@@ -1230,8 +1171,7 @@
       "tags": [],
       "firstSeen": "2026-12-03",
       "lastSeen": "2026-12-08",
-      "isNew": false,
-      "altUrls": "https://id.linkedin.com/jobs/view/field-service-engineer-at-omterra-4497143029"
+      "isNew": false
     },
     {
       "id": "id_job-1df018d5",
@@ -1302,7 +1242,7 @@
       "matchScore": 89,
       "recommendedTrack": "TRACK_A",
       "pillar": "AUTOMATION_PLC",
-      "isIndonesia": true,
+      "isIndonesia": false,
       "tags": [
         "plc"
       ],
@@ -1327,6 +1267,24 @@
       "firstSeen": "2026-12-06",
       "lastSeen": "2026-12-08",
       "isNew": false
+    },
+    {
+      "id": "id_job-d3c44196",
+      "title": "IP/Datacomm Network Engineer",
+      "company": "Lintas Teknologi Indonesia",
+      "ats": "ATS (LinkedIn ID)",
+      "location": "Jakarta, Indonesia",
+      "salary": "Not Disclosed",
+      "url": "https://id.linkedin.com/jobs/view/ip-datacomm-network-engineer-at-lintas-teknologi-indonesia-4499213582",
+      "postedAt": "2026-12-08",
+      "matchScore": 89,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "AUTOMATION_PLC",
+      "isIndonesia": true,
+      "tags": [],
+      "firstSeen": "2026-12-08",
+      "lastSeen": "2026-12-08",
+      "isNew": true
     },
     {
       "id": "id_job-e56856f4",
@@ -1528,7 +1486,7 @@
       "matchScore": 89,
       "recommendedTrack": "TRACK_A",
       "pillar": "AUTOMATION_PLC",
-      "isIndonesia": true,
+      "isIndonesia": false,
       "tags": [
         "control"
       ],
@@ -1628,7 +1586,7 @@
       "matchScore": 89,
       "recommendedTrack": "TRACK_A",
       "pillar": "AUTOMATION_PLC",
-      "isIndonesia": true,
+      "isIndonesia": false,
       "tags": [
         "automation"
       ],
@@ -1648,7 +1606,7 @@
       "matchScore": 89,
       "recommendedTrack": "TRACK_A",
       "pillar": "POWER_ENERGY",
-      "isIndonesia": true,
+      "isIndonesia": false,
       "tags": [
         "electrical"
       ],
@@ -1728,7 +1686,7 @@
       "matchScore": 89,
       "recommendedTrack": "TRACK_A",
       "pillar": "POWER_ENERGY",
-      "isIndonesia": true,
+      "isIndonesia": false,
       "tags": [
         "electrical"
       ],
@@ -1788,7 +1746,7 @@
       "matchScore": 89,
       "recommendedTrack": "TRACK_A",
       "pillar": "AUTOMATION_PLC",
-      "isIndonesia": true,
+      "isIndonesia": false,
       "tags": [
         "control"
       ],
@@ -1828,7 +1786,7 @@
       "matchScore": 89,
       "recommendedTrack": "TRACK_A",
       "pillar": "POWER_ENERGY",
-      "isIndonesia": true,
+      "isIndonesia": false,
       "tags": [
         "electrical"
       ],
@@ -1888,7 +1846,7 @@
       "matchScore": 89,
       "recommendedTrack": "TRACK_A",
       "pillar": "POWER_ENERGY",
-      "isIndonesia": true,
+      "isIndonesia": false,
       "tags": [
         "electrical"
       ],
@@ -1968,6 +1926,26 @@
       "matchScore": 89,
       "recommendedTrack": "TRACK_A",
       "pillar": "POWER_ENERGY",
+      "isIndonesia": false,
+      "tags": [
+        "electrical"
+      ],
+      "firstSeen": "2026-12-03",
+      "lastSeen": "2026-12-03",
+      "isNew": false
+    },
+    {
+      "id": "id_job-24ccda44",
+      "title": "Electrical Engineer",
+      "company": "PT Arup Indonesia",
+      "ats": "JobStreet ID (Electrical Engineer)",
+      "location": "Jakarta, Indonesia",
+      "salary": "Not Disclosed",
+      "url": "https://id.jobstreet.com/id/job/95928728",
+      "postedAt": "2026-12-03",
+      "matchScore": 89,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "POWER_ENERGY",
       "isIndonesia": true,
       "tags": [
         "electrical"
@@ -1988,7 +1966,7 @@
       "matchScore": 89,
       "recommendedTrack": "TRACK_A",
       "pillar": "POWER_ENERGY",
-      "isIndonesia": true,
+      "isIndonesia": false,
       "tags": [
         "electrical"
       ],
@@ -2048,7 +2026,7 @@
       "matchScore": 89,
       "recommendedTrack": "TRACK_A",
       "pillar": "POWER_ENERGY",
-      "isIndonesia": true,
+      "isIndonesia": false,
       "tags": [
         "electrical"
       ],
@@ -2148,7 +2126,7 @@
       "matchScore": 89,
       "recommendedTrack": "TRACK_A",
       "pillar": "AUTOMATION_PLC",
-      "isIndonesia": true,
+      "isIndonesia": false,
       "tags": [
         "instrument"
       ],
@@ -2206,7 +2184,7 @@
       "matchScore": 89,
       "recommendedTrack": "TRACK_A",
       "pillar": "AUTOMATION_PLC",
-      "isIndonesia": true,
+      "isIndonesia": false,
       "tags": [],
       "firstSeen": "2026-12-03",
       "lastSeen": "2026-12-03",
@@ -2244,7 +2222,7 @@
       "matchScore": 89,
       "recommendedTrack": "TRACK_A",
       "pillar": "EMBEDDED_IIOT",
-      "isIndonesia": true,
+      "isIndonesia": false,
       "tags": [
         "iot"
       ],
@@ -2304,7 +2282,7 @@
       "matchScore": 89,
       "recommendedTrack": "TRACK_A",
       "pillar": "AUTOMATION_PLC",
-      "isIndonesia": true,
+      "isIndonesia": false,
       "tags": [],
       "firstSeen": "2026-12-03",
       "lastSeen": "2026-12-03",
@@ -2339,6 +2317,26 @@
       "postedAt": "2026-12-03",
       "matchScore": 89,
       "recommendedTrack": "TRACK_A",
+      "pillar": "EMBEDDED_IIOT",
+      "isIndonesia": true,
+      "tags": [
+        "iot"
+      ],
+      "firstSeen": "2026-12-03",
+      "lastSeen": "2026-12-03",
+      "isNew": false
+    },
+    {
+      "id": "id_job-e409f9f1",
+      "title": "IoT Programmer",
+      "company": "PT Fiber Networks Indonesia (HO)",
+      "ats": "JobStreet ID (Industrial SCADA/IIoT Software)",
+      "location": "Indonesia",
+      "salary": "Not Disclosed",
+      "url": "https://id.jobstreet.com/id/job/96098828",
+      "postedAt": "2026-12-03",
+      "matchScore": 89,
+      "recommendedTrack": "TRACK_B",
       "pillar": "EMBEDDED_IIOT",
       "isIndonesia": true,
       "tags": [
