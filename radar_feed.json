@@ -1,211 +1,32 @@
 {
-  "generatedAt": "2026-12-08T18:00:06.274926+00:00",
+  "generatedAt": "2026-12-09T03:38:56.609956+00:00",
   "focus": "Global Electrical, Power, PLC/SCADA & IIoT Engineering (Indonesia Priority #1 + APAC/GCC/EU/AU/Remote + English/TOEFL 590)",
   "sourcesScanned": 17,
-  "totalMatchedBeforeCap": 62,
+  "totalMatchedBeforeCap": 54,
   "dedupStats": {
-    "new_added": 43,
-    "duplicates_skipped": 19,
+    "new_added": 31,
+    "duplicates_skipped": 23,
     "retained_active": 120
   },
   "jobs": [
     {
-      "id": "linkedin_4475768965",
-      "title": "Commissioning Engineer (ELV)",
-      "company": "Gateway Search",
+      "id": "linkedin_4499087465",
+      "title": "System Integration Engineer",
+      "company": "Formulatrix Indonesia",
       "ats": "LinkedIn ID",
-      "location": "South Jakarta, Jakarta, Indonesia",
+      "location": "Salatiga, Central Java, Indonesia",
       "salary": "Competitive",
-      "url": "https://id.linkedin.com/jobs/view/commissioning-engineer-elv-at-gateway-search-4475768965",
-      "postedAt": "2026-12-08",
-      "matchScore": 92,
-      "recommendedTrack": "TRACK_A",
-      "pillar": "AUTOMATION_PLC",
-      "isIndonesia": true,
-      "tags": [
-        "commissioning",
-        "elv"
-      ],
-      "firstSeen": "2026-12-08",
-      "lastSeen": "2026-12-08",
-      "isNew": true
-    },
-    {
-      "id": "id_job-d3c44196",
-      "title": "IP/Datacomm Network Engineer",
-      "company": "Lintas Teknologi Indonesia",
-      "ats": "ATS (LinkedIn ID)",
-      "location": "Jakarta, Indonesia",
-      "salary": "Not Disclosed",
-      "url": "https://id.linkedin.com/jobs/view/ip-datacomm-network-engineer-at-lintas-teknologi-indonesia-4499213582",
-      "postedAt": "2026-12-08",
-      "matchScore": 89,
-      "recommendedTrack": "TRACK_A",
-      "pillar": "AUTOMATION_PLC",
-      "isIndonesia": true,
-      "tags": [],
-      "firstSeen": "2026-12-08",
-      "lastSeen": "2026-12-08",
-      "isNew": true
-    },
-    {
-      "id": "linkedin_4497429734",
-      "title": "Electrical Engineer",
-      "company": "bp",
-      "ats": "LinkedIn ID",
-      "location": "Jakarta, Jakarta, Indonesia",
-      "salary": "Competitive",
-      "url": "https://id.linkedin.com/jobs/view/electrical-engineer-at-bp-4497429734",
-      "postedAt": "2026-12-08",
-      "matchScore": 89,
-      "recommendedTrack": "TRACK_A",
-      "pillar": "POWER_ENERGY",
-      "isIndonesia": true,
-      "tags": [
-        "electrical"
-      ],
-      "firstSeen": "2026-12-08",
-      "lastSeen": "2026-12-08",
-      "isNew": true
-    },
-    {
-      "id": "linkedin_4481453266",
-      "title": "Automation Engineer",
-      "company": "dsm-firmenich",
-      "ats": "LinkedIn ID",
-      "location": "West Karawang, West Java, Indonesia",
-      "salary": "Competitive",
-      "url": "https://id.linkedin.com/jobs/view/automation-engineer-at-dsm-firmenich-4481453266",
-      "postedAt": "2026-12-08",
-      "matchScore": 89,
-      "recommendedTrack": "TRACK_A",
-      "pillar": "AUTOMATION_PLC",
-      "isIndonesia": true,
-      "tags": [
-        "automation"
-      ],
-      "firstSeen": "2026-12-08",
-      "lastSeen": "2026-12-08",
-      "isNew": true
-    },
-    {
-      "id": "linkedin_4498033782",
-      "title": "MEP Engineer",
-      "company": "PT Putragaya Wahana",
-      "ats": "LinkedIn ID",
-      "location": "Jakarta Metropolitan Area",
-      "salary": "Competitive",
-      "url": "https://id.linkedin.com/jobs/view/mep-engineer-at-pt-putragaya-wahana-4498033782",
-      "postedAt": "2026-12-08",
-      "matchScore": 89,
-      "recommendedTrack": "TRACK_A",
-      "pillar": "POWER_ENERGY",
-      "isIndonesia": true,
-      "tags": [
-        "mep"
-      ],
-      "firstSeen": "2026-12-08",
-      "lastSeen": "2026-12-08",
-      "isNew": true
-    },
-    {
-      "id": "linkedin_4490640560",
-      "title": "Technician Mechanical Electrical Engineer (Alam Sutera)",
-      "company": "Giesecke+Devrient",
-      "ats": "LinkedIn ID",
-      "location": "Jakarta Metropolitan Area",
-      "salary": "Competitive",
-      "url": "https://id.linkedin.com/jobs/view/technician-mechanical-electrical-engineer-alam-sutera-at-giesecke%2Bdevrient-4490640560",
-      "postedAt": "2026-12-08",
-      "matchScore": 89,
-      "recommendedTrack": "TRACK_A",
-      "pillar": "POWER_ENERGY",
-      "isIndonesia": true,
-      "tags": [
-        "electrical"
-      ],
-      "firstSeen": "2026-12-08",
-      "lastSeen": "2026-12-08",
-      "isNew": true
-    },
-    {
-      "id": "linkedin_4499897817",
-      "title": "QA Automation Engineer",
-      "company": "Asiatek Solusi Indonesia",
-      "ats": "LinkedIn ID",
-      "location": "Jakarta Metropolitan Area",
-      "salary": "Competitive",
-      "url": "https://id.linkedin.com/jobs/view/qa-automation-engineer-at-asiatek-solusi-indonesia-4499897817",
-      "postedAt": "2026-12-08",
-      "matchScore": 89,
-      "recommendedTrack": "TRACK_A",
-      "pillar": "AUTOMATION_PLC",
-      "isIndonesia": true,
-      "tags": [
-        "automation"
-      ],
-      "firstSeen": "2026-12-08",
-      "lastSeen": "2026-12-08",
-      "isNew": true
-    },
-    {
-      "id": "linkedin_4483529294",
-      "title": "PP Electrical Technician",
-      "company": "PT Chandra Asri Pacific Tbk",
-      "ats": "LinkedIn ID",
-      "location": "Cilegon, Banten, Indonesia",
-      "salary": "Competitive",
-      "url": "https://id.linkedin.com/jobs/view/pp-electrical-technician-at-pt-chandra-asri-pacific-tbk-4483529294",
-      "postedAt": "2026-12-08",
-      "matchScore": 89,
-      "recommendedTrack": "TRACK_A",
-      "pillar": "POWER_ENERGY",
-      "isIndonesia": true,
-      "tags": [
-        "electrical"
-      ],
-      "firstSeen": "2026-12-08",
-      "lastSeen": "2026-12-08",
-      "isNew": true
-    },
-    {
-      "id": "linkedin_4483281878",
-      "title": "Field Service Engineer",
-      "company": "Sulzer",
-      "ats": "LinkedIn ID",
-      "location": "Kecamatan Purwakarta, Banten, Indonesia",
-      "salary": "Competitive",
-      "url": "https://id.linkedin.com/jobs/view/field-service-engineer-at-sulzer-4483281878",
-      "postedAt": "2026-12-08",
-      "matchScore": 89,
-      "recommendedTrack": "TRACK_A",
-      "pillar": "AUTOMATION_PLC",
-      "isIndonesia": true,
-      "tags": [
-        "field service"
-      ],
-      "firstSeen": "2026-12-08",
-      "lastSeen": "2026-12-08",
-      "isNew": true
-    },
-    {
-      "id": "linkedin_4496684921",
-      "title": "Test Engineer",
-      "company": "Flex",
-      "ats": "LinkedIn ID",
-      "location": "Batam, Riau Islands, Indonesia",
-      "salary": "Competitive",
-      "url": "https://id.linkedin.com/jobs/view/test-engineer-at-flex-4496684921",
-      "postedAt": "2026-12-08",
-      "matchScore": 80,
+      "url": "https://id.linkedin.com/jobs/view/system-integration-engineer-at-formulatrix-indonesia-4499087465",
+      "postedAt": "2026-12-09",
+      "matchScore": 86,
       "recommendedTrack": "MASTER",
       "pillar": "HYBRID_GRADUATE",
       "isIndonesia": true,
       "tags": [
-        "test engineer"
+        "system integration"
       ],
-      "firstSeen": "2026-12-08",
-      "lastSeen": "2026-12-08",
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
       "isNew": true
     },
     {
@@ -509,7 +330,7 @@
       "isIndonesia": true,
       "tags": [],
       "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-08",
+      "lastSeen": "2026-12-09",
       "isNew": false,
       "altUrls": "https://id.linkedin.com/jobs/view/data-center-engineering-operations-dc-communities-at-amazon-web-services-aws-4470985698"
     },
@@ -530,7 +351,7 @@
         "electrical"
       ],
       "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-08",
+      "lastSeen": "2026-12-09",
       "isNew": false,
       "altUrls": "https://id.linkedin.com/jobs/view/electrical-engineer-at-arup-4489757178"
     },
@@ -552,6 +373,27 @@
       ],
       "firstSeen": "2026-12-03",
       "lastSeen": "2026-12-03",
+      "isNew": false
+    },
+    {
+      "id": "linkedin_4475768965",
+      "title": "Commissioning Engineer (ELV)",
+      "company": "Gateway Search",
+      "ats": "LinkedIn ID",
+      "location": "South Jakarta, Jakarta, Indonesia",
+      "salary": "Competitive",
+      "url": "https://id.linkedin.com/jobs/view/commissioning-engineer-elv-at-gateway-search-4475768965",
+      "postedAt": "2026-12-08",
+      "matchScore": 92,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "AUTOMATION_PLC",
+      "isIndonesia": true,
+      "tags": [
+        "commissioning",
+        "elv"
+      ],
+      "firstSeen": "2026-12-08",
+      "lastSeen": "2026-12-09",
       "isNew": false
     },
     {
@@ -593,7 +435,7 @@
         "plc"
       ],
       "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-08",
+      "lastSeen": "2026-12-09",
       "isNew": false
     },
     {
@@ -1323,6 +1165,164 @@
       "isNew": false
     },
     {
+      "id": "id_job-d3c44196",
+      "title": "IP/Datacomm Network Engineer",
+      "company": "Lintas Teknologi Indonesia",
+      "ats": "ATS (LinkedIn ID)",
+      "location": "Jakarta, Indonesia",
+      "salary": "Not Disclosed",
+      "url": "https://id.linkedin.com/jobs/view/ip-datacomm-network-engineer-at-lintas-teknologi-indonesia-4499213582",
+      "postedAt": "2026-12-08",
+      "matchScore": 89,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "AUTOMATION_PLC",
+      "isIndonesia": true,
+      "tags": [],
+      "firstSeen": "2026-12-08",
+      "lastSeen": "2026-12-08",
+      "isNew": false
+    },
+    {
+      "id": "linkedin_4497429734",
+      "title": "Electrical Engineer",
+      "company": "bp",
+      "ats": "LinkedIn ID",
+      "location": "Jakarta, Jakarta, Indonesia",
+      "salary": "Competitive",
+      "url": "https://id.linkedin.com/jobs/view/electrical-engineer-at-bp-4497429734",
+      "postedAt": "2026-12-08",
+      "matchScore": 89,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "POWER_ENERGY",
+      "isIndonesia": true,
+      "tags": [
+        "electrical"
+      ],
+      "firstSeen": "2026-12-08",
+      "lastSeen": "2026-12-09",
+      "isNew": false
+    },
+    {
+      "id": "linkedin_4481453266",
+      "title": "Automation Engineer",
+      "company": "dsm-firmenich",
+      "ats": "LinkedIn ID",
+      "location": "West Karawang, West Java, Indonesia",
+      "salary": "Competitive",
+      "url": "https://id.linkedin.com/jobs/view/automation-engineer-at-dsm-firmenich-4481453266",
+      "postedAt": "2026-12-08",
+      "matchScore": 89,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "AUTOMATION_PLC",
+      "isIndonesia": true,
+      "tags": [
+        "automation"
+      ],
+      "firstSeen": "2026-12-08",
+      "lastSeen": "2026-12-09",
+      "isNew": false
+    },
+    {
+      "id": "linkedin_4498033782",
+      "title": "MEP Engineer",
+      "company": "PT Putragaya Wahana",
+      "ats": "LinkedIn ID",
+      "location": "Jakarta Metropolitan Area",
+      "salary": "Competitive",
+      "url": "https://id.linkedin.com/jobs/view/mep-engineer-at-pt-putragaya-wahana-4498033782",
+      "postedAt": "2026-12-08",
+      "matchScore": 89,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "POWER_ENERGY",
+      "isIndonesia": true,
+      "tags": [
+        "mep"
+      ],
+      "firstSeen": "2026-12-08",
+      "lastSeen": "2026-12-09",
+      "isNew": false
+    },
+    {
+      "id": "linkedin_4490640560",
+      "title": "Technician Mechanical Electrical Engineer (Alam Sutera)",
+      "company": "Giesecke+Devrient",
+      "ats": "LinkedIn ID",
+      "location": "Jakarta Metropolitan Area",
+      "salary": "Competitive",
+      "url": "https://id.linkedin.com/jobs/view/technician-mechanical-electrical-engineer-alam-sutera-at-giesecke%2Bdevrient-4490640560",
+      "postedAt": "2026-12-08",
+      "matchScore": 89,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "POWER_ENERGY",
+      "isIndonesia": true,
+      "tags": [
+        "electrical"
+      ],
+      "firstSeen": "2026-12-08",
+      "lastSeen": "2026-12-09",
+      "isNew": false
+    },
+    {
+      "id": "linkedin_4499897817",
+      "title": "QA Automation Engineer",
+      "company": "Asiatek Solusi Indonesia",
+      "ats": "LinkedIn ID",
+      "location": "Jakarta Metropolitan Area",
+      "salary": "Competitive",
+      "url": "https://id.linkedin.com/jobs/view/qa-automation-engineer-at-asiatek-solusi-indonesia-4499897817",
+      "postedAt": "2026-12-08",
+      "matchScore": 89,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "AUTOMATION_PLC",
+      "isIndonesia": true,
+      "tags": [
+        "automation"
+      ],
+      "firstSeen": "2026-12-08",
+      "lastSeen": "2026-12-09",
+      "isNew": false
+    },
+    {
+      "id": "linkedin_4483529294",
+      "title": "PP Electrical Technician",
+      "company": "PT Chandra Asri Pacific Tbk",
+      "ats": "LinkedIn ID",
+      "location": "Cilegon, Banten, Indonesia",
+      "salary": "Competitive",
+      "url": "https://id.linkedin.com/jobs/view/pp-electrical-technician-at-pt-chandra-asri-pacific-tbk-4483529294",
+      "postedAt": "2026-12-08",
+      "matchScore": 89,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "POWER_ENERGY",
+      "isIndonesia": true,
+      "tags": [
+        "electrical"
+      ],
+      "firstSeen": "2026-12-08",
+      "lastSeen": "2026-12-09",
+      "isNew": false
+    },
+    {
+      "id": "linkedin_4483281878",
+      "title": "Field Service Engineer",
+      "company": "Sulzer",
+      "ats": "LinkedIn ID",
+      "location": "Kecamatan Purwakarta, Banten, Indonesia",
+      "salary": "Competitive",
+      "url": "https://id.linkedin.com/jobs/view/field-service-engineer-at-sulzer-4483281878",
+      "postedAt": "2026-12-08",
+      "matchScore": 89,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "AUTOMATION_PLC",
+      "isIndonesia": true,
+      "tags": [
+        "field service"
+      ],
+      "firstSeen": "2026-12-08",
+      "lastSeen": "2026-12-09",
+      "isNew": false
+    },
+    {
       "id": "id_job-9546a8cd",
       "title": "Field Services Engineer",
       "company": "SIDDHIVINAYAK AGRI PROCESSING PVT LTD(SV AGRI)",
@@ -1391,7 +1391,7 @@
       "isIndonesia": true,
       "tags": [],
       "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-08",
+      "lastSeen": "2026-12-09",
       "isNew": false,
       "altUrls": "https://id.linkedin.com/jobs/view/field-service-engineer-at-omterra-4497143029"
     },
@@ -1410,7 +1410,7 @@
       "isIndonesia": true,
       "tags": [],
       "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-08",
+      "lastSeen": "2026-12-09",
       "isNew": false
     },
     {
@@ -1428,7 +1428,7 @@
       "isIndonesia": true,
       "tags": [],
       "firstSeen": "2026-12-06",
-      "lastSeen": "2026-12-08",
+      "lastSeen": "2026-12-09",
       "isNew": false
     },
     {
@@ -1449,7 +1449,7 @@
         "scada"
       ],
       "firstSeen": "2026-12-06",
-      "lastSeen": "2026-12-08",
+      "lastSeen": "2026-12-09",
       "isNew": false
     },
     {
@@ -1469,7 +1469,7 @@
         "plc"
       ],
       "firstSeen": "2026-12-06",
-      "lastSeen": "2026-12-08",
+      "lastSeen": "2026-12-09",
       "isNew": false
     },
     {
@@ -1565,7 +1565,7 @@
         "automation"
       ],
       "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-08",
+      "lastSeen": "2026-12-09",
       "isNew": false
     },
     {
