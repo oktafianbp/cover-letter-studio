@@ -1,14 +1,194 @@
 {
-  "generatedAt": "2026-12-09T03:38:56.609956+00:00",
+  "generatedAt": "2026-12-09T20:29:42.894045+00:00",
   "focus": "Global Electrical, Power, PLC/SCADA & IIoT Engineering (Indonesia Priority #1 + APAC/GCC/EU/AU/Remote + English/TOEFL 590)",
   "sourcesScanned": 17,
-  "totalMatchedBeforeCap": 54,
+  "totalMatchedBeforeCap": 75,
   "dedupStats": {
-    "new_added": 31,
-    "duplicates_skipped": 23,
+    "new_added": 50,
+    "duplicates_skipped": 25,
     "retained_active": 120
   },
   "jobs": [
+    {
+      "id": "linkedin_4497919600",
+      "title": "Facility Engineer",
+      "company": "Digital Realty Bersama",
+      "ats": "LinkedIn ID",
+      "location": "Jakarta, Indonesia",
+      "salary": "Competitive",
+      "url": "https://id.linkedin.com/jobs/view/facility-engineer-at-digital-realty-bersama-4497919600",
+      "postedAt": "2026-12-09",
+      "matchScore": 95,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "AUTOMATION_PLC",
+      "isIndonesia": true,
+      "tags": [
+        "facility engineer"
+      ],
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "isNew": true
+    },
+    {
+      "id": "linkedin_4499381708",
+      "title": "Power System Consultant",
+      "company": "Siemens",
+      "ats": "LinkedIn ID",
+      "location": "Jakarta Metropolitan Area",
+      "salary": "Competitive",
+      "url": "https://id.linkedin.com/jobs/view/power-system-consultant-at-siemens-4499381708",
+      "postedAt": "2026-12-09",
+      "matchScore": 95,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "POWER_ENERGY",
+      "isIndonesia": true,
+      "tags": [
+        "power system"
+      ],
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "isNew": true
+    },
+    {
+      "id": "linkedin_4499384809",
+      "title": "FPU Electrical Engineer #O&G1",
+      "company": "Bureau Veritas",
+      "ats": "LinkedIn ID",
+      "location": "Sungai Durian, South Kalimantan, Indonesia",
+      "salary": "Competitive",
+      "url": "https://id.linkedin.com/jobs/view/fpu-electrical-engineer-%23o-g1-at-bureau-veritas-4499384809",
+      "postedAt": "2026-12-09",
+      "matchScore": 89,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "POWER_ENERGY",
+      "isIndonesia": true,
+      "tags": [
+        "electrical"
+      ],
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "isNew": true
+    },
+    {
+      "id": "linkedin_4499379943",
+      "title": "ORF Electrical Engineer #O&G1",
+      "company": "Bureau Veritas",
+      "ats": "LinkedIn ID",
+      "location": "Sungai Durian, South Kalimantan, Indonesia",
+      "salary": "Competitive",
+      "url": "https://id.linkedin.com/jobs/view/orf-electrical-engineer-%23o-g1-at-bureau-veritas-4499379943",
+      "postedAt": "2026-12-09",
+      "matchScore": 89,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "POWER_ENERGY",
+      "isIndonesia": true,
+      "tags": [
+        "electrical"
+      ],
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "isNew": true
+    },
+    {
+      "id": "linkedin_4497929404",
+      "title": "Commissioning Engineer",
+      "company": "Astek",
+      "ats": "LinkedIn ID",
+      "location": "Jakarta, Indonesia",
+      "salary": "Competitive",
+      "url": "https://id.linkedin.com/jobs/view/commissioning-engineer-at-astek-4497929404",
+      "postedAt": "2026-12-09",
+      "matchScore": 89,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "AUTOMATION_PLC",
+      "isIndonesia": true,
+      "tags": [
+        "commissioning"
+      ],
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "isNew": true
+    },
+    {
+      "id": "linkedin_4500242765",
+      "title": "AI Process Automation Engineer",
+      "company": "Newlab+ Group",
+      "ats": "LinkedIn ID",
+      "location": "Jakarta, Indonesia",
+      "salary": "Competitive",
+      "url": "https://id.linkedin.com/jobs/view/ai-process-automation-engineer-at-newlab%2B-group-4500242765",
+      "postedAt": "2026-12-09",
+      "matchScore": 89,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "AUTOMATION_PLC",
+      "isIndonesia": true,
+      "tags": [
+        "automation"
+      ],
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "isNew": true
+    },
+    {
+      "id": "linkedin_4499387682",
+      "title": "SPS Control Engineer #O&G1",
+      "company": "Bureau Veritas",
+      "ats": "LinkedIn ID",
+      "location": "Sungai Durian, South Kalimantan, Indonesia",
+      "salary": "Competitive",
+      "url": "https://id.linkedin.com/jobs/view/sps-control-engineer-%23o-g1-at-bureau-veritas-4499387682",
+      "postedAt": "2026-12-09",
+      "matchScore": 89,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "AUTOMATION_PLC",
+      "isIndonesia": true,
+      "tags": [
+        "control engineer"
+      ],
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "isNew": true
+    },
+    {
+      "id": "linkedin_4500407579",
+      "title": "Full-Stack Developer — AI Automation & Integrations",
+      "company": "NGH Property Group",
+      "ats": "LinkedIn ID",
+      "location": "Bali, Indonesia",
+      "salary": "Competitive",
+      "url": "https://id.linkedin.com/jobs/view/full-stack-developer-%E2%80%94-ai-automation-integrations-at-ngh-property-group-4500407579",
+      "postedAt": "2026-12-09",
+      "matchScore": 89,
+      "recommendedTrack": "TRACK_B",
+      "pillar": "AUTOMATION_PLC",
+      "isIndonesia": true,
+      "tags": [
+        "automation"
+      ],
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "isNew": true
+    },
+    {
+      "id": "linkedin_4499322373",
+      "title": "Contract - Core Network Engineer",
+      "company": "Nawatech",
+      "ats": "LinkedIn ID",
+      "location": "Pondok Aren, Banten, Indonesia",
+      "salary": "Competitive",
+      "url": "https://id.linkedin.com/jobs/view/contract-core-network-engineer-at-nawatech-4499322373",
+      "postedAt": "2026-12-09",
+      "matchScore": 89,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "EMBEDDED_TELCO_BIO",
+      "isIndonesia": true,
+      "tags": [
+        "network engineer"
+      ],
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "isNew": true
+    },
     {
       "id": "linkedin_4499087465",
       "title": "System Integration Engineer",
@@ -202,8 +382,9 @@
         "electrical"
       ],
       "firstSeen": "2026-12-07",
-      "lastSeen": "2026-12-07",
-      "isNew": false
+      "lastSeen": "2026-12-09",
+      "isNew": false,
+      "altUrls": "https://id.linkedin.com/jobs/view/expression-of-interest-electrical-engineer-design-reviewer-port-infrastructure-construction-at-worley-4490768054"
     },
     {
       "id": "id_job-091a248d",
@@ -1179,7 +1360,7 @@
       "isIndonesia": true,
       "tags": [],
       "firstSeen": "2026-12-08",
-      "lastSeen": "2026-12-08",
+      "lastSeen": "2026-12-09",
       "isNew": false
     },
     {
@@ -2173,184 +2354,6 @@
       "isIndonesia": true,
       "tags": [
         "electrical"
-      ],
-      "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-03",
-      "isNew": false
-    },
-    {
-      "id": "id_job-98dc03bb",
-      "title": "Electrical Engineer",
-      "company": "Borneo Energy Harapan",
-      "ats": "JobStreet ID (Electrical Engineer)",
-      "location": "Balikpapan, East Kalimantan",
-      "salary": "Not Disclosed",
-      "url": "https://id.jobstreet.com/id/job/95766142",
-      "postedAt": "2026-12-03",
-      "matchScore": 89,
-      "recommendedTrack": "TRACK_A",
-      "pillar": "POWER_ENERGY",
-      "isIndonesia": true,
-      "tags": [
-        "electrical"
-      ],
-      "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-03",
-      "isNew": false
-    },
-    {
-      "id": "id_job-55d660a8",
-      "title": "Electrical Engineer",
-      "company": "PT Dewa Agricoco Indonesia",
-      "ats": "JobStreet ID (Electrical Engineer)",
-      "location": "Karimun, Riau Islands",
-      "salary": "Not Disclosed",
-      "url": "https://id.jobstreet.com/id/job/95824098",
-      "postedAt": "2026-12-03",
-      "matchScore": 89,
-      "recommendedTrack": "TRACK_A",
-      "pillar": "POWER_ENERGY",
-      "isIndonesia": true,
-      "tags": [
-        "electrical"
-      ],
-      "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-03",
-      "isNew": false
-    },
-    {
-      "id": "id_job-b532f949",
-      "title": "Electrical Engineer",
-      "company": "PT Indexim Coalindo",
-      "ats": "LinkedIn ID (Power Energy Solar)",
-      "location": "East Kutai Regency, East Kalimantan",
-      "salary": "Not Disclosed",
-      "url": "https://id.linkedin.com/jobs/view/electrical-engineer-at-pt-indexim-coalindo-4496270951",
-      "postedAt": "2026-12-03",
-      "matchScore": 89,
-      "recommendedTrack": "TRACK_A",
-      "pillar": "POWER_ENERGY",
-      "isIndonesia": true,
-      "tags": [
-        "electrical"
-      ],
-      "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-03",
-      "isNew": false
-    },
-    {
-      "id": "id_job-068e74ad",
-      "title": "Sales Engineer - Automation",
-      "company": "PT Transavia Otomasi Pratama",
-      "ats": "JobStreet ID (Electrical Automation)",
-      "location": "Tangerang, Banten",
-      "salary": "Not Disclosed",
-      "url": "https://id.jobstreet.com/id/job/96085278",
-      "postedAt": "2026-12-03",
-      "matchScore": 89,
-      "recommendedTrack": "TRACK_A",
-      "pillar": "AUTOMATION_PLC",
-      "isIndonesia": true,
-      "tags": [
-        "automation"
-      ],
-      "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-03",
-      "isNew": false
-    },
-    {
-      "id": "id_job-96b805d7",
-      "title": "AUTOMATION SALES ENGINEER",
-      "company": "PT Autonics Indonesia",
-      "ats": "JobStreet ID (Electrical Automation)",
-      "location": "Jakarta, Indonesia",
-      "salary": "Rp 8,000,000 - Rp 12,000,000",
-      "url": "https://id.jobstreet.com/id/job/95806405",
-      "postedAt": "2026-12-03",
-      "matchScore": 89,
-      "recommendedTrack": "TRACK_A",
-      "pillar": "AUTOMATION_PLC",
-      "isIndonesia": true,
-      "tags": [
-        "automation"
-      ],
-      "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-03",
-      "isNew": false
-    },
-    {
-      "id": "id_job-feb52d02",
-      "title": "Instrument Engineer",
-      "company": "PT GT Ladang Teknik",
-      "ats": "JobStreet ID (Instrumentation Control)",
-      "location": "Jakarta, Indonesia",
-      "salary": "Not Disclosed",
-      "url": "https://id.jobstreet.com/id/job/95775708",
-      "postedAt": "2026-12-03",
-      "matchScore": 89,
-      "recommendedTrack": "TRACK_A",
-      "pillar": "AUTOMATION_PLC",
-      "isIndonesia": true,
-      "tags": [
-        "instrument"
-      ],
-      "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-03",
-      "isNew": false
-    },
-    {
-      "id": "id_job-eab903fa",
-      "title": "Specialist, Instrument Maintenance",
-      "company": "ASIA PULP AND PAPER",
-      "ats": "JobStreet ID (Instrumentation Control)",
-      "location": "Mojokerto, East Java",
-      "salary": "Not Disclosed",
-      "url": "https://id.jobstreet.com/id/job/95983433",
-      "postedAt": "2026-12-03",
-      "matchScore": 89,
-      "recommendedTrack": "TRACK_A",
-      "pillar": "AUTOMATION_PLC",
-      "isIndonesia": true,
-      "tags": [
-        "instrument"
-      ],
-      "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-03",
-      "isNew": false
-    },
-    {
-      "id": "id_job-98da9075",
-      "title": "Application Engineer - Analytical Instruments",
-      "company": "PT Mettler Toledo Indonesia",
-      "ats": "JobStreet ID (Instrumentation Control)",
-      "location": "Bekasi, West Java",
-      "salary": "Not Disclosed",
-      "url": "https://id.jobstreet.com/id/job/96026663",
-      "postedAt": "2026-12-03",
-      "matchScore": 89,
-      "recommendedTrack": "TRACK_A",
-      "pillar": "AUTOMATION_PLC",
-      "isIndonesia": true,
-      "tags": [],
-      "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-03",
-      "isNew": false
-    },
-    {
-      "id": "id_job-7afc1b77",
-      "title": "Instrument Engineer",
-      "company": "PT Trilink Indonesia",
-      "ats": "JobStreet ID (Instrumentation Control)",
-      "location": "Balikpapan, East Kalimantan",
-      "salary": "Not Disclosed",
-      "url": "https://id.jobstreet.com/id/job/95766516",
-      "postedAt": "2026-12-03",
-      "matchScore": 89,
-      "recommendedTrack": "TRACK_A",
-      "pillar": "AUTOMATION_PLC",
-      "isIndonesia": true,
-      "tags": [
-        "instrument"
       ],
       "firstSeen": "2026-12-03",
       "lastSeen": "2026-12-03",
