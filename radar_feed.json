@@ -1,93 +1,174 @@
 {
-  "generatedAt": "2026-12-10T14:05:34.026693+00:00",
+  "generatedAt": "2026-12-11T09:06:13.512125+00:00",
   "focus": "Global Electrical, Power, PLC/SCADA & IIoT Engineering (Indonesia Priority #1 + APAC/GCC/EU/AU/Remote + English/TOEFL 590)",
   "sourcesScanned": 17,
-  "totalMatchedBeforeCap": 53,
+  "totalMatchedBeforeCap": 66,
   "dedupStats": {
-    "new_added": 35,
-    "duplicates_skipped": 18,
-    "retained_active": 120
+    "new_added": 37,
+    "duplicates_skipped": 29,
+    "retained_active": 119
   },
   "jobs": [
     {
-      "id": "linkedin_4500690554",
-      "title": "Engineer, Electrical Systems Design",
+      "id": "linkedin_4500675896",
+      "title": "Smart Factory & Automation Leader (Batam)",
       "company": "Schneider Electric",
       "ats": "LinkedIn ID",
-      "location": "Central Cikarang, West Java, Indonesia",
+      "location": "Batam, Riau Islands, Indonesia",
       "salary": "Competitive",
-      "url": "https://id.linkedin.com/jobs/view/engineer-electrical-systems-design-at-schneider-electric-4500690554",
-      "postedAt": "2026-12-10",
+      "url": "https://id.linkedin.com/jobs/view/smart-factory-automation-leader-batam-at-schneider-electric-4500675896",
+      "postedAt": "2026-12-11",
       "matchScore": 95,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "AUTOMATION_PLC",
+      "isIndonesia": true,
+      "tags": [
+        "automation"
+      ],
+      "firstSeen": "2026-12-11",
+      "lastSeen": "2026-12-11",
+      "isNew": true
+    },
+    {
+      "id": "linkedin_4499107735",
+      "title": "ELV Commissioning Engineer – Data Center",
+      "company": "DAMAC Digital",
+      "ats": "LinkedIn ID",
+      "location": "Jakarta, Indonesia",
+      "salary": "Competitive",
+      "url": "https://id.linkedin.com/jobs/view/elv-commissioning-engineer-%E2%80%93-data-center-at-damac-digital-4499107735",
+      "postedAt": "2026-12-11",
+      "matchScore": 92,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "POWER_ENERGY",
+      "isIndonesia": true,
+      "tags": [
+        "data center",
+        "commissioning",
+        "elv"
+      ],
+      "firstSeen": "2026-12-11",
+      "lastSeen": "2026-12-11",
+      "isNew": true
+    },
+    {
+      "id": "linkedin_4499718830",
+      "title": "ORF Electrical Engineer #O&G1",
+      "company": "Impactiva",
+      "ats": "LinkedIn ID",
+      "location": "Sungai Durian, South Kalimantan, Indonesia",
+      "salary": "Competitive",
+      "url": "https://id.linkedin.com/jobs/view/orf-electrical-engineer-%23o-g1-at-impactiva-4499718830",
+      "postedAt": "2026-12-11",
+      "matchScore": 89,
       "recommendedTrack": "TRACK_A",
       "pillar": "POWER_ENERGY",
       "isIndonesia": true,
       "tags": [
         "electrical"
       ],
-      "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-10",
+      "firstSeen": "2026-12-11",
+      "lastSeen": "2026-12-11",
       "isNew": true
     },
     {
-      "id": "linkedin_4481014153",
-      "title": "Instrument & Control Engineer",
-      "company": "bp",
+      "id": "linkedin_4465618649",
+      "title": "Resident Engineer (Electrical) - Data Centre",
+      "company": "Cushman & Wakefield",
       "ats": "LinkedIn ID",
-      "location": "Jakarta, Jakarta, Indonesia",
+      "location": "Nongsa, Riau Islands, Indonesia",
       "salary": "Competitive",
-      "url": "https://id.linkedin.com/jobs/view/instrument-control-engineer-at-bp-4481014153",
-      "postedAt": "2026-12-10",
-      "matchScore": 92,
+      "url": "https://id.linkedin.com/jobs/view/resident-engineer-electrical-data-centre-at-cushman-wakefield-4465618649",
+      "postedAt": "2026-12-11",
+      "matchScore": 89,
       "recommendedTrack": "TRACK_A",
-      "pillar": "AUTOMATION_PLC",
+      "pillar": "POWER_ENERGY",
       "isIndonesia": true,
       "tags": [
-        "instrument",
-        "control engineer"
+        "electrical"
       ],
-      "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-10",
+      "firstSeen": "2026-12-11",
+      "lastSeen": "2026-12-11",
       "isNew": true
     },
     {
-      "id": "linkedin_4475885611",
-      "title": "NetDevOps - Networking & Automation",
-      "company": "Thales",
+      "id": "linkedin_4476964571",
+      "title": "Electrical Engineer",
+      "company": "GEA Group",
       "ats": "LinkedIn ID",
-      "location": "Gambir, Jakarta, Indonesia",
+      "location": "Jakarta Metropolitan Area",
       "salary": "Competitive",
-      "url": "https://id.linkedin.com/jobs/view/netdevops-networking-automation-at-thales-4475885611",
-      "postedAt": "2026-12-10",
+      "url": "https://id.linkedin.com/jobs/view/electrical-engineer-at-gea-group-4476964571",
+      "postedAt": "2026-12-11",
+      "matchScore": 89,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "POWER_ENERGY",
+      "isIndonesia": true,
+      "tags": [
+        "electrical"
+      ],
+      "firstSeen": "2026-12-11",
+      "lastSeen": "2026-12-11",
+      "isNew": true
+    },
+    {
+      "id": "linkedin_4499636980",
+      "title": "Site Reliability Engineer",
+      "company": "DANA Indonesia",
+      "ats": "LinkedIn ID",
+      "location": "Jakarta, Indonesia",
+      "salary": "Competitive",
+      "url": "https://id.linkedin.com/jobs/view/site-reliability-engineer-at-dana-indonesia-4499636980",
+      "postedAt": "2026-12-11",
       "matchScore": 89,
       "recommendedTrack": "TRACK_A",
       "pillar": "AUTOMATION_PLC",
       "isIndonesia": true,
       "tags": [
-        "automation"
+        "reliability engineer"
       ],
-      "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-10",
+      "firstSeen": "2026-12-11",
+      "lastSeen": "2026-12-11",
       "isNew": true
     },
     {
-      "id": "linkedin_4498711006",
-      "title": "Quality Assurance Automation Engineer",
-      "company": "Glints",
+      "id": "linkedin_4500844539",
+      "title": "I&C Commissioning Engineer",
+      "company": "Vallum Associates",
       "ats": "LinkedIn ID",
-      "location": "Batam, Riau Islands, Indonesia",
+      "location": "Jakarta, Indonesia",
       "salary": "Competitive",
-      "url": "https://id.linkedin.com/jobs/view/quality-assurance-automation-engineer-at-glints-4498711006",
-      "postedAt": "2026-12-10",
+      "url": "https://id.linkedin.com/jobs/view/i-c-commissioning-engineer-at-vallum-associates-4500844539",
+      "postedAt": "2026-12-11",
       "matchScore": 89,
       "recommendedTrack": "TRACK_A",
       "pillar": "AUTOMATION_PLC",
       "isIndonesia": true,
       "tags": [
-        "automation"
+        "commissioning"
       ],
-      "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-10",
+      "firstSeen": "2026-12-11",
+      "lastSeen": "2026-12-11",
+      "isNew": true
+    },
+    {
+      "id": "linkedin_4499087465",
+      "title": "System Integration Engineer",
+      "company": "Formulatrix Indonesia",
+      "ats": "LinkedIn ID",
+      "location": "Salatiga, Central Java, Indonesia",
+      "salary": "Competitive",
+      "url": "https://id.linkedin.com/jobs/view/system-integration-engineer-at-formulatrix-indonesia-4499087465",
+      "postedAt": "2026-12-11",
+      "matchScore": 86,
+      "recommendedTrack": "MASTER",
+      "pillar": "HYBRID_GRADUATE",
+      "isIndonesia": true,
+      "tags": [
+        "system integration"
+      ],
+      "firstSeen": "2026-12-11",
+      "lastSeen": "2026-12-11",
       "isNew": true
     },
     {
@@ -207,6 +288,26 @@
       "isNew": false
     },
     {
+      "id": "linkedin_4500690554",
+      "title": "Engineer, Electrical Systems Design",
+      "company": "Schneider Electric",
+      "ats": "LinkedIn ID",
+      "location": "Central Cikarang, West Java, Indonesia",
+      "salary": "Competitive",
+      "url": "https://id.linkedin.com/jobs/view/engineer-electrical-systems-design-at-schneider-electric-4500690554",
+      "postedAt": "2026-12-10",
+      "matchScore": 95,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "POWER_ENERGY",
+      "isIndonesia": true,
+      "tags": [
+        "electrical"
+      ],
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-11",
+      "isNew": false
+    },
+    {
       "id": "linkedin_4497919600",
       "title": "Facility Engineer",
       "company": "Digital Realty Bersama",
@@ -223,7 +324,7 @@
         "facility engineer"
       ],
       "firstSeen": "2026-12-09",
-      "lastSeen": "2026-12-10",
+      "lastSeen": "2026-12-11",
       "isNew": false
     },
     {
@@ -303,7 +404,7 @@
         "electrical"
       ],
       "firstSeen": "2026-12-07",
-      "lastSeen": "2026-12-10",
+      "lastSeen": "2026-12-11",
       "isNew": false,
       "altUrls": "https://id.linkedin.com/jobs/view/expression-of-interest-electrical-engineer-design-reviewer-port-infrastructure-construction-at-worley-4490768054"
     },
@@ -432,7 +533,7 @@
       "isIndonesia": true,
       "tags": [],
       "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-10",
+      "lastSeen": "2026-12-11",
       "isNew": false,
       "altUrls": "https://id.linkedin.com/jobs/view/data-center-engineering-operations-dc-communities-at-amazon-web-services-aws-4470985698"
     },
@@ -453,7 +554,7 @@
         "electrical"
       ],
       "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-10",
+      "lastSeen": "2026-12-11",
       "isNew": false,
       "altUrls": "https://id.linkedin.com/jobs/view/electrical-engineer-at-arup-4489757178"
     },
@@ -478,6 +579,27 @@
       "isNew": false
     },
     {
+      "id": "linkedin_4481014153",
+      "title": "Instrument & Control Engineer",
+      "company": "bp",
+      "ats": "LinkedIn ID",
+      "location": "Jakarta, Jakarta, Indonesia",
+      "salary": "Competitive",
+      "url": "https://id.linkedin.com/jobs/view/instrument-control-engineer-at-bp-4481014153",
+      "postedAt": "2026-12-10",
+      "matchScore": 92,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "AUTOMATION_PLC",
+      "isIndonesia": true,
+      "tags": [
+        "instrument",
+        "control engineer"
+      ],
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-11",
+      "isNew": false
+    },
+    {
       "id": "linkedin_4475768965",
       "title": "Commissioning Engineer (ELV)",
       "company": "Gateway Search",
@@ -495,7 +617,7 @@
         "elv"
       ],
       "firstSeen": "2026-12-08",
-      "lastSeen": "2026-12-10",
+      "lastSeen": "2026-12-11",
       "isNew": false
     },
     {
@@ -1267,6 +1389,26 @@
       "isNew": false
     },
     {
+      "id": "linkedin_4475885611",
+      "title": "NetDevOps - Networking & Automation",
+      "company": "Thales",
+      "ats": "LinkedIn ID",
+      "location": "Gambir, Jakarta, Indonesia",
+      "salary": "Competitive",
+      "url": "https://id.linkedin.com/jobs/view/netdevops-networking-automation-at-thales-4475885611",
+      "postedAt": "2026-12-10",
+      "matchScore": 89,
+      "recommendedTrack": "TRACK_A",
+      "pillar": "AUTOMATION_PLC",
+      "isIndonesia": true,
+      "tags": [
+        "automation"
+      ],
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-11",
+      "isNew": false
+    },
+    {
       "id": "linkedin_4499384809",
       "title": "FPU Electrical Engineer #O&G1",
       "company": "Bureau Veritas",
@@ -1283,7 +1425,7 @@
         "electrical"
       ],
       "firstSeen": "2026-12-09",
-      "lastSeen": "2026-12-10",
+      "lastSeen": "2026-12-11",
       "isNew": false
     },
     {
@@ -1303,7 +1445,7 @@
         "electrical"
       ],
       "firstSeen": "2026-12-09",
-      "lastSeen": "2026-12-10",
+      "lastSeen": "2026-12-11",
       "isNew": false
     },
     {
@@ -1323,7 +1465,7 @@
         "commissioning"
       ],
       "firstSeen": "2026-12-09",
-      "lastSeen": "2026-12-10",
+      "lastSeen": "2026-12-11",
       "isNew": false
     },
     {
@@ -1343,7 +1485,7 @@
         "automation"
       ],
       "firstSeen": "2026-12-09",
-      "lastSeen": "2026-12-10",
+      "lastSeen": "2026-12-11",
       "isNew": false
     },
     {
@@ -1363,7 +1505,7 @@
         "control engineer"
       ],
       "firstSeen": "2026-12-09",
-      "lastSeen": "2026-12-10",
+      "lastSeen": "2026-12-11",
       "isNew": false
     },
     {
@@ -1441,7 +1583,7 @@
         "electrical"
       ],
       "firstSeen": "2026-12-08",
-      "lastSeen": "2026-12-10",
+      "lastSeen": "2026-12-11",
       "isNew": false
     },
     {
@@ -1461,7 +1603,7 @@
         "automation"
       ],
       "firstSeen": "2026-12-08",
-      "lastSeen": "2026-12-10",
+      "lastSeen": "2026-12-11",
       "isNew": false
     },
     {
@@ -1501,7 +1643,7 @@
         "electrical"
       ],
       "firstSeen": "2026-12-08",
-      "lastSeen": "2026-12-10",
+      "lastSeen": "2026-12-11",
       "isNew": false
     },
     {
@@ -1541,7 +1683,7 @@
         "electrical"
       ],
       "firstSeen": "2026-12-08",
-      "lastSeen": "2026-12-09",
+      "lastSeen": "2026-12-11",
       "isNew": false
     },
     {
@@ -1670,7 +1812,7 @@
       "isIndonesia": true,
       "tags": [],
       "firstSeen": "2026-12-06",
-      "lastSeen": "2026-12-10",
+      "lastSeen": "2026-12-11",
       "isNew": false
     },
     {
@@ -1711,7 +1853,7 @@
         "plc"
       ],
       "firstSeen": "2026-12-06",
-      "lastSeen": "2026-12-09",
+      "lastSeen": "2026-12-11",
       "isNew": false
     },
     {
@@ -2215,146 +2357,6 @@
       "isIndonesia": true,
       "tags": [
         "plc"
-      ],
-      "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-03",
-      "isNew": false
-    },
-    {
-      "id": "id_job-83c89ea5",
-      "title": "Electrical Technician",
-      "company": "PT Chandra Asri Pacific Tbk",
-      "ats": "LinkedIn ID (PLC SCADA)",
-      "location": "Kecamatan Serang, Banten",
-      "salary": "Not Disclosed",
-      "url": "https://id.linkedin.com/jobs/view/electrical-technician-at-pt-chandra-asri-pacific-tbk-4489409561",
-      "postedAt": "2026-12-03",
-      "matchScore": 89,
-      "recommendedTrack": "TRACK_A",
-      "pillar": "POWER_ENERGY",
-      "isIndonesia": true,
-      "tags": [
-        "electrical"
-      ],
-      "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-03",
-      "isNew": false
-    },
-    {
-      "id": "id_job-983c2092",
-      "title": "Electrical/Mechanical Engineer",
-      "company": "PT. Alumagubi Raya Indonesia",
-      "ats": "JobStreet ID (PLC SCADA)",
-      "location": "Bekasi, West Java",
-      "salary": "Not Disclosed",
-      "url": "https://id.jobstreet.com/id/job/96246784",
-      "postedAt": "2026-12-03",
-      "matchScore": 89,
-      "recommendedTrack": "TRACK_A",
-      "pillar": "POWER_ENERGY",
-      "isIndonesia": true,
-      "tags": [
-        "electrical"
-      ],
-      "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-03",
-      "isNew": false
-    },
-    {
-      "id": "id_job-587794b5",
-      "title": "Electrical Engineer",
-      "company": "PT GT Ladang Teknik",
-      "ats": "JobStreet ID (Electrical Engineer)",
-      "location": "Jakarta, Indonesia",
-      "salary": "Not Disclosed",
-      "url": "https://id.jobstreet.com/id/job/95946274",
-      "postedAt": "2026-12-03",
-      "matchScore": 89,
-      "recommendedTrack": "TRACK_A",
-      "pillar": "POWER_ENERGY",
-      "isIndonesia": true,
-      "tags": [
-        "electrical"
-      ],
-      "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-03",
-      "isNew": false
-    },
-    {
-      "id": "id_job-09785cf7",
-      "title": "Electrical Engineer",
-      "company": "CV. Mitra Sinergi Visitama",
-      "ats": "JobStreet ID (Electrical Engineer)",
-      "location": "Yogyakarta, DI Yogyakarta",
-      "salary": "Not Disclosed",
-      "url": "https://id.jobstreet.com/id/job/95902696",
-      "postedAt": "2026-12-03",
-      "matchScore": 89,
-      "recommendedTrack": "TRACK_A",
-      "pillar": "POWER_ENERGY",
-      "isIndonesia": true,
-      "tags": [
-        "electrical"
-      ],
-      "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-03",
-      "isNew": false
-    },
-    {
-      "id": "id_job-2332569d",
-      "title": "Electrical Engineer",
-      "company": "SAITEC PRIMA MANDIRI",
-      "ats": "JobStreet ID (Electrical Engineer)",
-      "location": "Bekasi, West Java",
-      "salary": "Not Disclosed",
-      "url": "https://id.jobstreet.com/id/job/96245127",
-      "postedAt": "2026-12-03",
-      "matchScore": 89,
-      "recommendedTrack": "TRACK_A",
-      "pillar": "POWER_ENERGY",
-      "isIndonesia": true,
-      "tags": [
-        "electrical"
-      ],
-      "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-03",
-      "isNew": false
-    },
-    {
-      "id": "id_job-1b6cad0a",
-      "title": "Electrical Engineer",
-      "company": "Pengiklan Anonim",
-      "ats": "JobStreet ID (Electrical Engineer)",
-      "location": "Kutai Barat, East Kalimantan",
-      "salary": "Not Disclosed",
-      "url": "https://id.jobstreet.com/id/job/96107793",
-      "postedAt": "2026-12-03",
-      "matchScore": 89,
-      "recommendedTrack": "TRACK_A",
-      "pillar": "POWER_ENERGY",
-      "isIndonesia": true,
-      "tags": [
-        "electrical"
-      ],
-      "firstSeen": "2026-12-03",
-      "lastSeen": "2026-12-03",
-      "isNew": false
-    },
-    {
-      "id": "id_job-59e5d18a",
-      "title": "Electrical Engineer",
-      "company": "PT Prima Sarana Makmur",
-      "ats": "JobStreet ID (Electrical Engineer)",
-      "location": "Bekasi, West Java",
-      "salary": "Not Disclosed",
-      "url": "https://id.jobstreet.com/id/job/96131921",
-      "postedAt": "2026-12-03",
-      "matchScore": 89,
-      "recommendedTrack": "TRACK_A",
-      "pillar": "POWER_ENERGY",
-      "isIndonesia": true,
-      "tags": [
-        "electrical"
       ],
       "firstSeen": "2026-12-03",
       "lastSeen": "2026-12-03",
